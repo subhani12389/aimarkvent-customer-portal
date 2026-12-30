@@ -138,7 +138,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         };
       }
 
-      const demo = readSavedDemoSession();
+      const demo = readSavedDemoSession() ?? { ...DEMO_CUSTOMER_PROFILE, isDemo: true };
       if (active) {
         setUser(demo);
         setLoading(false);

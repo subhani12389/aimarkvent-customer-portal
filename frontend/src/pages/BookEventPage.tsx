@@ -9,6 +9,7 @@ import {
   Send,
 } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { ExecutivePageHeader } from '../components/layout/ExecutivePageHeader';
 import { useData } from '../context/DataContext';
 import { useLang } from '../i18n/LangContext';
 import {
@@ -194,20 +195,18 @@ export const BookEventPage: React.FC = () => {
 
   return (
     <div className="max-w-3xl">
-      <header className="mb-6">
-        <h1 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
-          {t.book.pageTitle}
-        </h1>
-        <p className="mt-1.5 text-sm sm:text-base text-ink-muted leading-relaxed">
-          {t.book.pageSubtitle}
-        </p>
-        {existingDraft && (
-          <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-ink bg-turmeric-soft px-2.5 py-1 rounded">
-            {t.book.editingDraftNote} {existingDraft.referenceCode}
-          </p>
-        )}
-      </header>
-      <div className="toran-divider -mt-3 mb-6 w-28" aria-hidden="true" />
+      <ExecutivePageHeader
+        title={t.book.pageTitle}
+        subtitle={t.book.pageSubtitle}
+        className="mb-6"
+        badge={
+          existingDraft ? (
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1A120A] bg-turmeric px-2.5 py-1 rounded-full">
+              {t.book.editingDraftNote} {existingDraft.referenceCode}
+            </p>
+          ) : undefined
+        }
+      />
 
       {/* Clear Enquiry vs Confirmed Booking Notice */}
       <div className="mb-7 border-l-4 border-marigold bg-marigold-soft/75 px-4 py-3.5 flex items-start gap-3">

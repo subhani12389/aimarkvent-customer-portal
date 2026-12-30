@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Info } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { ExecutivePageHeader } from '../components/layout/ExecutivePageHeader';
 import { EmptyState, ErrorState, LoadingState } from '../components/ui/FeedbackStates';
 import { useData } from '../context/DataContext';
 import { useLang } from '../i18n/LangContext';
@@ -68,74 +69,70 @@ export const BudgetPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h1 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
-            {isTe ? 'సర్వీస్ బడ్జెట్' : 'Service Budget'}
-          </h1>
-          <p className="mt-1 text-sm sm:text-base text-ink-muted">
-            {isTe
-              ? 'ప్రతి సేవకు మీరు వేసుకున్న అంచనా బడ్జెట్‌ను వెండర్ కొటేషన్లతో పోల్చి చూడండి.'
-              : 'Compare your planned budget per service against vendor quotations and spot over-budget items early.'}
-          </p>
-        </div>
-
-        {events.length > 0 && (
-          <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-            <div>
-              <label
-                htmlFor="budget-event"
-                className="block text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-1"
-              >
-                {isTe ? 'ఈవెంట్' : 'Event'}
-              </label>
-              <select
-                id="budget-event"
-                value={selectedEvent?.id || ''}
-                onChange={(e) => {
-                  setSelectedEventId(e.target.value);
-                  setSelectedQuoteId('');
-                }}
-                className="w-full sm:w-56 rounded-md border border-hairline-strong bg-canvas px-3 py-2 text-sm font-medium text-ink"
-              >
-                {events.map((ev) => (
-                  <option key={ev.id} value={ev.id}>
-                    {ev.title}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {eventQuotes.length > 0 && (
+      <ExecutivePageHeader
+        title={isTe ? 'సర్వీస్ బడ్జెట్' : 'Service Budget'}
+        subtitle={
+          isTe
+            ? 'ప్రతి సేవకు మీరు వేసుకున్న అంచనా బడ్జెట్‌ను వెండర్ కొటేషన్లతో పోల్చి చూడండి.'
+            : 'Compare your planned budget per service against vendor quotations and spot over-budget items early.'
+        }
+        actions={
+          events.length > 0 ? (
+            <div className="flex flex-col sm:flex-row gap-2.5 w-full sm:w-auto">
               <div>
                 <label
-                  htmlFor="budget-quote"
-                  className="block text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-1"
+                  htmlFor="budget-event"
+                  className="block text-[10px] font-bold uppercase tracking-wider text-turmeric/95 mb-1"
                 >
-                  {isTe ? 'కొటేషన్ పోలిక' : 'Compare quote'}
+                  {isTe ? 'ఈవెంట్' : 'Event'}
                 </label>
                 <select
-                  id="budget-quote"
-                  value={activeQuote?.id || ''}
-                  onChange={(e) => setSelectedQuoteId(e.target.value)}
-                  className="w-full sm:w-60 rounded-md border border-hairline-strong bg-canvas px-3 py-2 text-sm font-medium text-ink"
+                  id="budget-event"
+                  value={selectedEvent?.id || ''}
+                  onChange={(e) => {
+                    setSelectedEventId(e.target.value);
+                    setSelectedQuoteId('');
+                  }}
+                  className="w-full sm:w-48 rounded-lg border border-white/25 bg-canvas px-3 py-2 text-sm font-medium text-ink shadow-sm"
                 >
-                  {eventQuotes.map((q) => {
-                    const v = getVendorById(q.vendorId);
-                    const name = v ? (isTe ? v.businessNameTe : v.businessName) : 'Vendor';
-                    return (
-                      <option key={q.id} value={q.id}>
-                        {name} ({formatINR(q.totalPrice)})
-                      </option>
-                    );
-                  })}
+                  {events.map((ev) => (
+                    <option key={ev.id} value={ev.id}>
+                      {ev.title}
+                    </option>
+                  ))}
                 </select>
               </div>
-            )}
-          </div>
-        )}
-      </header>
-      <div className="toran-divider -mt-2 w-28" aria-hidden="true" />
+
+              {eventQuotes.length > 0 && (
+                <div>
+                  <label
+                    htmlFor="budget-quote"
+                    className="block text-[10px] font-bold uppercase tracking-wider text-turmeric/95 mb-1"
+                  >
+                    {isTe ? 'కొటేషన్ పోలిక' : 'Compare quote'}
+                  </label>
+                  <select
+                    id="budget-quote"
+                    value={activeQuote?.id || ''}
+                    onChange={(e) => setSelectedQuoteId(e.target.value)}
+                    className="w-full sm:w-52 rounded-lg border border-white/25 bg-canvas px-3 py-2 text-sm font-medium text-ink shadow-sm"
+                  >
+                    {eventQuotes.map((q) => {
+                      const v = getVendorById(q.vendorId);
+                      const name = v ? (isTe ? v.businessNameTe : v.businessName) : 'Vendor';
+                      return (
+                        <option key={q.id} value={q.id}>
+                          {name} ({formatINR(q.totalPrice)})
+                        </option>
+                      );
+                    })}
+                  </select>
+                </div>
+              )}
+            </div>
+          ) : undefined
+        }
+      />
 
       {!selectedEvent ? (
         <EmptyState

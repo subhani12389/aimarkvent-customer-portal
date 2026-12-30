@@ -13,6 +13,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { ExecutivePageHeader } from '../components/layout/ExecutivePageHeader';
 import { EmptyState, ErrorState, LoadingState } from '../components/ui/FeedbackStates';
 import { Modal } from '../components/ui/Modal';
 import { QuotationStatusBadge, VerificationBadge } from '../components/ui/StatusBadge';
@@ -144,41 +145,38 @@ export const QuotationsPage: React.FC = () => {
 
   return (
     <div>
-      <header className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h1 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
-            {t.quotes.pageTitle}
-          </h1>
-          <p className="mt-1 text-sm sm:text-base text-ink-muted">{t.quotes.pageSubtitle}</p>
-        </div>
-
-        {nonDraftEvents.length > 0 && (
-          <div className="w-full sm:w-72">
-            <label
-              htmlFor="quote-event-select"
-              className="block text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-1"
-            >
-              {t.quotes.selectEventLabel}
-            </label>
-            <select
-              id="quote-event-select"
-              value={selectedEvent?.id || ''}
-              onChange={(e) => {
-                setToast(null);
-                setParams({ event: e.target.value });
-              }}
-              className="w-full rounded-md border border-hairline-strong bg-canvas px-3 py-2 text-sm font-medium text-ink"
-            >
-              {nonDraftEvents.map((ev) => (
-                <option key={ev.id} value={ev.id}>
-                  {ev.title}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
-      </header>
-      <div className="toran-divider -mt-3 mb-6 w-28" aria-hidden="true" />
+      <ExecutivePageHeader
+        title={t.quotes.pageTitle}
+        subtitle={t.quotes.pageSubtitle}
+        className="mb-6"
+        actions={
+          nonDraftEvents.length > 0 ? (
+            <div className="w-full sm:w-64">
+              <label
+                htmlFor="quote-event-select"
+                className="block text-[10px] font-bold uppercase tracking-wider text-turmeric/95 mb-1"
+              >
+                {t.quotes.selectEventLabel}
+              </label>
+              <select
+                id="quote-event-select"
+                value={selectedEvent?.id || ''}
+                onChange={(e) => {
+                  setToast(null);
+                  setParams({ event: e.target.value });
+                }}
+                className="w-full rounded-lg border border-white/25 bg-canvas px-3 py-2 text-sm font-medium text-ink shadow-sm"
+              >
+                {nonDraftEvents.map((ev) => (
+                  <option key={ev.id} value={ev.id}>
+                    {ev.title}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ) : undefined
+        }
+      />
 
       {toast && (
         <div

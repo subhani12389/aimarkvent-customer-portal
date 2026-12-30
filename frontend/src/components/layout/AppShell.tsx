@@ -347,7 +347,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 lg:pl-64">
+      <div className="flex-1 flex flex-col min-w-0 lg:pl-64 exec-canvas-bg">
         <header className="sticky top-0 z-30 bg-canvas/95 backdrop-blur-sm border-b border-hairline">
           <div className="h-1.5 w-full toran-ribbon" aria-hidden="true" />
           <div className="max-w-5xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
@@ -441,19 +441,57 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
           </div>
 
           {isDemoMode && (
-            <div className="bg-turmeric-soft/80 border-t border-turmeric/60">
-              <div className="max-w-5xl mx-auto px-4 sm:px-8 py-1.5 flex items-center justify-between gap-3 text-xs text-ink">
-                <p className="truncate sm:whitespace-normal">
-                  <strong className="font-semibold">{t.sampleDataBadge}:</strong>{' '}
-                  <span className="text-ink-muted">{t.demoModeBanner}</span>
+            <div className="bg-[#F4F1E8]/90 border-t border-hairline/80">
+              <div className="max-w-5xl mx-auto px-4 sm:px-8 py-1.5 flex items-center justify-between gap-3 text-[11.5px] text-ink-muted">
+                <p className="flex items-center gap-2 truncate sm:whitespace-normal">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-mango-soft border border-mango/25 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-mango shrink-0">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" aria-hidden="true" />
+                    {isTe ? 'డెమో మోడ్' : 'Live Demo'}
+                  </span>
+                  <span className="truncate sm:whitespace-normal">{t.demoModeBanner}</span>
                 </p>
+                <button
+                  type="button"
+                  onClick={resetDemoData}
+                  className="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-mango hover:underline shrink-0 cursor-pointer"
+                >
+                  <RotateCcw className="w-3 h-3" aria-hidden="true" />
+                  <span>{isTe ? 'రీసెట్' : 'Reset'}</span>
+                </button>
               </div>
             </div>
           )}
         </header>
 
-        <main id="main-content" className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-8 pt-6 pb-24 lg:pb-14">
+        <main id="main-content" className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-8 pt-6 pb-24 lg:pb-12 exec-fade-in">
           {children}
+
+          <footer className="mt-12 pt-5 border-t border-hairline/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-ink-subtle no-print">
+            <div className="flex items-center gap-3">
+              <img
+                src="/brand/ap-government-logo.webp"
+                alt="Government of Andhra Pradesh"
+                className="w-8 h-8 rounded-full bg-white border border-hairline object-contain p-0.5 shrink-0"
+              />
+              <div>
+                <p className="font-heading font-semibold text-ink">
+                  {isTe ? 'ఆంధ్రప్రదేశ్ ప్రభుత్వం · ఎన్టీఆర్ జిల్లా పైలట్' : 'Government of Andhra Pradesh · NTR District Pilot'}
+                </p>
+                <p className="text-[11px] text-ink-subtle">
+                  {isTe
+                    ? 'AiMarkVent Pvt. Ltd. ద్వారా అభివృద్ధి చేయబడింది · తుది NOCలు సంబంధిత అధికారులదే.'
+                    : 'Powered by AiMarkVent Pvt. Ltd. · Final NOCs are issued only by competent authorities.'}
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 text-[11.5px] font-semibold text-[#102552]">
+              <a href="https://ai-markvent.vercel.app/" className="hover:underline">Main Site</a>
+              <span className="text-hairline-strong">·</span>
+              <a href="https://ai-markvent.vercel.app/vendor-portal/" className="hover:underline">Vendor Portal</a>
+              <span className="text-hairline-strong">·</span>
+              <a href="https://ai-markvent.vercel.app/internal-portal/" className="hover:underline">Internal Portal</a>
+            </div>
+          </footer>
         </main>
       </div>
 

@@ -8,6 +8,7 @@ import {
   Send,
   ShieldCheck,
 } from 'lucide-react';
+import { ExecutivePageHeader } from '../components/layout/ExecutivePageHeader';
 import { EmptyState, ErrorState, LoadingState } from '../components/ui/FeedbackStates';
 import { Modal } from '../components/ui/Modal';
 import { PermissionStatusBadge } from '../components/ui/StatusBadge';
@@ -57,33 +58,29 @@ export const PermissionsPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h1 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
-            {isTe ? 'అనుమతుల ట్రాకింగ్' : 'Permission Tracking'}
-          </h1>
-          <p className="mt-1 text-sm sm:text-base text-ink-muted">
-            {isTe
-              ? 'సంప్రదించాల్సిన శాఖలు (నమూనా), అవసరమైన పత్రాలు మరియు దరఖాస్తు స్థితి.'
-              : 'Placeholder department checklist, required documents, clarification requests, and status updates by portal staff.'}
-          </p>
-        </div>
-
-        <select
-          aria-label={isTe ? 'ఈవెంట్ ద్వారా ఫిల్టర్' : 'Filter by event'}
-          value={selectedEventId}
-          onChange={(e) => setSelectedEventId(e.target.value)}
-          className="rounded-md border border-hairline-strong bg-canvas px-3 py-2 text-sm font-medium text-ink"
-        >
-          <option value="all">{isTe ? 'అన్ని ఈవెంట్లు' : 'All events'}</option>
-          {events.map((ev) => (
-            <option key={ev.id} value={ev.id}>
-              {ev.title}
-            </option>
-          ))}
-        </select>
-      </header>
-      <div className="toran-divider -mt-2 w-28" aria-hidden="true" />
+      <ExecutivePageHeader
+        title={isTe ? 'అనుమతుల ట్రాకింగ్' : 'Permission Tracking'}
+        subtitle={
+          isTe
+            ? 'సంప్రదించాల్సిన శాఖలు (నమూనా), అవసరమైన పత్రాలు మరియు దరఖాస్తు స్థితి.'
+            : 'Department clearance checklist, required documents, clarification requests, and real-time status tracking.'
+        }
+        actions={
+          <select
+            aria-label={isTe ? 'ఈవెంట్ ద్వారా ఫిల్టర్' : 'Filter by event'}
+            value={selectedEventId}
+            onChange={(e) => setSelectedEventId(e.target.value)}
+            className="w-full sm:w-56 rounded-lg border border-white/25 bg-canvas px-3 py-2 text-sm font-medium text-ink shadow-sm"
+          >
+            <option value="all">{isTe ? 'అన్ని ఈవెంట్లు' : 'All events'}</option>
+            {events.map((ev) => (
+              <option key={ev.id} value={ev.id}>
+                {ev.title}
+              </option>
+            ))}
+          </select>
+        }
+      />
 
       {/* REQUIRED EXACT DISCLAIMER */}
       <div

@@ -327,3 +327,19 @@
 .live-dot {
   animation: live-dot-pulse 2.2s ease-in-out infinite;
 }
+
+@keyframes exec-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.exec-fade-in {
+  animation: exec-fade-up 280ms ease-out both;
+}
+
+.exec-canvas-bg {
+  background:
+    radial-gradient(circle at 8% 0%, rgba(16, 37, 82, 0.04) 0%, transparent 38%),
+    radial-gradient(circle at 96% 10%, rgba(242, 140, 15, 0.05) 0%, transparent 34%),
+    #FCF9F2;
+}

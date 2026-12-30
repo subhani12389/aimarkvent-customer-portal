@@ -252,3 +252,78 @@
     color: #000000 !important;
   }
 }
+
+/* ============================================================================
+   Executive Director-Grade Surfaces & Co-Branded Government Crest
+   ============================================================================ */
+.exec-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 92% 18%, rgba(246, 194, 28, 0.22) 0%, transparent 40%),
+    radial-gradient(circle at 12% 88%, rgba(31, 107, 69, 0.34) 0%, transparent 46%),
+    radial-gradient(circle at 75% 95%, rgba(37, 99, 235, 0.24) 0%, transparent 44%),
+    linear-gradient(135deg, #0E2046 0%, #102B48 48%, #16332D 100%);
+  box-shadow: 0 20px 44px -22px rgba(14, 32, 70, 0.55);
+}
+
+.exec-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(120deg, rgba(0,0,0,0.45) 0%, transparent 68%);
+}
+
+.ap-crest-pill {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF6EC 100%);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 8px 20px -10px rgba(14, 32, 70, 0.22);
+}
+
+.ap-crest-dark {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(246, 194, 28, 0.36);
+  backdrop-filter: blur(8px);
+}
+
+.exec-kpi {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF5 100%);
+  border: 1px solid rgba(210, 195, 171, 0.72);
+  box-shadow: 0 6px 18px -12px rgba(36, 24, 15, 0.18);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.exec-kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -16px rgba(16, 37, 82, 0.24);
+  border-color: rgba(242, 140, 15, 0.5);
+}
+
+.exec-kpi::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3.5px;
+  background: var(--kpi-accent, linear-gradient(90deg, #2563EB, #1F6B45));
+}
+
+.exec-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FEFCF7 100%);
+  border: 1px solid rgba(210, 195, 171, 0.75);
+  box-shadow: 0 10px 26px -18px rgba(16, 37, 82, 0.2);
+}
+
+@keyframes live-dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); }
+  50% { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
+}
+
+.live-dot {
+  animation: live-dot-pulse 2.2s ease-in-out infinite;
+}

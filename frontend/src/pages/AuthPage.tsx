@@ -173,26 +173,43 @@ export const AuthPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-canvas flex flex-col lg:flex-row relative">
       <div className="fixed top-0 inset-x-0 h-1.5 toran-ribbon z-40" aria-hidden="true" />
-      {/* Left Hero Panel matching the uploaded dark navy-teal-plum festive template */}
-      <section className="toran-hero-bg text-canvas lg:w-[44%] xl:w-[42%] px-6 sm:px-10 pt-10 pb-8 lg:py-12 flex flex-col justify-between">
+      {/* Left Hero Panel — Co-Branded AiMarkVent × Government of Andhra Pradesh */}
+      <section className="toran-hero-bg text-canvas lg:w-[46%] xl:w-[44%] px-6 sm:px-10 pt-10 pb-8 lg:py-12 flex flex-col justify-between relative overflow-hidden">
         <div>
           <div className="flex items-start justify-between gap-4">
-            <div className="flex flex-col items-start gap-2">
+            <div className="flex flex-col items-start gap-3">
               <img
                 src="/brand/logo-full-white.png"
                 alt="AiMarkVent — applied ideas aligned"
-                className="h-20 sm:h-24 w-auto object-contain drop-shadow-sm"
+                className="h-16 sm:h-20 w-auto object-contain drop-shadow-sm"
               />
-              <span className="inline-flex items-center rounded-full bg-canvas/15 border border-canvas/30 px-2.5 py-0.5 text-[11px] font-semibold text-canvas">
-                {t.pilotBadge}
-              </span>
+              <div className="ap-crest-dark rounded-2xl px-3.5 py-2.5 flex items-center gap-3">
+                <span className="w-12 h-12 rounded-full bg-white p-1 shadow-md ring-1 ring-turmeric/50 shrink-0 flex items-center justify-center">
+                  <img
+                    src="/brand/ap-government-logo.webp"
+                    alt="Government of Andhra Pradesh emblem"
+                    className="w-full h-full object-contain"
+                  />
+                </span>
+                <div className="leading-tight">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-turmeric">
+                    Government of Andhra Pradesh
+                  </p>
+                  <p className="font-heading text-sm font-bold text-white">
+                    {t.pilotBadge}
+                  </p>
+                  <p className="text-[11px] text-white/75">
+                    Single-Window Event Coordination Pilot
+                  </p>
+                </div>
+              </div>
             </div>
 
             <button
               type="button"
               onClick={toggleLang}
               aria-label={t.switchLangAria}
-              className="inline-flex items-center gap-1.5 rounded-md border border-canvas/30 px-3 py-1.5 text-xs font-semibold text-canvas hover:bg-mango-deep transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-canvas/30 px-3 py-1.5 text-xs font-semibold text-canvas hover:bg-mango-deep transition-colors cursor-pointer shrink-0"
             >
               <Globe className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t.switchLang}</span>
@@ -207,6 +224,21 @@ export const AuthPage: React.FC = () => {
           <p className="mt-4 text-sm sm:text-base text-canvas/85 leading-relaxed max-w-md">
             {t.auth.subheading}
           </p>
+
+          <div className="mt-7 grid grid-cols-3 gap-2.5 max-w-md">
+            <div className="ap-crest-dark rounded-xl px-3 py-2.5 text-center">
+              <p className="font-heading text-lg font-bold text-turmeric">1</p>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-white/80">Single Window</p>
+            </div>
+            <div className="ap-crest-dark rounded-xl px-3 py-2.5 text-center">
+              <p className="font-heading text-lg font-bold text-[#4ADE80]">5+</p>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-white/80">NOC Bodies</p>
+            </div>
+            <div className="ap-crest-dark rounded-xl px-3 py-2.5 text-center">
+              <p className="font-heading text-lg font-bold text-white">EN/తె</p>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-white/80">Bilingual</p>
+            </div>
+          </div>
         </div>
 
         <div className="mt-8 pt-6 border-t border-canvas/20 max-w-md space-y-2.5">

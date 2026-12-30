@@ -4,11 +4,14 @@ import {
   CalendarHeart,
   CalendarPlus,
   ClipboardCheck,
+  ExternalLink,
   FileSpreadsheet,
   FolderLock,
   Globe,
   HelpCircle,
   History,
+  Home,
+  Landmark,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -118,7 +121,22 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
               <p className="text-xs text-white/75 mt-1 truncate">{t.brandTagline}</p>
             </div>
           </div>
-          <ToranAccent variant="light" showBars className="mt-4" />
+          <div className="mt-3.5 ap-crest-dark rounded-xl px-2.5 py-2 flex items-center gap-2.5">
+            <img
+              src="/brand/ap-government-logo.webp"
+              alt="Government of Andhra Pradesh emblem"
+              className="w-8 h-8 rounded-full bg-white object-contain p-0.5 shrink-0 shadow-sm"
+            />
+            <div className="min-w-0 leading-tight">
+              <p className="text-[9.5px] font-semibold uppercase tracking-wider text-turmeric/95 truncate">
+                {isTe ? 'ఆంధ్రప్రదేశ్ ప్రభుత్వం' : 'Govt. of Andhra Pradesh'}
+              </p>
+              <p className="text-[11px] font-bold text-white truncate">
+                {isTe ? 'ఎన్టీఆర్ జిల్లా పైలట్' : 'NTR District Pilot'}
+              </p>
+            </div>
+          </div>
+          <ToranAccent variant="light" showBars className="mt-3.5" />
         </div>
 
         <nav aria-label="Primary navigation" className="sidebar-scroll flex-1 overflow-y-auto px-3.5 py-2 space-y-1">
@@ -151,28 +169,38 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
 
           <div className="pt-3 mt-3 border-t border-white/10 space-y-1">
             <p className="px-3.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-white/50">
-              {isTe ? 'వెండర్ కొటేషన్ డెమో' : 'Vendor quote demo'}
+              {isTe ? 'కనెక్ట్ అయిన పోర్టల్స్' : 'Connected Portals'}
             </p>
-            <NavLink
-              to="/vendor"
-              className={({ isActive }) =>
-                `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'toran-nav-active font-semibold'
-                    : 'text-white/90 hover:bg-white/10 hover:text-white'
-                }`
-              }
+            <a
+              href="https://ai-markvent.vercel.app/"
+              className="flex items-center justify-between gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold text-white/85 hover:bg-white/10 hover:text-white transition-colors"
             >
-              {({ isActive }) => (
-                <>
-                  <Store
-                    className={`w-[18px] h-[18px] shrink-0 ${isActive ? 'text-[#1A120A]' : 'text-[#FB923C]'}`}
-                    aria-hidden="true"
-                  />
-                  <span className="truncate">{t.nav.vendorPortal}</span>
-                </>
-              )}
-            </NavLink>
+              <span className="flex items-center gap-2.5 min-w-0">
+                <Home className="w-4 h-4 text-[#FACC15] shrink-0" aria-hidden="true" />
+                <span className="truncate">{isTe ? 'ప్రధాన వెబ్‌సైట్' : 'Main Website'}</span>
+              </span>
+              <ExternalLink className="w-3 h-3 opacity-60 shrink-0" aria-hidden="true" />
+            </a>
+            <a
+              href="https://ai-markvent.vercel.app/vendor-portal/"
+              className="flex items-center justify-between gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold text-white/85 hover:bg-white/10 hover:text-white transition-colors"
+            >
+              <span className="flex items-center gap-2.5 min-w-0">
+                <Store className="w-4 h-4 text-[#FB923C] shrink-0" aria-hidden="true" />
+                <span className="truncate">{isTe ? 'వెండర్ పోర్టల్' : 'Vendor Portal'}</span>
+              </span>
+              <ExternalLink className="w-3 h-3 opacity-60 shrink-0" aria-hidden="true" />
+            </a>
+            <a
+              href="https://ai-markvent.vercel.app/internal-portal/"
+              className="flex items-center justify-between gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold text-white/85 hover:bg-white/10 hover:text-white transition-colors"
+            >
+              <span className="flex items-center gap-2.5 min-w-0">
+                <Landmark className="w-4 h-4 text-[#60A5FA] shrink-0" aria-hidden="true" />
+                <span className="truncate">{isTe ? 'అంతర్గత పోర్టల్' : 'Internal Portal'}</span>
+              </span>
+              <ExternalLink className="w-3 h-3 opacity-60 shrink-0" aria-hidden="true" />
+            </a>
             {role === 'staff' && (
               <NavLink
                 to="/staff"
@@ -262,7 +290,31 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                   <UserCog className="w-4 h-4 text-mango shrink-0" aria-hidden="true" />
                   <span>{isTe ? 'ప్రొఫైల్ సవరించు & సహాయం' : 'Edit profile & support'}</span>
                 </button>
-                {isDemoMode && (
+                <div className="pt-3 border-t border-hairline flex flex-wrap gap-2">
+              <a
+                href="https://ai-markvent.vercel.app/"
+                className="inline-flex items-center gap-1.5 rounded-md border border-hairline-strong bg-warm-band/60 px-3 py-1.5 text-xs font-semibold text-ink"
+              >
+                <Home className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{isTe ? 'ప్రధాన సైట్' : 'Main Site'}</span>
+              </a>
+              <a
+                href="https://ai-markvent.vercel.app/vendor-portal/"
+                className="inline-flex items-center gap-1.5 rounded-md border border-hairline-strong bg-warm-band/60 px-3 py-1.5 text-xs font-semibold text-ink"
+              >
+                <Store className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{isTe ? 'వెండర్ పోర్టల్' : 'Vendor Portal'}</span>
+              </a>
+              <a
+                href="https://ai-markvent.vercel.app/internal-portal/"
+                className="inline-flex items-center gap-1.5 rounded-md border border-hairline-strong bg-warm-band/60 px-3 py-1.5 text-xs font-semibold text-ink"
+              >
+                <Landmark className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{isTe ? 'అంతర్గత పోర్టల్' : 'Internal Portal'}</span>
+              </a>
+            </div>
+
+            {isDemoMode && (
                   <button
                     role="menuitem"
                     type="button"
@@ -298,19 +350,36 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
       <div className="flex-1 flex flex-col min-w-0 lg:pl-64">
         <header className="sticky top-0 z-30 bg-canvas/95 backdrop-blur-sm border-b border-hairline">
           <div className="h-1.5 w-full toran-ribbon" aria-hidden="true" />
-          <div className="max-w-5xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-3">
+          <div className="max-w-5xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 lg:hidden min-w-0">
               <img src="/brand/icon.png" alt="AiMarkVent" className="w-7 h-7 object-contain shrink-0" />
+              <img
+                src="/brand/ap-government-logo.webp"
+                alt="Government of Andhra Pradesh"
+                className="w-7 h-7 rounded-full object-contain bg-white border border-hairline shrink-0"
+              />
               <span className="font-heading font-bold text-ink truncate">{t.brand}</span>
             </div>
 
-            <div className="hidden lg:flex items-center gap-2 min-w-0">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-mango-soft border border-mango/25 px-2.5 py-0.5 text-xs font-semibold text-mango">
+            <div className="hidden lg:flex items-center gap-3 min-w-0">
+              <div className="ap-crest-pill flex items-center gap-2.5 rounded-full pl-1 pr-3.5 py-1">
+                <img
+                  src="/brand/ap-government-logo.webp"
+                  alt="Government of Andhra Pradesh emblem"
+                  className="w-8 h-8 rounded-full object-contain bg-white shrink-0"
+                />
+                <div className="leading-tight">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#102552]">
+                    {isTe ? 'ఆంధ్రప్రదేశ్ ప్రభుత్వం' : 'Government of Andhra Pradesh'}
+                  </p>
+                  <p className="text-[10.5px] font-semibold text-mango">
+                    {t.pilotBadge} · {isTe ? 'ఏక గవాక్ష సేవలు' : 'Single-Window Pilot'}
+                  </p>
+                </div>
+              </div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-mango-soft border border-mango/25 px-2.5 py-0.5 text-[11px] font-semibold text-mango">
                 <Scale className="w-3 h-3" aria-hidden="true" />
-                <span>{t.pilotBadge}</span>
-              </span>
-              <span className="text-xs text-ink-subtle">
-                {isTe ? 'ఫేజ్ 1 · ఆన్‌లైన్ చెల్లింపులు ఫేజ్ 2' : 'Phase 1 · Online payments in Phase 2'}
+                <span>{isTe ? 'ఫేజ్ 1' : 'Phase 1'}</span>
               </span>
             </div>
 
@@ -472,6 +541,30 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                   </NavLink>
                 );
               })}
+            </div>
+
+            <div className="pt-3 border-t border-hairline flex flex-wrap gap-2">
+              <a
+                href="https://ai-markvent.vercel.app/"
+                className="inline-flex items-center gap-1.5 rounded-md border border-hairline-strong bg-warm-band/60 px-3 py-1.5 text-xs font-semibold text-ink"
+              >
+                <Home className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{isTe ? 'ప్రధాన సైట్' : 'Main Site'}</span>
+              </a>
+              <a
+                href="https://ai-markvent.vercel.app/vendor-portal/"
+                className="inline-flex items-center gap-1.5 rounded-md border border-hairline-strong bg-warm-band/60 px-3 py-1.5 text-xs font-semibold text-ink"
+              >
+                <Store className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{isTe ? 'వెండర్ పోర్టల్' : 'Vendor Portal'}</span>
+              </a>
+              <a
+                href="https://ai-markvent.vercel.app/internal-portal/"
+                className="inline-flex items-center gap-1.5 rounded-md border border-hairline-strong bg-warm-band/60 px-3 py-1.5 text-xs font-semibold text-ink"
+              >
+                <Landmark className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{isTe ? 'అంతర్గత పోర్టల్' : 'Internal Portal'}</span>
+              </a>
             </div>
 
             {isDemoMode && (

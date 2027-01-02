@@ -85,7 +85,7 @@ export const SAMPLE_VENDORS: VendorProfile[] = [
     maxGuestCapacity: 1200,
     availabilityStatus: 'limited',
     aboutEn:
-      'Single-point event coordination across Vijayawada and Ibrahimpatnam, covering stage design, traditional Andhra dining, and candid photography.',
+      'Full event planning in Vijayawada and Ibrahimpatnam: stage, Andhra food, and photos.',
     aboutTe:
       'విజయవాడ మరియు ఇబ్రహీంపట్నం ప్రాంతాల్లో స్టేజ్ డిజైన్, సంప్రదాయ ఆంధ్ర భోజనం మరియు ఫోటోగ్రఫీతో పూర్తి స్థాయి ఈవెంట్ ఏర్పాట్లు.',
     yearsExperience: 8,
@@ -109,7 +109,7 @@ export const SAMPLE_VENDORS: VendorProfile[] = [
     maxGuestCapacity: 400,
     availabilityStatus: 'available',
     aboutEn:
-      'Specialists in vegetarian banana-leaf feasts, modular pandals, and evening lighting. Document verification is currently in progress.',
+      'Vegetarian banana-leaf meals, tents, and evening lights. Paper check is still going on.',
     aboutTe:
       'శాకాహార విస్తరాకు భోజనాలు, మాడ్యులర్ పందిళ్లు మరియు సాయంత్రం లైటింగ్ నిపుణులు. ధృవీకరణ ప్రస్తుతం పెండింగ్‌లో ఉంది.',
     yearsExperience: 4,
@@ -311,7 +311,7 @@ export const SAMPLE_QUOTATIONS: Quotation[] = [
       { serviceId: 'catering', description: '90-guest veg dinner buffet', amount: 47500 },
       { serviceId: 'photography', description: '4-hour event photography & digital album', amount: 19000 },
     ],
-    terms: 'Completed offline settlement. Sample archived quotation.',
+    terms: 'Paid directly. Old sample quote.',
     validUntil: '2026-11-01',
     status: 'accepted',
     createdAt: '2026-10-09T11:00:00.000Z',
@@ -379,19 +379,19 @@ export const SAMPLE_PERMISSIONS: PermissionItem[] = [
     departmentPlaceholderTe: '[నమూనా] స్థానిక మునిసిపల్ / పౌర కార్యాలయం',
     purposePlaceholderEn: 'Confirm applicable venue, waste, or signage requirements directly with this office.',
     purposePlaceholderTe: 'వర్తించే వేదిక లేదా సూచికల నియమాలను ఈ కార్యాలయంతో నేరుగా నిర్ధారించుకోండి.',
-    requiredDocs: ['ID proof (placeholder)', 'Venue booking letter (placeholder)', 'Event schedule summary'],
+    requiredDocs: ['ID proof (sample)', 'Hall booking letter (sample)', 'Event plan summary'],
     status: 'clarification_needed',
     submissionChannel: 'external_manual',
     triggeredBy: 'Food service / amplified sound',
     clarificationRequest:
-      'Sample coordinator note: Please confirm expected closing time and attach updated venue layout sketch if applicable.',
-    staffNote: 'Placeholder status for Stage 2 testing — no official rules assumed.',
+      'Sample note: Please tell us your end time and add a hall layout if you have one.',
+    staffNote: 'Sample item for testing only.',
     auditTrail: [
       {
         id: 'aud-p1-1',
         at: '2026-12-17T09:00:00.000Z',
         actor: 'system',
-        actionEn: 'Preliminary consultation flagged. Confirm requirement directly with the department.',
+        actionEn: 'Added as a sample check. Ask the office directly.',
         actionTe: 'ప్రాథమిక సంప్రదింపుగా గుర్తించబడింది. శాఖతో నేరుగా నిర్ధారించండి.',
       },
       {
@@ -478,7 +478,7 @@ export const SAMPLE_PAYMENTS: PaymentRecord[] = [
     paidAmount: 0,
     refundAmount: 0,
     paymentStatus: 'pending',
-    paymentMethodNote: 'Online payment disabled until payment & refund rules are finalized',
+    paymentMethodNote: 'No online payment yet. Rules are still being set.',
     issuedDate: '2026-12-19',
     isSample: true,
     createdAt: '2026-12-19T16:00:00.000Z',
@@ -496,7 +496,7 @@ export const SAMPLE_TICKETS: SupportTicket[] = [
     description: 'Can we confirm whether overtime is charged per 30 minutes or per full hour?',
     status: 'in_review',
     staffResponse:
-      'Sample coordinator update: We have noted your query and flagged it for vendor clarification before confirmation.',
+      'Sample reply: We asked the vendor to explain extra hour charges.',
     isSample: true,
     createdAt: '2026-12-20T12:15:00.000Z',
     updatedAt: '2026-12-21T09:40:00.000Z',
@@ -511,10 +511,10 @@ export const SAMPLE_NOTIFICATIONS: AppNotification[] = [
     userId: DEMO_CUSTOMER_ID,
     eventId: 'evt-sruthi-engagement',
     type: 'permission_update',
-    titleEn: 'Permission clarification requested',
+    titleEn: 'More details needed',
     titleTe: 'అనుమతిపై వివరణ కోరబడింది',
     bodyEn:
-      '[Placeholder] Local Municipal / Civic Office requested a clarification for "Sruthi\'s Engagement Ceremony".',
+      'Local Town Office asked for more details for "Sruthi\'s Engagement Ceremony".',
     bodyTe:
       '"Sruthi\'s Engagement Ceremony" కోసం [నమూనా] స్థానిక మునిసిపల్ / పౌర కార్యాలయం వివరణ కోరింది.',
     createdAt: '2026-12-22T11:32:00.000Z',
@@ -524,10 +524,10 @@ export const SAMPLE_NOTIFICATIONS: AppNotification[] = [
     userId: DEMO_CUSTOMER_ID,
     eventId: 'evt-sruthi-engagement',
     type: 'new_quotation',
-    titleEn: '3 quotations received',
+    titleEn: '3 quotes received',
     titleTe: '3 కొటేషన్లు అందాయి',
     bodyEn:
-      'Compare quotes for "Sruthi\'s Engagement Ceremony" side by side on the Quotations sheet.',
+      'Compare 3 quotes for "Sruthi\'s Engagement Ceremony".',
     bodyTe:
       '"Sruthi\'s Engagement Ceremony" కోసం వచ్చిన కొటేషన్లను పక్కపక్కనే పోల్చి చూడండి.',
     createdAt: '2026-12-19T14:22:00.000Z',
@@ -537,10 +537,10 @@ export const SAMPLE_NOTIFICATIONS: AppNotification[] = [
     userId: DEMO_CUSTOMER_ID,
     eventId: 'evt-gruhapravesam',
     type: 'status_change',
-    titleEn: 'Enquiry submitted',
+    titleEn: 'Request sent',
     titleTe: 'విచారణ సమర్పించబడింది',
     bodyEn:
-      'Your enquiry for "New Home Gruhapravesam & Lunch" is open for NTR District vendors to quote.',
+      'Your request for "New Home Gruhapravesam & Lunch" is live. Vendors can send quotes.',
     bodyTe:
       '"New Home Gruhapravesam & Lunch" కోసం మీ విచారణ ఎన్టీఆర్ జిల్లా వెండర్లకు పంపబడింది.',
     readAt: '2026-12-21T07:10:00.000Z',

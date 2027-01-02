@@ -111,7 +111,7 @@ export const DashboardPage: React.FC = () => {
             <p className="mt-2 text-sm sm:text-base text-white/80 leading-relaxed">
               {isTe
                 ? 'ఆంధ్రప్రదేశ్ ప్రభుత్వ ఎన్టీఆర్ జిల్లా పైలట్‌లో రాబోయే ఈవెంట్లు, వెండర్ కొటేషన్లు, బడ్జెట్ మరియు అనుమతుల స్థితి ఒకే చోట.'
-                : 'See your upcoming events, compare checked vendor prices, watch your budget, and track permissions — all in one easy place.'}
+                : 'See events, compare prices, check budgets, and track permissions here.'}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link
@@ -318,7 +318,7 @@ export const DashboardPage: React.FC = () => {
           body={
             isTe
               ? 'మీ మొదటి ఈవెంట్ అవసరాలను నమోదు చేసి ఎన్టీఆర్ జిల్లా వెండర్ల నుండి కొటేషన్లు పొందండి.'
-              : 'Enter your event details once to get easy-to-compare prices from NTR District vendors.'
+              : 'Enter your event once to get vendor prices.'
           }
           action={
             <Link
@@ -388,7 +388,7 @@ export const DashboardPage: React.FC = () => {
               <p className="text-sm text-ink-muted border-y border-hairline py-4">
                 {isTe
                   ? 'ప్రస్తుతం పెండింగ్ అనుమతి వివరణలు లేవు.'
-                  : 'No permission updates need your answer right now.'}
+                  : 'No office asks for more details right now.'}
               </p>
             ) : (
               <ul className="divide-y divide-hairline border-y border-hairline">
@@ -430,7 +430,7 @@ export const DashboardPage: React.FC = () => {
                     <span className="text-ink">
                       {isTe
                         ? `${newQuotes.length} వెండర్ కొటేషన్లను పోల్చి నిర్ణయం తీసుకోండి.`
-                        : `Compare ${newQuotes.length} waiting vendor quote(s).`}
+                        : `Check ${newQuotes.length} new vendor quote(s).`}
                     </span>
                   </div>
                   <Link
@@ -473,7 +473,7 @@ export const DashboardPage: React.FC = () => {
               )}
               {newQuotes.length === 0 && drafts.length === 0 && openTickets.length === 0 && (
                 <li className="py-4 text-ink-muted">
-                  {isTe ? 'పెండింగ్ పనులు ఏవీ లేవు.' : 'Everything is up to date.'}
+                  {isTe ? 'పెండింగ్ పనులు ఏవీ లేవు.' : 'Nothing left to do right now.'}
                 </li>
               )}
             </ul>

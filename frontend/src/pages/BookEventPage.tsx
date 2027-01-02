@@ -418,12 +418,12 @@ export const BookEventPage: React.FC = () => {
               <legend className="text-sm font-semibold text-ink mb-1">
                 {lang === 'te'
                   ? 'ఈవెంట్ లక్షణాలు (ప్రాథమిక అనుమతుల జాబితా కోసం — ఐచ్ఛికం)'
-                  : 'Extra event details (to list offices you may need to check — optional)'}
+                  : 'Extra details (helps list offices to check)'}
               </legend>
               <p className="text-xs text-ink-muted mb-2.5">
                 {lang === 'te'
                   ? 'మీ ఎంపికల ఆధారంగా సంప్రదించాల్సిన ప్రాథమిక శాఖలను మాత్రమే సూచిస్తాము.'
-                  : 'Helps show which offices you may need to check with. Always confirm rules with each office.'}
+                  : 'Shows offices you may need to ask. Always check rules directly.'}
               </p>
               <div className="grid sm:grid-cols-2 gap-2">
                 {EVENT_CHARACTERISTICS.map((ch) => {

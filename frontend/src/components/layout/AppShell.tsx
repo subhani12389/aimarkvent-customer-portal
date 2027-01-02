@@ -229,7 +229,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
             onClick={() => setProfileMenuOpen((v) => !v)}
             aria-expanded={profileMenuOpen}
             aria-haspopup="menu"
-            title={user ? `${user.fullName} — ${isTe ? 'ప్రొఫైల్ మార్చండి' : 'Manage profile'}` : 'Profile'}
+            title={user ? `${user.fullName} — ${isTe ? 'ప్రొఫైల్ మార్చండి' : 'Change profile'}` : 'Profile'}
             className="flex items-center gap-2.5 min-w-0 flex-1 text-left rounded-lg py-1 px-1 hover:bg-white/10 transition-colors cursor-pointer"
           >
             <span className="toran-avatar w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold text-white shadow-sm ring-1 ring-white/25 shrink-0">
@@ -530,7 +530,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
           <div className="relative z-10 w-full rounded-t-2xl bg-canvas border-t border-hairline max-h-[82vh] overflow-y-auto p-5 space-y-4">
             <div className="flex items-center justify-between border-b border-hairline pb-3">
               <p className="font-heading text-lg font-bold text-ink">
-                {isTe ? 'అన్ని పేజీలు' : 'All portal pages'}
+                {isTe ? 'అన్ని పేజీలు' : 'All pages'}
               </p>
               <button
                 type="button"
@@ -622,7 +622,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                   }}
                   className="rounded-md border border-hairline-strong px-3 py-1.5 text-xs font-semibold text-ink cursor-pointer"
                 >
-                  {isTe ? 'డేటా రీసెట్' : 'Reset demo'}
+                  {isTe ? 'డేటా రీసెట్' : 'Reset sample'}
                 </button>
               </div>
             )}

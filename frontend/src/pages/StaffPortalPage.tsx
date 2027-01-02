@@ -55,7 +55,7 @@ export const StaffPortalPage: React.FC = () => {
     setToast(
       isTe
         ? 'అనుమతి స్థితి అప్‌డేట్ అయింది. కస్టమర్‌కు నోటిఫికేషన్ పంపబడింది.'
-        : 'Permission status saved and customer told.'
+        : 'Status saved! We alerted the customer.'
     );
   };
 
@@ -70,7 +70,7 @@ export const StaffPortalPage: React.FC = () => {
     setToast(
       isTe
         ? 'సహాయ అభ్యర్థన అప్‌డేట్ అయింది. కస్టమర్‌కు నోటిఫికేషన్ పంపబడింది.'
-        : 'Help request updated and customer told.'
+        : 'Reply saved! We alerted the customer.'
     );
   };
 
@@ -84,7 +84,7 @@ export const StaffPortalPage: React.FC = () => {
         <p className="mt-1 text-sm sm:text-base text-ink-muted">
           {isTe
             ? 'అనుమతుల స్థితిని అప్‌డేట్ చేయండి, వెండర్లను ధృవీకరించండి మరియు ఫిర్యాదులకు స్పందించండి.'
-            : 'Update permission statuses, check vendors, and reply to customer help requests.'}
+            : 'Update permissions, check vendors, and reply to requests.'}
         </p>
       </header>
       <div className="toran-divider -mt-7 w-28" aria-hidden="true" />

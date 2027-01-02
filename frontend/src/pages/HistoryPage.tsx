@@ -62,7 +62,7 @@ export const HistoryPage: React.FC = () => {
           <p className="mt-1 text-sm sm:text-base text-ink-muted">
             {isTe
               ? 'ప్రస్తుత & గత బుకింగ్‌లు, ఇన్‌వాయిస్‌లు, రీఫండ్ స్థితి మరియు మళ్లీ బుకింగ్.'
-              : 'See your current and past events, bills, payments, refunds, or book the same event again.'}
+              : 'See past events, bills, refunds, or book again.'}
           </p>
         </div>
         <button
@@ -99,7 +99,7 @@ export const HistoryPage: React.FC = () => {
         </div>
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
-            {isTe ? 'గత బుకింగ్‌లు' : 'Past / closed'}
+            {isTe ? 'గత బుకింగ్‌లు' : 'Done / Closed'}
           </p>
           <p className="font-heading text-2xl font-bold text-ink tabular-nums mt-0.5">
             {pastBookings.length}
@@ -107,7 +107,7 @@ export const HistoryPage: React.FC = () => {
         </div>
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
-            {isTe ? 'నమోదైన చెల్లింపు' : 'Recorded paid'}
+            {isTe ? 'నమోదైన చెల్లింపు' : 'Total paid'}
           </p>
           <p className="font-heading text-2xl font-bold text-mango tabular-nums mt-0.5">
             {formatINR(totalPaid)}

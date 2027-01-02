@@ -74,7 +74,7 @@ export const BudgetPage: React.FC = () => {
         subtitle={
           isTe
             ? 'ప్రతి సేవకు మీరు వేసుకున్న అంచనా బడ్జెట్‌ను వెండర్ కొటేషన్లతో పోల్చి చూడండి.'
-            : 'Compare your budget for each service with vendor quotes and see if anything costs more.'
+            : 'Compare your budget with vendor quotes for each service.'
         }
         actions={
           events.length > 0 ? (
@@ -180,7 +180,7 @@ export const BudgetPage: React.FC = () => {
                 <p className="text-xs text-ink-muted mt-0.5">
                   {isTe
                     ? 'ఈ పోలిక మీరు ఎంచుకున్న వెండర్ కొటేషన్ ఆధారంగా చూపిస్తోంది.'
-                    : 'Using the vendor quote picked above. Check any service marked "Not quoted".'}
+                    : 'Showing the quote picked above. Watch for "Not quoted" items.'}
                 </p>
               </div>
             </div>
@@ -190,7 +190,7 @@ export const BudgetPage: React.FC = () => {
               <span>
                 {isTe
                   ? 'ఈ ఈవెంట్‌కు ఇంకా వెండర్ కొటేషన్లు రాలేదు. కింద మీ అంచనా బడ్జెట్ మాత్రమే కనిపిస్తోంది.'
-                  : 'No vendor quotes for this event yet. Showing your budget only.'}
+                  : 'No quotes yet. Showing your budget only.'}
               </span>
             </div>
           )}
@@ -240,7 +240,7 @@ export const BudgetPage: React.FC = () => {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-sm bg-marigold" aria-hidden="true" />
-                {isTe ? 'కొటేషన్ (బడ్జెట్ లోపల)' : 'Quote (within budget)'}
+                {isTe ? 'కొటేషన్ (బడ్జెట్ లోపల)' : 'Within budget'}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-sm bg-kumkum" aria-hidden="true" />

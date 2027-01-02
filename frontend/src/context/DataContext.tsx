@@ -426,7 +426,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         })),
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to load records.');
+      setError(err instanceof Error ? err.message : 'Could not load your details. Refresh or try again.');
     } finally {
       setLoading(false);
     }
@@ -561,9 +561,9 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
                   userId: DEMO_CUSTOMER_ID,
                   eventId: savedEvent.id,
                   type: 'status_change' as const,
-                  titleEn: 'Enquiry submitted',
+                  titleEn: 'Request sent',
                   titleTe: 'విచారణ సమర్పించబడింది',
-                  bodyEn: `"${savedEvent.title}" is now open for NTR District vendors to send quotations.`,
+                  bodyEn: `"${savedEvent.title}" is open. Vendors can now send quotes.`,
                   bodyTe: `"${savedEvent.title}" ఇప్పుడు ఎన్టీఆర్ జిల్లా వెండర్ల కొటేషన్ల కోసం సిద్ధంగా ఉంది.`,
                   createdAt: now,
                 },
@@ -630,7 +630,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
           userId: DEMO_CUSTOMER_ID,
           eventId,
           type: 'change_request',
-          titleEn: requestType === 'cancellation' ? 'Cancellation requested' : 'Change requested',
+          titleEn: requestType === 'cancellation' ? 'Cancel request sent' : 'Change request sent',
           titleTe:
             requestType === 'cancellation' ? 'రద్దు అభ్యర్థన నమోదైంది' : 'మార్పు అభ్యర్థన నమోదైంది',
           bodyEn: `${event?.title ?? 'Event'}: ${reason}`,
@@ -719,7 +719,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 paidAmount: 0,
                 refundAmount: 0,
                 paymentStatus: 'pending' as const,
-                paymentMethodNote: 'Offline payment only — online payment not enabled yet',
+                paymentMethodNote: 'Direct payment only. No online payment yet.',
                 issuedDate: now.slice(0, 10),
                 isSample: false,
                 createdAt: now,
@@ -734,7 +734,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
           type: 'status_change',
           titleEn: 'Event confirmed',
           titleTe: 'ఈవెంట్ నిర్ధారించబడింది',
-          bodyEn: `You accepted the quotation from ${vendor?.businessName ?? 'vendor'} for "${event?.title ?? 'your event'}".`,
+          bodyEn: `You accepted ${vendor?.businessName ?? 'vendor'}'s quote for "${event?.title ?? 'your event'}".`,
           bodyTe: `"${event?.title ?? 'మీ ఈవెంట్'}" కోసం ${vendor?.businessNameTe ?? 'వెండర్'} కొటేషన్‌ను ఆమోదించారు.`,
           createdAt: now,
         };
@@ -804,7 +804,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
           type: 'quote_action',
           titleEn: 'Change request sent',
           titleTe: 'మార్పు అభ్యర్థన పంపబడింది',
-          bodyEn: `Asked ${vendor?.businessName ?? 'vendor'} for quote updates.`,
+          bodyEn: `You asked ${vendor?.businessName ?? 'vendor'} to update their quote.`,
           bodyTe: `${vendor?.businessNameTe ?? 'వెండర్'} నుండి కొటేషన్ మార్పులు కోరారు.`,
           createdAt: now,
         };
@@ -905,9 +905,9 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
           userId: DEMO_CUSTOMER_ID,
           eventId: input.eventId,
           type: 'new_quotation',
-          titleEn: existing ? 'Quotation updated' : 'New quotation received',
+          titleEn: existing ? 'Quote updated' : 'New quote received',
           titleTe: existing ? 'కొటేషన్ సవరించబడింది' : 'కొత్త కొటేషన్ వచ్చింది',
-          bodyEn: `${vendor?.businessName ?? 'A vendor'} ${existing ? 'updated their' : 'sent a'} quotation for "${event?.title ?? 'your event'}".`,
+          bodyEn: `${vendor?.businessName ?? 'A vendor'} ${existing ? 'updated their' : 'sent a'} quote for "${event?.title ?? 'your event'}".`,
           bodyTe: `"${event?.title ?? 'మీ ఈవెంట్'}" కోసం ${vendor?.businessNameTe ?? 'వెండర్'} కొటేషన్ ${existing ? 'సవరించారు' : 'పంపారు'}.`,
           createdAt: now,
         };
@@ -1022,7 +1022,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         const { data, error: dlErr } = await supabase.storage
           .from('event-documents')
           .createSignedUrl(doc.storagePath, 60);
-        if (dlErr || !data?.signedUrl) throw dlErr || new Error('Download unavailable.');
+        if (dlErr || !data?.signedUrl) throw dlErr || new Error('Could not download this paper. Try again in a moment.');
         window.open(data.signedUrl, '_blank', 'noopener,noreferrer');
         return;
       }
@@ -1043,7 +1043,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         `Uploaded: ${doc.createdAt}`,
         `Access: ${doc.authorizedNote}`,
         '',
-        doc.isSample ? 'NOTE: Clearly marked sample placeholder record.' : '',
+        doc.isSample ? 'Note: This is a sample paper for testing.' : '',
       ].join('\n');
       const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -1081,9 +1081,9 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
           userId: DEMO_CUSTOMER_ID,
           eventId: target?.eventId,
           type: 'permission_update',
-          titleEn: 'Permission resubmitted',
+          titleEn: 'Reply sent',
           titleTe: 'అనుమతి వివరణ మళ్లీ సమర్పించబడింది',
-          bodyEn: `Your response for ${target?.departmentPlaceholderEn ?? 'permission item'} was recorded for staff review.`,
+          bodyEn: `Our team will check your reply for ${target?.departmentPlaceholderEn ?? 'this item'}.`,
           bodyTe: `${target?.departmentPlaceholderTe ?? 'అనుమతి'} కోసం మీ వివరణ నమోదైంది.`,
           createdAt: now,
         };
@@ -1102,7 +1102,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
                       id: `aud-${Date.now()}`,
                       at: now,
                       actor: 'customer',
-                      actionEn: `Customer responded and resubmitted: "${response.slice(0, 80)}${response.length > 80 ? '…' : ''}"`,
+                      actionEn: `You replied and sent it again: "${response.slice(0, 80)}${response.length > 80 ? '…' : ''}"`,
                       actionTe: `కస్టమర్ వివరణ ఇచ్చి మళ్లీ సమర్పించారు.`,
                     },
                   ],
@@ -1167,7 +1167,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
                       id: `aud-${Date.now()}`,
                       at: now,
                       actor: 'staff',
-                      actionEn: `Status updated to "${status.replace('_', ' ')}"${clarificationRequest ? ` — clarification noted` : ''}.`,
+                      actionEn: `Status changed to "${status.replace('_', ' ')}"${clarificationRequest ? '. Details added' : ''}.`,
                       actionTe: `స్థితి "${status.replace('_', ' ')}" గా అప్‌డేట్ చేయబడింది.`,
                     },
                   ],
@@ -1298,7 +1298,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
           userId: DEMO_CUSTOMER_ID,
           eventId: target?.eventId,
           type: 'support_update',
-          titleEn: 'Support ticket updated',
+          titleEn: 'Help request updated',
           titleTe: 'సహాయ అభ్యర్థన అప్‌డేట్ అయింది',
           bodyEn: `${target?.ticketCode ?? 'Ticket'}: ${staffResponse}`,
           bodyTe: `${target?.ticketCode ?? 'టికెట్'}: ${staffResponse}`,

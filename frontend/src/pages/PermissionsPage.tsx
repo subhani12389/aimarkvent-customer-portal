@@ -63,7 +63,7 @@ export const PermissionsPage: React.FC = () => {
         subtitle={
           isTe
             ? 'సంప్రదించాల్సిన శాఖలు (నమూనా), అవసరమైన పత్రాలు మరియు దరఖాస్తు స్థితి.'
-            : 'Offices you may need to check with, papers to keep ready, and status updates.'
+            : 'Offices to check, papers to keep ready, and updates.'
         }
         actions={
           <select
@@ -232,7 +232,7 @@ export const PermissionsPage: React.FC = () => {
                   <span className="rounded bg-warm-band border border-hairline px-2 py-0.5 font-medium text-ink-muted">
                     {isTe
                       ? 'బాహ్య / మాన్యువల్ దరఖాస్తు ట్రాకింగ్ — అధికారిక ప్రభుత్వ సమర్పణ కాదు'
-                      : 'Tracked here only — please apply directly at the government office'}
+                      : 'Tracking only. Apply directly at the office.'}
                   </span>
                   {item.triggeredBy && (
                     <span className="rounded bg-turmeric-soft px-2 py-0.5 font-medium text-ink">
@@ -296,7 +296,7 @@ export const PermissionsPage: React.FC = () => {
                 placeholder={
                   isTe
                     ? 'అడిగిన వివరాలను లేదా మీరు డాక్యుమెంట్స్‌లో అప్‌లోడ్ చేసిన పత్రం పేరును రాయండి…'
-                    : 'Write the details asked for, or mention the file you saved under Documents…'
+                    : 'Type your answer, or name the paper you saved in Documents.'
                 }
                 className="w-full rounded-md border border-hairline-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
               />

@@ -49,7 +49,7 @@ export function suggestPotentialDepartments(params: {
       departmentTe: '[ప్రాథమికం] మునిసిపల్ కార్పొరేషన్ / స్థానిక సంస్థ',
       purposeEn: 'Check with the local office about public space, cleaning, waste, or temporary tent rules.',
       purposeTe: 'పబ్లిక్ ప్రాంతం, పారిశుద్ధ్యం లేదా తాత్కాలిక నిర్మాణ నియమాలను స్థానిక కార్యాలయంతో నిర్ధారించుకోండి.',
-      requiredDocs: ['ID proof (placeholder)', 'Venue / site note (placeholder)', 'Event schedule summary'],
+      requiredDocs: ['ID proof (sample)', 'Place note (sample)', 'Event plan summary'],
       triggeredBy: params.venueSetting !== 'indoor' ? 'Outdoor/mixed venue' : 'Event scale',
     });
   }
@@ -62,7 +62,7 @@ export function suggestPotentialDepartments(params: {
       departmentTe: '[ప్రాథమికం] పోలీస్ & ట్రాఫిక్ శాఖ',
       purposeEn: 'Check if crowd, traffic, parking, or loudspeaker rules apply to your event place and time.',
       purposeTe: 'జనసమూహం, ట్రాఫిక్, పార్కింగ్ లేదా సౌండ్ సిస్టమ్ నియమాలు వర్తిస్తాయో లేదో నేరుగా నిర్ధారించుకోండి.',
-      requiredDocs: ['Organiser ID proof (placeholder)', 'Expected guest count & timing', 'Road / parking sketch (if applicable)'],
+      requiredDocs: ['Organiser ID proof (sample)', 'Guest count & time note', 'Parking sketch (if needed)'],
       triggeredBy: chars.has('public_road_use')
         ? 'Public-road use'
         : chars.has('amplified_sound')
@@ -79,7 +79,7 @@ export function suggestPotentialDepartments(params: {
       departmentTe: '[ప్రాథమికం] అగ్నిమాపక & భద్రతా సంప్రదింపు',
       purposeEn: 'Check fire-safety rules for big stages, tents, large crowds, or fireworks.',
       purposeTe: 'తాత్కాలిక స్టేజ్, పందిరి లేదా ప్రత్యేక ఎఫెక్ట్‌లకు అగ్ని భద్రతా నియమాలను నిర్ధారించుకోండి.',
-      requiredDocs: ['Venue layout / exits sketch (placeholder)', 'Stage / tent specs (if applicable)'],
+      requiredDocs: ['Hall layout / exits sketch (sample)', 'Stage / tent notes (if needed)'],
       triggeredBy: chars.has('fireworks_effects')
         ? 'Fireworks / special effects'
         : chars.has('temporary_stage')
@@ -94,9 +94,9 @@ export function suggestPotentialDepartments(params: {
       key: 'electrical',
       departmentEn: '[Check] Electricity Office',
       departmentTe: '[ప్రాథమికం] విద్యుత్ శాఖ సంప్రదింపు',
-      purposeEn: 'Check if extra power lines, LED screens, or generator safety checks are needed.',
+      purposeEn: 'Ask if extra power or generator checks are needed.',
       purposeTe: 'తాత్కాలిక విద్యుత్ లేదా జనరేటర్ భద్రతా నియమాలను నిర్ధారించుకోండి.',
-      requiredDocs: ['Power / generator load note (placeholder)', 'Vendor technician details (placeholder)'],
+      requiredDocs: ['Power / generator note (sample)', 'Technician details (sample)'],
       triggeredBy: 'Temporary electrical / generator',
     });
   }
@@ -109,7 +109,7 @@ export function suggestPotentialDepartments(params: {
       departmentTe: '[ప్రాథమికం] ఆహార భద్రత & ఆరోగ్య సంప్రదింపు',
       purposeEn: 'Check food hygiene rules with your caterer and the right local office.',
       purposeTe: 'క్యాటరింగ్ పరిశుభ్రత & ఆహార భద్రతా వివరాలను క్యాటరర్ మరియు సంబంధిత శాఖతో నిర్ధారించుకోండి.',
-      requiredDocs: ['Caterer details (placeholder)', 'Menu & serving headcount note'],
+      requiredDocs: ['Caterer details (sample)', 'Menu & guest count note'],
       triggeredBy: 'Food service / catering',
     });
   }
@@ -122,7 +122,7 @@ export function suggestPotentialDepartments(params: {
       departmentTe: '[ప్రాథమికం] వేదిక / స్థానిక అధికారుల నిర్ధారణ',
       purposeEn: 'Ask your hall manager or local office if any permission or notice is needed.',
       purposeTe: 'ఏదైనా అనుమతి లేదా సమాచారం అవసరమా అని మీ వేదిక నిర్వాహకులు మరియు స్థానిక అధికారులతో నిర్ధారించుకోండి.',
-      requiredDocs: ['Event schedule summary', 'ID proof (placeholder)'],
+      requiredDocs: ['Event plan summary', 'ID proof (sample)'],
       triggeredBy: 'General indoor event',
     });
   }

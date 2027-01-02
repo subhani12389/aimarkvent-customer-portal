@@ -183,7 +183,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       email?: string;
       preferredLanguage: Language;
     }) => {
-      if (!user) return { error: 'Not signed in.' };
+      if (!user) return { error: 'You are signed out. Please sign in and try again.' };
       if (isSupabaseConfigured && supabase && !user.isDemo) {
         const { error } = await supabase
           .from('profiles')
@@ -246,7 +246,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
 
       if (token.trim() !== '123456') {
-        return { error: 'In demo mode, please enter 123456 as the OTP.' };
+        return { error: 'Wrong code. In demo mode, type 123456.' };
       }
 
       const profile: UserProfile = {
@@ -300,7 +300,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           });
         }
         return {
-          message: 'Account created. Please check your email inbox if confirmation is enabled.',
+          message: 'Account created! Check your email to confirm it.',
         };
       }
 

@@ -85,11 +85,11 @@ export const DocumentsPage: React.FC = () => {
     setFormErr(null);
     setToast(null);
     if (!resolvedUploadEvent) {
-      setFormErr(isTe ? 'ముందుగా ఒక ఈవెంట్‌ను ఎంచుకోండి.' : 'Please select an event first.');
+      setFormErr(isTe ? 'ముందుగా ఒక ఈవెంట్‌ను ఎంచుకోండి.' : 'No event picked. Choose an event from the list first.');
       return;
     }
     if (!title.trim()) {
-      setFormErr(isTe ? 'డాక్యుమెంట్ పేరు నమోదు చేయండి.' : 'Enter a title for the document.');
+      setFormErr(isTe ? 'డాక్యుమెంట్ పేరు నమోదు చేయండి.' : 'Paper name is empty. Type a short name for this paper.');
       return;
     }
     setUploading(true);
@@ -106,10 +106,10 @@ export const DocumentsPage: React.FC = () => {
       setToast(
         isTe
           ? 'డాక్యుమెంట్ సురక్షితంగా జోడించబడింది (అధికృత వ్యక్తులకు మాత్రమే).'
-          : 'Document saved safely. Only you and our approved team can see it.'
+          : 'Paper saved! Only you and our team can see it.'
       );
     } catch (err) {
-      setFormErr(err instanceof Error ? err.message : 'Upload failed.');
+      setFormErr(err instanceof Error ? err.message : 'Upload did not work. Try a smaller file or try again.');
     } finally {
       setUploading(false);
     }
@@ -128,7 +128,7 @@ export const DocumentsPage: React.FC = () => {
         <p className="mt-1 text-sm sm:text-base text-ink-muted">
           {isTe
             ? 'ఈవెంట్ చెక్‌లిస్ట్, రసీదులు మరియు NOCలను ఒకే చోట సురక్షితంగా ఉంచండి.'
-            : 'Keep your lists, payment receipts, hall plans, and permission letters safe in one place.'}
+            : 'Keep lists, receipts, hall plans, and letters safe here.'}
         </p>
       </header>
       <div className="toran-divider -mt-2 w-28" aria-hidden="true" />
@@ -223,7 +223,7 @@ export const DocumentsPage: React.FC = () => {
 
             <div>
               <label htmlFor="doc-file" className="block text-xs font-semibold text-ink mb-1">
-                {isTe ? 'ఫైల్ ఎంచుకోండి (PDF, JPG, PNG, TXT)' : 'Pick a file (PDF, JPG, PNG, TXT)'}
+                {isTe ? 'ఫైల్ ఎంచుకోండి (PDF, JPG, PNG, TXT)' : 'Choose file (PDF, photo, or text)'}
               </label>
               <input
                 ref={fileRef}
@@ -305,7 +305,7 @@ export const DocumentsPage: React.FC = () => {
               body={
                 isTe
                   ? 'రసీదులు, చెక్‌లిస్ట్ లేదా NOCలను ఇక్కడ అప్‌లోడ్ చేసి సురక్షితంగా ఉంచండి.'
-                  : 'Add receipts, lists, or letters on the left to keep them all together.'
+                  : 'Add a receipt, list, or letter on the left to save it.'
               }
             />
           ) : (

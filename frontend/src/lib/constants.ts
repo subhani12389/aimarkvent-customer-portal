@@ -16,7 +16,7 @@ export interface MandalOption {
  */
 export const NTR_DISTRICT_MANDALS: MandalOption[] = [
   // Vijayawada Division (Stage 1 initial pilot)
-  { id: 'vijayawada', en: 'Vijayawada (Urban/Central/East/West/North)', te: 'విజయవాడ', division: 'vijayawada', pilotStage: 1 },
+  { id: 'vijayawada', en: 'Vijayawada City', te: 'విజయవాడ', division: 'vijayawada', pilotStage: 1 },
   { id: 'vijayawada_rural', en: 'Vijayawada Rural', te: 'విజయవాడ రూరల్', division: 'vijayawada', pilotStage: 1 },
   { id: 'ibrahimpatnam', en: 'Ibrahimpatnam', te: 'ఇబ్రహీంపట్నం', division: 'vijayawada', pilotStage: 1 },
   { id: 'g_konduru', en: 'G. Konduru', te: 'జి. కొండూరు', division: 'vijayawada', pilotStage: 1 },
@@ -57,10 +57,10 @@ export const EVENT_TYPES: EventTypeOption[] = [
   { id: 'housewarming', en: 'Housewarming (Gruhapravesam)', te: 'గృహప్రవేశం' },
   { id: 'birthday', en: 'Birthday / Anniversary', te: 'పుట్టినరోజు / వార్షికోత్సవం' },
   { id: 'corporate', en: 'Corporate Event / Product Launch', te: 'కార్పొరేట్ ఈవెంట్' },
-  { id: 'conference', en: 'Conference / Seminar (MICE)', te: 'కాన్ఫరెన్స్ / సెమినార్ (MICE)' },
-  { id: 'exhibition', en: 'Exhibition / Trade Show (MICE)', te: 'ఎగ్జిబిషన్ / ట్రేడ్ షో' },
-  { id: 'institutional', en: 'College / Hospital / Institutional Event', te: 'సంస్థాగత / కళాశాల వేడుక' },
-  { id: 'community', en: 'Community / Public Cultural Gathering', te: 'సాంస్కృతిక / ప్రజా వేడుక' },
+  { id: 'conference', en: 'Conference / Seminar', te: 'కాన్ఫరెన్స్ / సెమినార్ (MICE)' },
+  { id: 'exhibition', en: 'Exhibition / Trade Show', te: 'ఎగ్జిబిషన్ / ట్రేడ్ షో' },
+  { id: 'institutional', en: 'College / Hospital / Group Event', te: 'సంస్థాగత / కళాశాల వేడుక' },
+  { id: 'community', en: 'Public / Cultural Event', te: 'సాంస్కృతిక / ప్రజా వేడుక' },
 ];
 
 export interface ServiceOption {
@@ -78,10 +78,10 @@ export const SERVICE_CATALOG: ServiceOption[] = [
   { id: 'led_power', en: 'LED Walls, Generators & Power', te: 'LED వాల్స్, జనరేటర్లు & విద్యుత్', suggestedBudget: 30000 },
   { id: 'photography', en: 'Photography & Video', te: 'ఫోటోగ్రఫీ & వీడియో', suggestedBudget: 35000 },
   { id: 'seating_tent', en: 'Shamiyana, Seating & Tent', te: 'షామియానా, సీటింగ్ & టెంట్', suggestedBudget: 20000 },
-  { id: 'priest_rituals', en: 'Traditional Ritual Supplies', te: 'సంప్రదాయ పూజా సామగ్రి', suggestedBudget: 12000 },
-  { id: 'hospitality', en: 'Guest Hospitality & Valet', te: 'అతిథి ఆతిథ్యం & వాలెట్', suggestedBudget: 18000 },
-  { id: 'transport_stay', en: 'Accommodation & Transportation', te: 'వసతి & రవాణా ఏర్పాట్లు', suggestedBudget: 28000 },
-  { id: 'event_manager', en: 'Event Manager / Anchor / Artist', te: 'ఈవెంట్ మేనేజర్ / యాంకర్ / కళాకారులు', suggestedBudget: 25000 },
+  { id: 'priest_rituals', en: 'Pooja / Ritual Items', te: 'సంప్రదాయ పూజా సామగ్రి', suggestedBudget: 12000 },
+  { id: 'hospitality', en: 'Guest Help & Valet Parking', te: 'అతిథి ఆతిథ్యం & వాలెట్', suggestedBudget: 18000 },
+  { id: 'transport_stay', en: 'Stay & Travel', te: 'వసతి & రవాణా ఏర్పాట్లు', suggestedBudget: 28000 },
+  { id: 'event_manager', en: 'Event Manager / Anchor / Singer', te: 'ఈవెంట్ మేనేజర్ / యాంకర్ / కళాకారులు', suggestedBudget: 25000 },
 ];
 
 export interface EventCharacteristicOption {
@@ -94,7 +94,7 @@ export interface EventCharacteristicOption {
 export const EVENT_CHARACTERISTICS: EventCharacteristicOption[] = [
   { id: 'large_gathering', en: 'Big crowd (250+ people)', te: 'పెద్ద ప్రజా సమూహం (250+ అతిథులు)' },
   { id: 'temporary_stage', en: 'Stage or tent / pandal setup', te: 'తాత్కాలిక స్టేజ్ / పందిరి నిర్మాణం' },
-  { id: 'public_road_use', en: 'Using a public road, procession, or street parking', te: 'పబ్లిక్ రోడ్డు వినియోగం / ఊరేగింపు' },
+  { id: 'public_road_use', en: 'Road use, parade, or street parking', te: 'పబ్లిక్ రోడ్డు వినియోగం / ఊరేగింపు' },
   { id: 'temporary_electrical', en: 'Extra power lines or generator', te: 'తాత్కాలిక విద్యుత్ / జనరేటర్ ఏర్పాటు' },
   { id: 'food_service', en: 'Food / catering at the event', te: 'ఆన్-సైట్ క్యాటరింగ్ / ఆహార సేవలు' },
   { id: 'amplified_sound', en: 'Loudspeaker, mike, or DJ sound', te: 'మైక్ / సౌండ్ సిస్టమ్ / DJ' },

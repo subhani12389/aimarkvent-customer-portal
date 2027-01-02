@@ -20,13 +20,13 @@ const FAQ_ITEMS = [
   {
     qEn: 'Does sending this form confirm my booking?',
     qTe: 'ఈవెంట్ వివరాలను సమర్పించడం నిర్ధారించిన బుకింగ్ అవుతుందా?',
-    aEn: 'No. Sending the form sends an enquiry so NTR District vendors can share prices. Your event is confirmed only after you accept a quote.',
+    aEn: 'No. Vendors send prices first. Your event is confirmed only after you accept a quote.',
     aTe: 'కాదు. మీరు సమర్పించే వివరాలు విచారణ మాత్రమే. మీరు ఒక వెండర్ కొటేషన్‌ను ఆమోదించిన తర్వాతే బుకింగ్ నిర్ధారించబడుతుంది.',
   },
   {
     qEn: 'Can other customers see my events, quotes, or papers?',
     qTe: 'నా విచారణలు, కొటేషన్లు లేదా డాక్యుమెంట్లను ఇతర కస్టమర్లు చూడగలరా?',
-    aEn: 'No. Every customer can see only their own records. Saved papers are only for you and our approved team.',
+    aEn: 'No. You see only your own events and papers.',
     aTe: 'లేదు. Supabase Row-Level Security (RLS) ద్వారా ప్రతి కస్టమర్ తమ సొంత రికార్డులను మాత్రమే చూడగలరు.',
   },
   {
@@ -137,7 +137,7 @@ export const SupportPage: React.FC = () => {
     setTicketMsg(
       isTe
         ? 'మీ ఫిర్యాదు / అభ్యర్థన నమోదైంది. ట్రాకింగ్ జాబితాలో స్థితిని చూడవచ్చు.'
-        : 'Your request is saved. Check the status below.'
+        : 'Request sent! Track its status below.'
     );
   };
 
@@ -157,7 +157,7 @@ export const SupportPage: React.FC = () => {
         <p className="mt-1 text-sm sm:text-base text-ink-muted">
           {isTe
             ? 'మీ ప్రొఫైల్ సవరించండి, ఫిర్యాదులు నమోదు చేయండి, వెండర్లకు రేటింగ్ ఇవ్వండి మరియు సహాయం పొందండి.'
-            : 'Update your details, report a problem, rate vendors after your event, and read common questions.'}
+            : 'Edit profile, ask for help, rate vendors, and read FAQs.'}
         </p>
       </header>
       <div className="toran-divider -mt-7 w-28" aria-hidden="true" />
@@ -203,8 +203,8 @@ export const SupportPage: React.FC = () => {
               >
                 <option value="individual">{isTe ? 'వ్యక్తిగత / కుటుంబం' : 'Individual / Family'}</option>
                 <option value="corporate">{isTe ? 'కార్పొరేట్ / వ్యాపారం' : 'Corporate / Business'}</option>
-                <option value="institution">{isTe ? 'విద్యా / ఆసుపత్రి / సంస్థ' : 'College / Hospital / Institution'}</option>
-                <option value="association">{isTe ? 'అసోసియేషన్ / నిర్వాహకులు' : 'Association / Event Organiser'}</option>
+                <option value="institution">{isTe ? 'విద్యా / ఆసుపత్రి / సంస్థ' : 'College / Hospital / Group'}</option>
+                <option value="association">{isTe ? 'అసోసియేషన్ / నిర్వాహకులు' : 'Club / Event Group'}</option>
               </select>
             </div>
             {customerSegment !== 'individual' && (
@@ -340,7 +340,7 @@ export const SupportPage: React.FC = () => {
                 required
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                placeholder={isTe ? 'సమస్యను సంక్షిప్తంగా రాయండి' : 'Short title for your problem'}
+                placeholder={isTe ? 'సమస్యను సంక్షిప్తంగా రాయండి' : 'What is the problem?'}
                 className="w-full rounded-md border border-hairline-strong bg-canvas px-3 py-2 text-sm text-ink"
               />
             </div>
@@ -423,7 +423,7 @@ export const SupportPage: React.FC = () => {
           <p className="text-sm text-ink-muted border-y border-hairline py-4">
             {isTe
               ? 'ఈవెంట్ పూర్తయిన తర్వాత ఇక్కడ వెండర్లకు రేటింగ్ ఇవ్వవచ్చు.'
-              : 'You can rate your vendor after your event is marked Done.'}
+              : 'You can rate vendors once your event is Done.'}
           </p>
         ) : (
           <ul className="divide-y divide-hairline border-y border-hairline">

@@ -2,8 +2,8 @@ import type { Language } from '../types';
 
 export const translations = {
   en: {
-    brand: 'AiMarkVent',
-    brandTagline: 'NTR District Event Portal',
+    brand: 'AI MARKVENT',
+    brandTagline: 'applied ideas aligned',
     pilotBadge: 'NTR District Pilot',
     sampleDataBadge: 'Sample data',
     demoModeBanner:
@@ -112,7 +112,7 @@ export const translations = {
       termsLink: 'Terms of Use',
       consentMid: ' and ',
       privacyLink: 'Privacy Policy',
-      consentSuffix: ' for the AiMarkVent NTR District pilot.',
+      consentSuffix: ' for the AI MARKVENT NTR District pilot.',
       consentRequired: 'Please accept the Terms of Use and Privacy Policy to continue.',
       privacyTitle: 'Privacy & Record Access',
       privacyNote:
@@ -331,8 +331,8 @@ export const translations = {
   },
 
   te: {
-    brand: 'AiMarkVent',
-    brandTagline: 'ఎన్టీఆర్ జిల్లా ఈవెంట్ పోర్టల్',
+    brand: 'AI MARKVENT',
+    brandTagline: 'applied ideas aligned',
     pilotBadge: 'ఎన్టీఆర్ జిల్లా పైలట్',
     sampleDataBadge: 'నమూనా డేటా',
     demoModeBanner:
@@ -433,7 +433,7 @@ export const translations = {
       registerBtn: 'కస్టమర్ ఖాతా తెరవండి',
       recoverBtn: 'పునరుద్ధరణ సూచనలు పంపండి',
       recoverSuccess: 'ఈ ఇమెయిల్‌కు ఖాతా ఉంటే, పునరుద్ధరణ సూచనలు సిద్ధం చేయబడ్డాయి.',
-      consentPrefix: 'నేను AiMarkVent ఎన్టీఆర్ జిల్లా పైలట్ ',
+      consentPrefix: 'నేను AI MARKVENT ఎన్టీఆర్ జిల్లా పైలట్ ',
       termsLink: 'వినియోగ నిబంధనలు',
       consentMid: ' మరియు ',
       privacyLink: 'గోప్యతా విధానం',

@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { useLang } from '../../i18n/LangContext';
+import { BrandLogo } from './BrandLogo';
 
 interface ModalProps {
   open: boolean;
@@ -37,9 +38,12 @@ export const Modal: React.FC<ModalProps> = ({ open, onClose, title, children }) 
       />
       <div className="relative z-10 w-full sm:max-w-lg rounded-t-xl sm:rounded-xl bg-canvas border border-hairline shadow-xl max-h-[90vh] overflow-y-auto">
         <div className="flex items-start justify-between gap-4 border-b border-hairline px-5 py-4">
-          <h2 id="modal-heading" className="font-heading text-lg font-semibold text-ink">
-            {title}
-          </h2>
+          <div className="flex flex-col gap-1.5">
+            <BrandLogo variant="watermark" className="self-start py-0.5 px-1.5" />
+            <h2 id="modal-heading" className="font-heading text-lg font-semibold text-ink">
+              {title}
+            </h2>
+          </div>
           <button
             type="button"
             onClick={onClose}

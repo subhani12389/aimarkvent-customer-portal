@@ -1036,7 +1036,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
 
       const content = [
-        'AiMarkVent Customer Portal — Document Record',
+        'AI MARKVENT Customer Portal — Document Record',
         `Title: ${doc.title}`,
         `Category: ${doc.category}`,
         `File: ${doc.fileName}`,

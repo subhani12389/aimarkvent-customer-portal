@@ -6,6 +6,7 @@ import {
   ShieldX,
   UserCheck,
 } from 'lucide-react';
+import { BrandLogo } from '../components/ui/BrandLogo';
 import {
   PermissionStatusBadge,
   TicketStatusBadge,
@@ -76,6 +77,7 @@ export const StaffPortalPage: React.FC = () => {
   return (
     <div className="space-y-10">
       <header>
+        <BrandLogo variant="watermark" className="mb-2" />
         <h1 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
           {isTe ? 'సిబ్బంది నియంత్రణ స్క్రీన్' : 'Staff Console (Supporting Screen)'}
         </h1>

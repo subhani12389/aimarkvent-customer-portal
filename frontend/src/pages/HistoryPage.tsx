@@ -5,6 +5,7 @@ import {
   Repeat,
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
+import { BrandLogo } from '../components/ui/BrandLogo';
 import { EmptyState, ErrorState, LoadingState } from '../components/ui/FeedbackStates';
 import { EventStatusBadge, PaymentStatusBadge } from '../components/ui/StatusBadge';
 import { useData } from '../context/DataContext';
@@ -54,6 +55,7 @@ export const HistoryPage: React.FC = () => {
     <div className="space-y-8">
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
+          <BrandLogo variant="watermark" className="mb-2" />
           <h1 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
             {isTe ? 'బుకింగ్ చరిత్ర & చెల్లింపులు' : 'Booking History & Payments'}
           </h1>

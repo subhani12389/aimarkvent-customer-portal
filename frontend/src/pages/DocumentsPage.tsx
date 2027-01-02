@@ -8,6 +8,7 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
+import { BrandLogo } from '../components/ui/BrandLogo';
 import { EmptyState, ErrorState, LoadingState } from '../components/ui/FeedbackStates';
 import { useData } from '../context/DataContext';
 import { useLang } from '../i18n/LangContext';
@@ -120,6 +121,7 @@ export const DocumentsPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <header>
+        <BrandLogo variant="watermark" className="mb-2" />
         <h1 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
           {isTe ? 'డాక్యుమెంట్లు & రసీదులు' : 'Documents & Vault'}
         </h1>

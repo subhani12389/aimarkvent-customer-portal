@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useData } from '../../context/DataContext';
 import { useLang } from '../../i18n/LangContext';
 import { formatRelativeTime } from '../../lib/format';
+import { BrandLogo } from './BrandLogo';
 import type { AppNotification } from '../../types';
 
 interface NotificationDrawerProps {
@@ -59,8 +60,9 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({ open, on
       <aside className="relative z-10 w-full max-w-sm bg-canvas border-l border-hairline shadow-xl flex flex-col h-full">
         <div className="flex items-center justify-between border-b border-hairline px-5 py-4">
           <div className="flex items-center gap-2">
-            <Bell className="w-5 h-5 text-mango" aria-hidden="true" />
-            <h2 className="font-heading text-lg font-semibold text-ink">{t.notifications}</h2>
+            <BrandLogo variant="watermark" className="py-0.5 px-1.5" />
+            <Bell className="w-4 h-4 text-mango shrink-0" aria-hidden="true" />
+            <h2 className="font-heading text-base font-semibold text-ink">{t.notifications}</h2>
             {unreadCount > 0 && (
               <span className="rounded-full bg-marigold px-2 py-0.5 text-xs font-bold text-ink">
                 {unreadCount}

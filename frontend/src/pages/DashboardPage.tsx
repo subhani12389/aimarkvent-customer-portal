@@ -14,6 +14,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { BrandLogo } from '../components/ui/BrandLogo';
 import { EmptyState, ErrorState, LoadingState } from '../components/ui/FeedbackStates';
 import { GarlandTimeline } from '../components/ui/GarlandTimeline';
 import { EventStatusBadge, PermissionStatusBadge } from '../components/ui/StatusBadge';
@@ -92,13 +93,16 @@ export const DashboardPage: React.FC = () => {
       <section className="exec-hero rounded-2xl p-6 sm:p-8 text-white">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/12 border border-white/20 px-3 py-1 text-[11px] font-semibold tracking-wide text-turmeric">
-              <span className="w-2 h-2 rounded-full bg-[#4ADE80] live-dot" aria-hidden="true" />
-              <span>
-                {isTe
-                  ? 'ఎన్టీఆర్ జిల్లా పైలట్ · ఏక గవాక్ష కమాండ్ సెంటర్'
-                  : 'NTR District Pilot · Single-Window Command Center'}
-              </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <BrandLogo variant="watermark" className="bg-white/95 py-0.5 px-2" />
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/12 border border-white/20 px-3 py-1 text-[11px] font-semibold tracking-wide text-turmeric">
+                <span className="w-2 h-2 rounded-full bg-[#4ADE80] live-dot" aria-hidden="true" />
+                <span>
+                  {isTe
+                    ? 'ఎన్టీఆర్ జిల్లా పైలట్ · ఏక గవాక్ష కమాండ్ సెంటర్'
+                    : 'NTR District Pilot · Single-Window Command Center'}
+                </span>
+              </div>
             </div>
             <h1 className="font-heading text-2xl sm:text-4xl font-bold leading-tight text-white mt-3.5">
               {isTe ? 'నమస్కారం' : 'Welcome back'}

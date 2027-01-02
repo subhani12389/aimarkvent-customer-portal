@@ -1,6 +1,7 @@
 import React from 'react';
 import { AlertTriangle, Flower2, RefreshCw } from 'lucide-react';
 import { useLang } from '../../i18n/LangContext';
+import { BrandLogo } from './BrandLogo';
 
 export const LoadingState: React.FC<{ label?: string }> = ({ label }) => {
   const { t } = useLang();
@@ -13,6 +14,7 @@ export const LoadingState: React.FC<{ label?: string }> = ({ label }) => {
       <div className="w-10 h-10 rounded-full bg-marigold-soft border-2 border-marigold flex items-center justify-center mb-3 animate-pulse">
         <Flower2 className="w-5 h-5 text-ink" aria-hidden="true" />
       </div>
+      <BrandLogo variant="watermark" className="mb-3" />
       <p className="text-sm font-medium text-ink-muted">{label || t.loading}</p>
     </div>
   );
@@ -28,6 +30,7 @@ export const EmptyState: React.FC<{
     <div className="w-11 h-11 rounded-full bg-marigold-soft border border-marigold/50 flex items-center justify-center mb-4 text-ink">
       {icon || <Flower2 className="w-5 h-5" aria-hidden="true" />}
     </div>
+    <BrandLogo variant="watermark" className="mb-3" />
     <h3 className="font-heading text-lg font-semibold text-ink">{title}</h3>
     <p className="mt-1.5 text-sm text-ink-muted max-w-md">{body}</p>
     {action && <div className="mt-5">{action}</div>}

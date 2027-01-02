@@ -8,6 +8,7 @@ import {
   Shield,
   Users,
 } from 'lucide-react';
+import { BrandLogo } from '../components/ui/BrandLogo';
 import { EmptyState, ErrorState, LoadingState } from '../components/ui/FeedbackStates';
 import { QuotationStatusBadge, VerificationBadge } from '../components/ui/StatusBadge';
 import { useAuth } from '../context/AuthContext';
@@ -166,6 +167,7 @@ export const VendorPortalPage: React.FC = () => {
     <div>
       <header className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
+          <BrandLogo variant="watermark" className="mb-2" />
           <h1 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
             {t.vendor.pageTitle}
           </h1>

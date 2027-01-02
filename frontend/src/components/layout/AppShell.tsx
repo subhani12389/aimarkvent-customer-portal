@@ -27,6 +27,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useData } from '../../context/DataContext';
 import { useLang } from '../../i18n/LangContext';
+import { BrandLogo } from '../ui/BrandLogo';
 import { NotificationDrawer } from '../ui/NotificationDrawer';
 import { ToranAccent } from './ToranAccent';
 
@@ -109,17 +110,9 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
       {/* Desktop Sidebar — Exact Uploaded AiMarkVent Dark Navy-Teal-Plum Festive Template */}
       <aside className="sidebar-focus toran-sidebar-bg hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 text-white select-none">
         <div className="h-1.5 w-full toran-ribbon shrink-0" aria-hidden="true" />
-        <div className="px-5 pt-5 pb-3">
-          <div className="flex items-center gap-3">
-            <span className="w-11 h-11 rounded-2xl bg-white shadow-md flex items-center justify-center shrink-0 p-1.5">
-              <img src="/brand/icon.png" alt="AiMarkVent" className="w-full h-full object-contain" />
-            </span>
-            <div className="min-w-0">
-              <p className="font-heading text-xl font-bold leading-none tracking-tight text-white">
-                {t.brand}
-              </p>
-              <p className="text-xs text-white/75 mt-1 truncate">{t.brandTagline}</p>
-            </div>
+        <div className="px-4 pt-5 pb-3">
+          <div className="flex flex-col items-center">
+            <BrandLogo variant="card" className="w-full" />
           </div>
           <div className="mt-3.5 ap-crest-dark rounded-xl px-2.5 py-2 flex items-center gap-2.5">
             <img
@@ -352,13 +345,12 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
           <div className="h-1.5 w-full toran-ribbon" aria-hidden="true" />
           <div className="max-w-5xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 lg:hidden min-w-0">
-              <img src="/brand/icon.png" alt="AiMarkVent" className="w-7 h-7 object-contain shrink-0" />
+              <BrandLogo variant="header" />
               <img
                 src="/brand/ap-government-logo.webp"
                 alt="Government of Andhra Pradesh"
                 className="w-7 h-7 rounded-full object-contain bg-white border border-hairline shrink-0"
               />
-              <span className="font-heading font-bold text-ink truncate">{t.brand}</span>
             </div>
 
             <div className="hidden lg:flex items-center gap-3 min-w-0">
@@ -468,6 +460,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
 
           <footer className="mt-12 pt-5 border-t border-hairline/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-ink-subtle no-print">
             <div className="flex items-center gap-3">
+              <BrandLogo variant="watermark" className="py-0.5 px-1.5" />
               <img
                 src="/brand/ap-government-logo.webp"
                 alt="Government of Andhra Pradesh"
@@ -479,8 +472,8 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                 </p>
                 <p className="text-[11px] text-ink-subtle">
                   {isTe
-                    ? 'AiMarkVent Pvt. Ltd. ద్వారా అభివృద్ధి చేయబడింది · తుది NOCలు సంబంధిత అధికారులదే.'
-                    : 'Powered by AiMarkVent Pvt. Ltd. · Final NOCs are issued only by competent authorities.'}
+                    ? 'AI MARKVENT Pvt. Ltd. ద్వారా అభివృద్ధి చేయబడింది · తుది NOCలు సంబంధిత అధికారులదే.'
+                    : 'Powered by AI MARKVENT Pvt. Ltd. · Final NOCs are issued only by competent authorities.'}
                 </p>
               </div>
             </div>

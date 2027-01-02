@@ -8,6 +8,7 @@ import {
   Star,
   User,
 } from 'lucide-react';
+import { BrandLogo } from '../components/ui/BrandLogo';
 import { TicketStatusBadge } from '../components/ui/StatusBadge';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
@@ -149,6 +150,7 @@ export const SupportPage: React.FC = () => {
   return (
     <div className="space-y-10">
       <header>
+        <BrandLogo variant="watermark" className="mb-2" />
         <h1 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
           {isTe ? 'ప్రొఫైల్ & సహాయం' : 'Profile & Support'}
         </h1>

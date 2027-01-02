@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { ToranAccent } from '../components/layout/ToranAccent';
+import { BrandLogo } from '../components/ui/BrandLogo';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../i18n/LangContext';
 import { interpolate } from '../i18n/translations';
@@ -178,11 +179,7 @@ export const AuthPage: React.FC = () => {
         <div>
           <div className="flex items-start justify-between gap-4">
             <div className="flex flex-col items-start gap-3">
-              <img
-                src="/brand/logo-full-white.png"
-                alt="AiMarkVent — applied ideas aligned"
-                className="h-16 sm:h-20 w-auto object-contain drop-shadow-sm"
-              />
+              <BrandLogo variant="card" />
               <div className="ap-crest-dark rounded-2xl px-3.5 py-2.5 flex items-center gap-3">
                 <span className="w-12 h-12 rounded-full bg-white p-1 shadow-md ring-1 ring-turmeric/50 shrink-0 flex items-center justify-center">
                   <img

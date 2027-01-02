@@ -108,10 +108,10 @@ export const DashboardPage: React.FC = () => {
               {isTe ? 'నమస్కారం' : 'Welcome back'}
               {user?.fullName ? `, ${user.fullName.split(' ')[0]}` : ''}
             </h1>
-            <p className="mt-2 text-sm sm:text-base text-white/80 leading-relaxed">
+            <p className="mt-2 text-sm sm:text-base text-white/85 leading-relaxed">
               {isTe
                 ? 'ఆంధ్రప్రదేశ్ ప్రభుత్వ ఎన్టీఆర్ జిల్లా పైలట్‌లో రాబోయే ఈవెంట్లు, వెండర్ కొటేషన్లు, బడ్జెట్ మరియు అనుమతుల స్థితి ఒకే చోట.'
-                : 'See events, compare prices, check budgets, and track permissions here.'}
+                : 'Plan upcoming events, compare verified vendor quotes, track budgets, and monitor permissions from one trusted place.'}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link
@@ -126,7 +126,7 @@ export const DashboardPage: React.FC = () => {
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 hover:bg-white/18 px-4 py-2.5 text-sm font-heading font-semibold text-white transition-colors shrink-0"
               >
                 <ShieldCheck className="w-4 h-4 text-turmeric" aria-hidden="true" />
-                <span>{isTe ? 'అనుమతుల ట్రాకర్' : 'Check Permissions'}</span>
+                <span>{isTe ? 'అనుమతుల ట్రాకర్' : 'View Permissions'}</span>
               </Link>
             </div>
           </div>
@@ -152,6 +152,31 @@ export const DashboardPage: React.FC = () => {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Quick Actions Strip */}
+      <section aria-label={isTe ? 'త్వరిత పనులు' : 'Quick actions'} className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {[
+          { to: '/book', label: isTe ? 'ఈవెంట్ బుక్' : 'Book Event', sub: isTe ? 'కొత్త అభ్యర్థన' : 'Start new request', icon: CalendarPlus, tone: 'text-marigold-deep bg-marigold-soft' },
+          { to: '/quotations', label: isTe ? 'కొటేషన్లు' : 'Quotations', sub: isTe ? 'ధరలు పోల్చండి' : 'Compare vendor quotes', icon: FileSpreadsheet, tone: 'text-[#1D4ED8] bg-[#EFF6FF]' },
+          { to: '/budget', label: isTe ? 'బడ్జెట్' : 'Budget', sub: isTe ? 'అంచనా vs కోట్' : 'Planned vs quoted', icon: Wallet, tone: 'text-mango bg-mango-soft' },
+          { to: '/permissions', label: isTe ? 'అనుమతులు' : 'Permissions', sub: isTe ? 'స్థితిని చూడండి' : 'Track office status', icon: ShieldCheck, tone: 'text-kumkum bg-kumkum-soft' },
+        ].map((item) => {
+          const Icon = item.icon;
+          return (
+            <Link key={item.to} to={item.to} className="quick-action-tile rounded-xl p-3.5 flex items-center gap-3 group">
+              <span className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${item.tone}`}>
+                <Icon className="w-4 h-4" aria-hidden="true" />
+              </span>
+              <span className="min-w-0 leading-tight">
+                <span className="block font-heading text-sm font-bold text-ink group-hover:text-mango transition-colors truncate">
+                  {item.label}
+                </span>
+                <span className="block text-[11px] text-ink-muted truncate mt-0.5">{item.sub}</span>
+              </span>
+            </Link>
+          );
+        })}
       </section>
 
       {/* Elevated KPI Bento Grid */}
@@ -257,7 +282,7 @@ export const DashboardPage: React.FC = () => {
         >
           <div className="flex items-center justify-between gap-2">
             <p className="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">
-              {isTe ? 'పెండింగ్ పనులు' : 'Things to do'}
+              {isTe ? 'పెండింగ్ పనులు' : 'Action needed'}
             </p>
             <span className="w-8 h-8 rounded-lg bg-mango-soft text-mango flex items-center justify-center shrink-0">
               <Sparkles className="w-4 h-4" aria-hidden="true" />
@@ -420,7 +445,7 @@ export const DashboardPage: React.FC = () => {
 
           <div className="exec-card rounded-2xl p-5">
             <h2 className="font-heading text-lg font-semibold text-ink mb-3">
-              {isTe ? 'పెండింగ్ పనులు' : 'Things to do'}
+              {isTe ? 'పెండింగ్ పనులు' : 'Action needed'}
             </h2>
             <ul className="divide-y divide-hairline border-y border-hairline text-sm">
               {newQuotes.length > 0 && (
@@ -430,7 +455,7 @@ export const DashboardPage: React.FC = () => {
                     <span className="text-ink">
                       {isTe
                         ? `${newQuotes.length} వెండర్ కొటేషన్లను పోల్చి నిర్ణయం తీసుకోండి.`
-                        : `Check ${newQuotes.length} new vendor quote(s).`}
+                        : `Review ${newQuotes.length} awaiting vendor quote(s).`}
                     </span>
                   </div>
                   <Link

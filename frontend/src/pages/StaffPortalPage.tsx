@@ -6,7 +6,7 @@ import {
   ShieldX,
   UserCheck,
 } from 'lucide-react';
-import { BrandLogo } from '../components/ui/BrandLogo';
+import { ExecutivePageHeader } from '../components/layout/ExecutivePageHeader';
 import {
   PermissionStatusBadge,
   TicketStatusBadge,
@@ -76,18 +76,14 @@ export const StaffPortalPage: React.FC = () => {
 
   return (
     <div className="space-y-10">
-      <header>
-        <BrandLogo variant="watermark" className="mb-2" />
-        <h1 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
-          {isTe ? 'సిబ్బంది నియంత్రణ స్క్రీన్' : 'Team Desk (For Staff)'}
-        </h1>
-        <p className="mt-1 text-sm sm:text-base text-ink-muted">
-          {isTe
+      <ExecutivePageHeader
+        title={isTe ? 'సిబ్బంది నియంత్రణ స్క్రీన్' : 'Staff Desk'}
+        subtitle={
+          isTe
             ? 'అనుమతుల స్థితిని అప్‌డేట్ చేయండి, వెండర్లను ధృవీకరించండి మరియు ఫిర్యాదులకు స్పందించండి.'
-            : 'Update permissions, check vendors, and reply to requests.'}
-        </p>
-      </header>
-      <div className="toran-divider -mt-7 w-28" aria-hidden="true" />
+            : 'Verify vendors, update permission statuses, and reply to customer support requests.'
+        }
+      />
 
       {toast && (
         <div

@@ -5,7 +5,7 @@ import {
   Repeat,
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { BrandLogo } from '../components/ui/BrandLogo';
+import { ExecutivePageHeader } from '../components/layout/ExecutivePageHeader';
 import { EmptyState, ErrorState, LoadingState } from '../components/ui/FeedbackStates';
 import { EventStatusBadge, PaymentStatusBadge } from '../components/ui/StatusBadge';
 import { useData } from '../context/DataContext';
@@ -53,28 +53,24 @@ export const HistoryPage: React.FC = () => {
 
   return (
     <div className="space-y-8">
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <BrandLogo variant="watermark" className="mb-2" />
-          <h1 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
-            {isTe ? 'బుకింగ్ చరిత్ర & చెల్లింపులు' : 'Past Events & Bills'}
-          </h1>
-          <p className="mt-1 text-sm sm:text-base text-ink-muted">
-            {isTe
-              ? 'ప్రస్తుత & గత బుకింగ్‌లు, ఇన్‌వాయిస్‌లు, రీఫండ్ స్థితి మరియు మళ్లీ బుకింగ్.'
-              : 'See past events, bills, refunds, or book again.'}
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="no-print inline-flex items-center justify-center gap-2 rounded-md border border-hairline-strong bg-canvas hover:bg-warm-band px-4 py-2 text-xs font-semibold text-ink cursor-pointer"
-        >
-          <Printer className="w-4 h-4 text-kumkum" aria-hidden="true" />
-          <span>{isTe ? 'స్టేట్‌మెంట్ ప్రింట్' : 'Print list'}</span>
-        </button>
-      </header>
-      <div className="toran-divider -mt-5 w-28" aria-hidden="true" />
+      <ExecutivePageHeader
+        title={isTe ? 'బుకింగ్ చరిత్ర & చెల్లింపులు' : 'History & Bills'}
+        subtitle={
+          isTe
+            ? 'ప్రస్తుత & గత బుకింగ్‌లు, ఇన్‌వాయిస్‌లు, రీఫండ్ స్థితి మరియు మళ్లీ బుకింగ్.'
+            : 'Review current and past bookings, invoices, refund statuses, or repeat a previous event.'
+        }
+        actions={
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="no-print inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 hover:bg-white/18 px-4 py-2 text-xs font-semibold text-white cursor-pointer"
+          >
+            <Printer className="w-4 h-4 text-turmeric" aria-hidden="true" />
+            <span>{isTe ? 'స్టేట్‌మెంట్ ప్రింట్' : 'Print statement'}</span>
+          </button>
+        }
+      />
 
       {/* Explicit no online payment notice */}
       <div className="border-l-4 border-turmeric bg-turmeric-soft px-4 py-3 text-sm text-ink flex items-start gap-3">
@@ -99,7 +95,7 @@ export const HistoryPage: React.FC = () => {
         </div>
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
-            {isTe ? 'గత బుకింగ్‌లు' : 'Done / Closed'}
+            {isTe ? 'గత బుకింగ్‌లు' : 'Completed / Closed'}
           </p>
           <p className="font-heading text-2xl font-bold text-ink tabular-nums mt-0.5">
             {pastBookings.length}

@@ -8,7 +8,7 @@ import {
   Star,
   User,
 } from 'lucide-react';
-import { BrandLogo } from '../components/ui/BrandLogo';
+import { ExecutivePageHeader } from '../components/layout/ExecutivePageHeader';
 import { TicketStatusBadge } from '../components/ui/StatusBadge';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
@@ -137,7 +137,7 @@ export const SupportPage: React.FC = () => {
     setTicketMsg(
       isTe
         ? 'మీ ఫిర్యాదు / అభ్యర్థన నమోదైంది. ట్రాకింగ్ జాబితాలో స్థితిని చూడవచ్చు.'
-        : 'Request sent! Track its status below.'
+        : 'Support request submitted. You can track its status below.'
     );
   };
 
@@ -149,18 +149,14 @@ export const SupportPage: React.FC = () => {
 
   return (
     <div className="space-y-10">
-      <header>
-        <BrandLogo variant="watermark" className="mb-2" />
-        <h1 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
-          {isTe ? 'ప్రొఫైల్ & సహాయం' : 'Profile & Help'}
-        </h1>
-        <p className="mt-1 text-sm sm:text-base text-ink-muted">
-          {isTe
+      <ExecutivePageHeader
+        title={isTe ? 'ప్రొఫైల్ & సహాయం' : 'Profile & Help'}
+        subtitle={
+          isTe
             ? 'మీ ప్రొఫైల్ సవరించండి, ఫిర్యాదులు నమోదు చేయండి, వెండర్లకు రేటింగ్ ఇవ్వండి మరియు సహాయం పొందండి.'
-            : 'Edit profile, ask for help, rate vendors, and read FAQs.'}
-        </p>
-      </header>
-      <div className="toran-divider -mt-7 w-28" aria-hidden="true" />
+            : 'Update your profile, raise support requests, rate vendors after your event, and read FAQs.'
+        }
+      />
 
       <div className="grid lg:grid-cols-12 gap-10 items-start">
         {/* Edit Profile */}
@@ -193,7 +189,7 @@ export const SupportPage: React.FC = () => {
             </div>
             <div>
               <label htmlFor="prof-segment" className="block text-xs font-semibold text-ink mb-1">
-                {isTe ? 'కస్టమర్ రకం' : 'Who is booking?'}
+                {isTe ? 'కస్టమర్ రకం' : 'Account type'}
               </label>
               <select
                 id="prof-segment"
@@ -281,7 +277,7 @@ export const SupportPage: React.FC = () => {
           <form onSubmit={handleCreateTicket} className="border-y border-hairline py-5 space-y-3.5">
             <h2 className="font-heading text-lg font-semibold text-ink flex items-center gap-2">
               <MessageSquarePlus className="w-5 h-5 text-kumkum" aria-hidden="true" />
-              <span>{isTe ? 'ఫిర్యాదు / సహాయ అభ్యర్థన' : 'Report a problem or ask for help'}</span>
+              <span>{isTe ? 'ఫిర్యాదు / సహాయ అభ్యర్థన' : 'Raise a support request'}</span>
             </h2>
 
             {ticketMsg && (
@@ -340,7 +336,7 @@ export const SupportPage: React.FC = () => {
                 required
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                placeholder={isTe ? 'సమస్యను సంక్షిప్తంగా రాయండి' : 'What is the problem?'}
+                placeholder={isTe ? 'సమస్యను సంక్షిప్తంగా రాయండి' : 'Brief title of your issue'}
                 className="w-full rounded-md border border-hairline-strong bg-canvas px-3 py-2 text-sm text-ink"
               />
             </div>
@@ -505,7 +501,7 @@ export const SupportPage: React.FC = () => {
       <section className="space-y-3">
         <h2 className="font-heading text-lg font-semibold text-ink flex items-center gap-2">
           <HelpCircle className="w-5 h-5 text-mango" aria-hidden="true" />
-          <span>{isTe ? 'సహాయం & తరచుగా అడిగే ప్రశ్నలు (FAQ)' : 'Common Questions (FAQ)'}</span>
+          <span>{isTe ? 'సహాయం & తరచుగా అడిగే ప్రశ్నలు (FAQ)' : 'Help & FAQs'}</span>
         </h2>
         <div className="divide-y divide-hairline border-y border-hairline">
           {FAQ_ITEMS.map((item, idx) => {

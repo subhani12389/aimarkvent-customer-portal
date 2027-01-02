@@ -8,7 +8,7 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { BrandLogo } from '../components/ui/BrandLogo';
+import { ExecutivePageHeader } from '../components/layout/ExecutivePageHeader';
 import { EmptyState, ErrorState, LoadingState } from '../components/ui/FeedbackStates';
 import { useData } from '../context/DataContext';
 import { useLang } from '../i18n/LangContext';
@@ -85,11 +85,11 @@ export const DocumentsPage: React.FC = () => {
     setFormErr(null);
     setToast(null);
     if (!resolvedUploadEvent) {
-      setFormErr(isTe ? 'ముందుగా ఒక ఈవెంట్‌ను ఎంచుకోండి.' : 'No event picked. Choose an event from the list first.');
+      setFormErr(isTe ? 'ముందుగా ఒక ఈవెంట్‌ను ఎంచుకోండి.' : 'Please select an event before uploading.');
       return;
     }
     if (!title.trim()) {
-      setFormErr(isTe ? 'డాక్యుమెంట్ పేరు నమోదు చేయండి.' : 'Paper name is empty. Type a short name for this paper.');
+      setFormErr(isTe ? 'డాక్యుమెంట్ పేరు నమోదు చేయండి.' : 'Please enter a document title.');
       return;
     }
     setUploading(true);
@@ -106,10 +106,10 @@ export const DocumentsPage: React.FC = () => {
       setToast(
         isTe
           ? 'డాక్యుమెంట్ సురక్షితంగా జోడించబడింది (అధికృత వ్యక్తులకు మాత్రమే).'
-          : 'Paper saved! Only you and our team can see it.'
+          : 'Document uploaded securely. Only you and authorised staff can view it.'
       );
     } catch (err) {
-      setFormErr(err instanceof Error ? err.message : 'Upload did not work. Try a smaller file or try again.');
+      setFormErr(err instanceof Error ? err.message : 'Upload failed. Please try a smaller file or try again.');
     } finally {
       setUploading(false);
     }
@@ -120,18 +120,14 @@ export const DocumentsPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <header>
-        <BrandLogo variant="watermark" className="mb-2" />
-        <h1 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
-          {isTe ? 'డాక్యుమెంట్లు & రసీదులు' : 'Documents & Papers'}
-        </h1>
-        <p className="mt-1 text-sm sm:text-base text-ink-muted">
-          {isTe
+      <ExecutivePageHeader
+        title={isTe ? 'డాక్యుమెంట్లు & రసీదులు' : 'Documents'}
+        subtitle={
+          isTe
             ? 'ఈవెంట్ చెక్‌లిస్ట్, రసీదులు మరియు NOCలను ఒకే చోట సురక్షితంగా ఉంచండి.'
-            : 'Keep lists, receipts, hall plans, and letters safe here.'}
-        </p>
-      </header>
-      <div className="toran-divider -mt-2 w-28" aria-hidden="true" />
+            : 'Store checklists, payment receipts, venue layouts, and permission letters securely.'
+        }
+      />
 
       <div className="border-l-4 border-mango bg-mango-soft/60 px-4 py-3 text-sm text-ink flex items-start gap-3">
         <Lock className="w-4 h-4 text-mango shrink-0 mt-0.5" aria-hidden="true" />
@@ -162,7 +158,7 @@ export const DocumentsPage: React.FC = () => {
           <form onSubmit={handleUpload} className="border-y border-hairline py-5 space-y-4">
             <h2 className="font-heading text-lg font-semibold text-ink flex items-center gap-2">
               <Upload className="w-4 h-4 text-kumkum" aria-hidden="true" />
-              <span>{isTe ? 'కొత్త డాక్యుమెంట్ అప్‌లోడ్' : 'Add a paper'}</span>
+              <span>{isTe ? 'కొత్త డాక్యుమెంట్ అప్‌లోడ్' : 'Upload a document'}</span>
             </h2>
 
             {formErr && (
@@ -191,7 +187,7 @@ export const DocumentsPage: React.FC = () => {
 
             <div>
               <label htmlFor="doc-title" className="block text-xs font-semibold text-ink mb-1">
-                {isTe ? 'డాక్యుమెంట్ పేరు' : 'Paper name'} *
+                {isTe ? 'డాక్యుమెంట్ పేరు' : 'Document title'} *
               </label>
               <input
                 id="doc-title"
@@ -281,7 +277,7 @@ export const DocumentsPage: React.FC = () => {
         <section className="lg:col-span-7 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-heading text-lg font-semibold text-ink">
-              {isTe ? 'మీ డాక్యుమెంట్లు' : 'Your saved papers'} ({filteredDocs.length})
+              {isTe ? 'మీ డాక్యుమెంట్లు' : 'Saved documents'} ({filteredDocs.length})
             </h2>
             <select
               aria-label={isTe ? 'ఈవెంట్ ద్వారా ఫిల్టర్' : 'Filter by event'}

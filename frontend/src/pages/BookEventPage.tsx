@@ -218,7 +218,7 @@ export const BookEventPage: React.FC = () => {
       </div>
 
       {/* Calm Horizontal Step Indicator */}
-      <ol aria-label="Form steps" className="mb-8 flex items-center gap-2 overflow-x-auto pb-2 border-b border-hairline">
+      <ol aria-label="Form steps" className="no-scrollbar mb-8 flex items-center gap-2 overflow-x-auto pb-2 border-b border-hairline">
         {t.book.steps.map((label, idx) => {
           const done = idx < step;
           const active = idx === step;

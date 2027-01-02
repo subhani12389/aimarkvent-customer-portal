@@ -246,7 +246,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
 
       if (token.trim() !== '123456') {
-        return { error: 'Wrong code. In demo mode, type 123456.' };
+        return { error: 'Please enter 123456 as the OTP in demo mode.' };
       }
 
       const profile: UserProfile = {

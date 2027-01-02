@@ -63,7 +63,7 @@ export const PermissionsPage: React.FC = () => {
         subtitle={
           isTe
             ? 'సంప్రదించాల్సిన శాఖలు (నమూనా), అవసరమైన పత్రాలు మరియు దరఖాస్తు స్థితి.'
-            : 'Offices to check, papers to keep ready, and updates.'
+            : 'Track offices you may need to consult, required documents, and status updates.'
         }
         actions={
           <select

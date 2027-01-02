@@ -8,7 +8,7 @@ import {
   Shield,
   Users,
 } from 'lucide-react';
-import { BrandLogo } from '../components/ui/BrandLogo';
+import { ExecutivePageHeader } from '../components/layout/ExecutivePageHeader';
 import { EmptyState, ErrorState, LoadingState } from '../components/ui/FeedbackStates';
 import { QuotationStatusBadge, VerificationBadge } from '../components/ui/StatusBadge';
 import { useAuth } from '../context/AuthContext';
@@ -165,46 +165,41 @@ export const VendorPortalPage: React.FC = () => {
 
   return (
     <div>
-      <header className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <BrandLogo variant="watermark" className="mb-2" />
-          <h1 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
-            {t.vendor.pageTitle}
-          </h1>
-          <p className="mt-1 text-sm sm:text-base text-ink-muted">{t.vendor.pageSubtitle}</p>
-        </div>
-
-        {activeVendor && (
-          <div className="w-full sm:w-80">
-            <label
-              htmlFor="vendor-select"
-              className="block text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-1"
-            >
-              {t.vendor.actingAs}
-            </label>
-            <select
-              id="vendor-select"
-              value={activeVendor.id}
-              onChange={(e) => {
-                setSelectedVendorId(e.target.value);
-                syncForm(activeEvent, e.target.value);
-              }}
-              className="w-full rounded-md border border-hairline-strong bg-canvas px-3 py-2 text-sm font-medium text-ink"
-            >
-              {vendors.map((v) => (
-                <option key={v.id} value={v.id}>
-                  {lang === 'te' ? v.businessNameTe : v.businessName}
-                </option>
-              ))}
-            </select>
-            <div className="mt-1.5 flex items-center gap-2">
-              <VerificationBadge status={activeVendor.verificationStatus} />
-              <span className="text-[11px] text-ink-subtle">{t.vendor.verificationHint}</span>
+      <ExecutivePageHeader
+        title={t.vendor.pageTitle}
+        subtitle={t.vendor.pageSubtitle}
+        className="mb-6"
+        actions={
+          activeVendor ? (
+            <div className="w-full sm:w-72">
+              <label
+                htmlFor="vendor-select"
+                className="block text-[10px] font-bold uppercase tracking-wider text-turmeric/95 mb-1"
+              >
+                {t.vendor.actingAs}
+              </label>
+              <select
+                id="vendor-select"
+                value={activeVendor.id}
+                onChange={(e) => {
+                  setSelectedVendorId(e.target.value);
+                  syncForm(activeEvent, e.target.value);
+                }}
+                className="w-full rounded-lg border border-white/25 bg-canvas px-3 py-2 text-sm font-medium text-ink shadow-sm"
+              >
+                {vendors.map((v) => (
+                  <option key={v.id} value={v.id}>
+                    {lang === 'te' ? v.businessNameTe : v.businessName}
+                  </option>
+                ))}
+              </select>
+              <div className="mt-1.5 flex items-center gap-2">
+                <VerificationBadge status={activeVendor.verificationStatus} />
+              </div>
             </div>
-          </div>
-        )}
-      </header>
-      <div className="toran-divider -mt-3 mb-6 w-28" aria-hidden="true" />
+          ) : undefined
+        }
+      />
 
       <div className="mb-6 border-l-4 border-mango bg-mango-soft/45 px-4 py-2.5 text-xs text-ink flex items-center gap-2">
         <Shield className="w-4 h-4 text-mango shrink-0" aria-hidden="true" />

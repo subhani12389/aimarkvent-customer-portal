@@ -70,7 +70,7 @@ export const BudgetPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <ExecutivePageHeader
-        title={isTe ? 'సర్వీస్ బడ్జెట్' : 'My Budget'}
+        title={isTe ? 'సర్వీస్ బడ్జెట్' : 'Budget'}
         subtitle={
           isTe
             ? 'ప్రతి సేవకు మీరు వేసుకున్న అంచనా బడ్జెట్‌ను వెండర్ కొటేషన్లతో పోల్చి చూడండి.'

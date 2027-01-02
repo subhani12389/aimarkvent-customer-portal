@@ -13,7 +13,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { BrandLogo } from '../components/ui/BrandLogo';
+import { ExecutivePageHeader } from '../components/layout/ExecutivePageHeader';
 import { EmptyState, ErrorState, LoadingState } from '../components/ui/FeedbackStates';
 import { GarlandTimeline } from '../components/ui/GarlandTimeline';
 import { Modal } from '../components/ui/Modal';
@@ -101,24 +101,20 @@ export const MyEventDetailsPage: React.FC = () => {
 
   return (
     <div>
-      {/* Header row */}
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-        <div>
-          <BrandLogo variant="watermark" className="mb-2" />
-          <h1 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
-            {t.eventDetails.pageTitle}
-          </h1>
-          <p className="mt-1 text-sm sm:text-base text-ink-muted">{t.eventDetails.pageSubtitle}</p>
-        </div>
-        <Link
-          to="/book"
-          className="inline-flex items-center justify-center gap-2 rounded-md toran-btn-primary px-4 py-2.5 text-sm font-heading font-bold text-ink transition-colors shrink-0"
-        >
-          <CalendarPlus className="w-4 h-4" aria-hidden="true" />
-          <span>{t.eventDetails.newEventBtn}</span>
-        </Link>
-      </header>
-      <div className="toran-divider mb-6 w-28" aria-hidden="true" />
+      <ExecutivePageHeader
+        title={t.eventDetails.pageTitle}
+        subtitle={t.eventDetails.pageSubtitle}
+        className="mb-6"
+        actions={
+          <Link
+            to="/book"
+            className="inline-flex items-center justify-center gap-2 rounded-lg toran-btn-primary px-4 py-2.5 text-sm font-heading font-bold shrink-0"
+          >
+            <CalendarPlus className="w-4 h-4" aria-hidden="true" />
+            <span>{t.eventDetails.newEventBtn}</span>
+          </Link>
+        }
+      />
 
       {toast && (
         <div

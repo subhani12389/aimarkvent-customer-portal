@@ -64,10 +64,10 @@ export const translations = {
       resolved: 'Resolved',
     },
 
-    // Garland timeline
+    // Event milestone tracker
     timeline: {
-      heading: 'Event Progress Garland',
-      subheading: 'Each marigold blooms as your event moves from request to completion.',
+      heading: 'Event Progress',
+      subheading: 'Follow every milestone from your first request to event completion.',
       stages: {
         submitted: 'Submitted',
         quotes_received: 'Quotes ready',
@@ -392,8 +392,8 @@ export const translations = {
     },
 
     timeline: {
-      heading: 'ఈవెంట్ స్థితి తోరణం',
-      subheading: 'మీ ఈవెంట్ విచారణ నుండి పూర్తయ్యే వరకు ప్రతి బంతిపూవు వికసిస్తుంది.',
+      heading: 'ఈవెంట్ పురోగతి',
+      subheading: 'మీ అభ్యర్థన నుండి ఈవెంట్ పూర్తయ్యే వరకు ప్రతి దశను ఇక్కడ చూడండి.',
       stages: {
         submitted: 'సమర్పించబడింది',
         quotes_received: 'కొటేషన్లు అందాయి',
@@ -403,7 +403,7 @@ export const translations = {
       stateDone: 'పూర్తయింది',
       stateCurrent: 'ప్రస్తుత దశ',
       stateUpcoming: 'రాబోయే దశ',
-      draftNote: 'ఈ ఈవెంట్ డ్రాఫ్ట్‌గా సేవ్ చేయబడింది. తోరణం ప్రారంభం కావడానికి మీ విచారణను సమర్పించండి.',
+      draftNote: 'ఈ ఈవెంట్ డ్రాఫ్ట్‌గా సేవ్ చేయబడింది. పురోగతి ప్రారంభం కావడానికి మీ అభ్యర్థనను సమర్పించండి.',
       cancelledNote: 'ఈ ఈవెంట్ రద్దు చేయబడినట్లు నమోదు చేయబడింది.',
     },
 

@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  /* The Festive Toran palette (aligned with uploaded AiMarkVent navy-festive template) */
+  /* Disciplined brand palette: AI MARKVENT Navy + Festive Toran */
+  --color-brand-navy: #142B59;
+  --color-brand-navy-deep: #0E1F42;
   --color-marigold: #F28C0F;
-  --color-marigold-deep: #D97706;
-  --color-marigold-soft: #FDF0DC;
+  --color-marigold-deep: #C96A04;
+  --color-marigold-soft: #FDF1DF;
   --color-kumkum: #B3261E;
   --color-kumkum-soft: #FBEAE9;
   --color-turmeric: #F6C21C;
@@ -12,19 +14,18 @@
   --color-mango: #1F6B45;
   --color-mango-deep: #165133;
   --color-mango-soft: #E6F2EC;
-  --color-brand-navy: #142B59;
-  --color-brand-blue: #2563EB;
 
-  /* Warm neutrals */
+  /* Warm editorial neutrals */
   --color-canvas: #FFFDF8;
-  --color-warm-band: #F8F2E4;
+  --color-warm-band: #F7F1E5;
+  --color-surface: #FFFFFF;
   --color-hairline: #E6DCCB;
-  --color-hairline-strong: #D2C3AB;
+  --color-hairline-strong: #CFC0A8;
   --color-ink: #24180F;
   --color-ink-muted: #5C4838;
   --color-ink-subtle: #6E5947;
 
-  /* Typography */
+  /* Two fonts only: Anek (headings) + Hind Guntur (body) */
   --font-heading: "Anek Latin", "Anek Telugu", system-ui, -apple-system, sans-serif;
   --font-body: "Hind Guntur", "Anek Telugu", system-ui, -apple-system, sans-serif;
 }
@@ -35,6 +36,7 @@
     color: var(--color-ink);
     font-family: var(--font-body);
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
   }
 
   html[lang="te"] {
@@ -55,14 +57,12 @@
     line-height: 1.35;
   }
 
-  /* Clear, accessible keyboard focus across the entire portal */
   :focus-visible {
     outline: 2.5px solid #1F6B45;
     outline-offset: 2px;
     border-radius: 4px;
   }
 
-  /* High-contrast focus ring inside the dark navy sidebar */
   .sidebar-focus :focus-visible {
     outline-color: #F6C21C;
   }
@@ -76,11 +76,11 @@
 @keyframes marigold-halo {
   0%, 100% {
     transform: scale(1);
-    opacity: 0.45;
+    opacity: 0.42;
   }
   50% {
-    transform: scale(1.22);
-    opacity: 0.15;
+    transform: scale(1.2);
+    opacity: 0.14;
   }
 }
 
@@ -104,112 +104,205 @@
   }
 }
 
-/* Smooth tabular numerals for ₹ currency comparison */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
 /* ============================================================================
-   Uploaded AiMarkVent Template: Deep Navy-Teal-Plum + 5-Colour Festive Accents
-   (Blue → Green → Yellow → Orange → Red)
+   Shared Design System Primitives (one calm, consistent visual language)
    ============================================================================ */
 
-/* Top 5-colour woven ribbon matching screenshot */
+/* Restrained single top hairline accent derived from brand palette */
 .toran-ribbon {
   background: linear-gradient(
     90deg,
-    #2563EB 0%,
-    #16A34A 26%,
-    #F6C21C 52%,
-    #F28C0F 78%,
-    #DC2626 100%
+    #142B59 0%,
+    #1F6B45 36%,
+    #F6C21C 68%,
+    #F28C0F 86%,
+    #B3261E 100%
   );
 }
 
-/* Subtle horizontal 5-colour accent rule beneath headers */
 .toran-divider {
-  height: 3px;
+  height: 2px;
   border-radius: 9999px;
-  background: linear-gradient(
-    90deg,
-    #2563EB 0%,
-    #16A34A 25%,
-    #F6C21C 50%,
-    #F28C0F 75%,
-    #DC2626 100%
-  );
+  background: linear-gradient(90deg, #F28C0F 0%, #F6C21C 55%, #1F6B45 100%);
 }
 
-/* Desktop sidebar: deep AiMarkVent navy top → subtle dark teal-green → deep plum/burgundy bottom */
+/* Calm solid navy sidebar (no busy multi-colour fog) */
 .toran-sidebar-bg {
-  background:
-    radial-gradient(circle at 82% 28%, rgba(16, 128, 96, 0.28) 0%, transparent 48%),
-    radial-gradient(circle at 18% 8%, rgba(37, 99, 235, 0.30) 0%, transparent 44%),
-    radial-gradient(circle at 60% 96%, rgba(140, 28, 42, 0.36) 0%, transparent 50%),
-    linear-gradient(180deg, #102552 0%, #0D1E36 38%, #101A2B 70%, #241421 100%);
+  background: linear-gradient(180deg, #142B59 0%, #10234A 65%, #0D1C3A 100%);
 }
 
-/* Auth hero panel matching the exact same rich navy-teal-plum aesthetic */
+/* Auth hero panel using the same cohesive navy surface */
 .toran-hero-bg {
   background:
-    radial-gradient(circle at 88% 24%, rgba(16, 148, 108, 0.30) 0%, transparent 44%),
-    radial-gradient(circle at 16% 10%, rgba(37, 99, 235, 0.34) 0%, transparent 46%),
-    radial-gradient(circle at 75% 92%, rgba(179, 38, 30, 0.42) 0%, transparent 50%),
-    linear-gradient(158deg, #102552 0%, #0F233C 48%, #1B182E 78%, #2B1320 100%);
+    radial-gradient(circle at 88% 14%, rgba(242, 140, 15, 0.14) 0%, transparent 45%),
+    linear-gradient(160deg, #142B59 0%, #0E1F42 100%);
 }
 
-/* Mobile bottom bar matching the dark navy-plum sidebar */
+/* Mobile bottom bar */
 .toran-mobile-bar {
-  background: linear-gradient(90deg, #102552 0%, #0F1F36 55%, #231420 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: #10234A;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-/* Primary action button: Marigold orange → golden yellow with crisp dark text */
-.toran-btn-primary {
-  background: linear-gradient(100deg, #F28C0F 0%, #F5AB16 55%, #F6C21C 100%);
+/* Primary action button: solid Marigold with crisp dark ink (high contrast) */
+.toran-btn-primary,
+.btn-primary {
+  background-color: #F28C0F;
   color: #1F150C;
-  box-shadow: 0 2px 10px -2px rgba(242, 140, 15, 0.38);
-  transition: filter 150ms ease, box-shadow 150ms ease;
+  box-shadow: 0 1px 2px rgba(36, 24, 15, 0.12);
+  transition: background-color 150ms ease, box-shadow 150ms ease;
 }
 
-.toran-btn-primary:hover:not(:disabled) {
-  filter: brightness(0.95);
-  box-shadow: 0 4px 14px -2px rgba(220, 38, 38, 0.35);
+.toran-btn-primary:hover:not(:disabled),
+.btn-primary:hover:not(:disabled) {
+  background-color: #E07D06;
+  box-shadow: 0 2px 6px rgba(36, 24, 15, 0.16);
 }
 
-.toran-btn-primary:disabled {
+.toran-btn-primary:disabled,
+.btn-primary:disabled {
   opacity: 0.6;
+  cursor: not-allowed;
 }
 
-/* Active navigation pill matching screenshot: orange→yellow fill + glowing red left rim + dark ink */
+.btn-secondary {
+  background-color: #FFFFFF;
+  color: #24180F;
+  border: 1px solid var(--color-hairline-strong);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--color-warm-band);
+}
+
+.btn-danger {
+  background-color: #B3261E;
+  color: #FFFDF8;
+  transition: opacity 150ms ease;
+}
+
+.btn-danger:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+/* Active navigation item: crisp Marigold pill + dark text */
 .toran-nav-active {
-  background: linear-gradient(92deg, #F58F0F 0%, #F7C927 100%);
+  background-color: #F28C0F;
   color: #1A120A;
-  box-shadow:
-    -3px 0 0 0 #DC2626,
-    0 4px 14px -3px rgba(242, 140, 15, 0.45);
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.28);
 }
 
-/* Monogram avatar gradient matching screenshot (blue/violet → orange) */
 .toran-avatar {
-  background: linear-gradient(135deg, #6382E6 0%, #D97736 52%, #F28C0F 100%);
+  background-color: #F28C0F;
+  color: #1A120A;
 }
 
-/* Calm warm tint behind the signature Garland Timeline */
+/* Subtle warm wash behind the signature Garland Timeline */
 .toran-garland-wash {
   background: linear-gradient(
-    115deg,
-    rgba(37, 99, 235, 0.05) 0%,
-    rgba(31, 107, 69, 0.07) 32%,
-    rgba(246, 194, 28, 0.14) 68%,
-    rgba(242, 140, 15, 0.12) 100%
+    180deg,
+    #FEF9EC 0%,
+    #FFFDF8 100%
   );
+}
+
+/* Unified page header hero card — clean navy brand surface */
+.exec-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 92% 18%, rgba(242, 140, 15, 0.16) 0%, transparent 42%),
+    linear-gradient(135deg, #142B59 0%, #0E1F42 100%);
+  box-shadow: 0 12px 28px -18px rgba(14, 31, 66, 0.45);
+}
+
+.ap-crest-pill {
+  background: #FFFFFF;
+  border: 1px solid var(--color-hairline-strong);
+}
+
+.ap-crest-dark {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Unified calm card & KPI surfaces */
+.exec-kpi,
+.surface-card {
+  position: relative;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-hairline);
+  box-shadow: 0 2px 10px -6px rgba(36, 24, 15, 0.12);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.exec-kpi:hover {
+  border-color: var(--color-marigold);
+  box-shadow: 0 8px 20px -12px rgba(20, 43, 89, 0.18);
+}
+
+.exec-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-hairline);
+  box-shadow: 0 2px 10px -6px rgba(36, 24, 15, 0.1);
+}
+
+.quick-action-tile {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-hairline);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.quick-action-tile:hover {
+  border-color: var(--color-marigold);
+  background-color: #FFFBF2;
+}
+
+.exec-canvas-bg {
+  background-color: var(--color-canvas);
+}
+
+/* Shared form input styling */
+.form-field {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-hairline-strong);
+  background-color: #FFFFFF;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  color: var(--color-ink);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.form-field:focus {
+  border-color: #1F6B45;
+}
+
+/* Shared sleek table styling */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.data-table thead tr {
+  border-bottom: 1.5px solid var(--color-hairline-strong);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-ink-subtle);
 }
 
 /* Sleek thin dark scrollbar inside the sidebar */
 .sidebar-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
 }
 
 .sidebar-scroll::-webkit-scrollbar {
@@ -221,15 +314,38 @@
 }
 
 .sidebar-scroll::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.2);
   border-radius: 9999px;
 }
 
-.sidebar-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.36);
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-/* Clean printable comparison sheet */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes exec-fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.exec-fade-in {
+  animation: exec-fade-up 240ms ease-out both;
+}
+
+@keyframes live-dot-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.live-dot {
+  animation: live-dot-pulse 2s ease-in-out infinite;
+}
+
+/* Clean printable comparison sheet & statement */
 @media print {
   aside,
   header,
@@ -252,119 +368,4 @@
     background: #FFFFFF !important;
     color: #000000 !important;
   }
-}
-
-/* ============================================================================
-   Executive Director-Grade Surfaces & Co-Branded Government Crest
-   ============================================================================ */
-.exec-hero {
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 92% 18%, rgba(246, 194, 28, 0.22) 0%, transparent 40%),
-    radial-gradient(circle at 12% 88%, rgba(31, 107, 69, 0.34) 0%, transparent 46%),
-    radial-gradient(circle at 75% 95%, rgba(37, 99, 235, 0.24) 0%, transparent 44%),
-    linear-gradient(135deg, #0E2046 0%, #102B48 48%, #16332D 100%);
-  box-shadow: 0 20px 44px -22px rgba(14, 32, 70, 0.55);
-}
-
-.exec-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 22px 22px;
-  mask-image: linear-gradient(120deg, rgba(0,0,0,0.45) 0%, transparent 68%);
-}
-
-.ap-crest-pill {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FAF6EC 100%);
-  border: 1px solid rgba(212, 175, 55, 0.45);
-  box-shadow: 0 8px 20px -10px rgba(14, 32, 70, 0.22);
-}
-
-.ap-crest-dark {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(246, 194, 28, 0.36);
-  backdrop-filter: blur(8px);
-}
-
-.exec-kpi {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF5 100%);
-  border: 1px solid rgba(210, 195, 171, 0.72);
-  box-shadow: 0 6px 18px -12px rgba(36, 24, 15, 0.18);
-  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
-}
-
-.exec-kpi:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 28px -16px rgba(16, 37, 82, 0.24);
-  border-color: rgba(242, 140, 15, 0.5);
-}
-
-.exec-kpi::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3.5px;
-  background: var(--kpi-accent, linear-gradient(90deg, #2563EB, #1F6B45));
-}
-
-.exec-card {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FEFCF7 100%);
-  border: 1px solid rgba(210, 195, 171, 0.75);
-  box-shadow: 0 10px 26px -18px rgba(16, 37, 82, 0.2);
-}
-
-@keyframes live-dot-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); }
-  50% { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
-}
-
-.live-dot {
-  animation: live-dot-pulse 2.2s ease-in-out infinite;
-}
-
-@keyframes exec-fade-up {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.exec-fade-in {
-  animation: exec-fade-up 280ms ease-out both;
-}
-
-.exec-canvas-bg {
-  background:
-    radial-gradient(circle at 8% 0%, rgba(16, 37, 82, 0.045) 0%, transparent 38%),
-    radial-gradient(circle at 96% 10%, rgba(242, 140, 15, 0.055) 0%, transparent 34%),
-    #FCF9F2;
-}
-
-/* Subtle horizontal scroll strip without intrusive scrollbars on mobile */
-.no-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-/* Crisp quick-action tile for senior-level Dashboard navigation */
-.quick-action-tile {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF5 100%);
-  border: 1px solid rgba(210, 195, 171, 0.72);
-  box-shadow: 0 4px 12px -8px rgba(16, 37, 82, 0.16);
-  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
-}
-
-.quick-action-tile:hover {
-  transform: translateY(-1px);
-  border-color: rgba(242, 140, 15, 0.55);
-  box-shadow: 0 10px 20px -12px rgba(16, 37, 82, 0.24);
 }

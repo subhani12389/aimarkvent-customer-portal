@@ -45,7 +45,7 @@ export function suggestPotentialDepartments(params: {
   if (params.venueSetting !== 'indoor' || chars.has('large_gathering') || chars.has('temporary_stage')) {
     results.push({
       key: 'local_civic',
-      departmentEn: '[Check] Municipal / Local Town Office',
+      departmentEn: '[Sample] Municipal / Local Town Office',
       departmentTe: '[ప్రాథమికం] మునిసిపల్ కార్పొరేషన్ / స్థానిక సంస్థ',
       purposeEn: 'Check with the local office about public space, cleaning, waste, or temporary tent rules.',
       purposeTe: 'పబ్లిక్ ప్రాంతం, పారిశుద్ధ్యం లేదా తాత్కాలిక నిర్మాణ నియమాలను స్థానిక కార్యాలయంతో నిర్ధారించుకోండి.',
@@ -58,7 +58,7 @@ export function suggestPotentialDepartments(params: {
   if (chars.has('large_gathering') || chars.has('public_road_use') || chars.has('amplified_sound')) {
     results.push({
       key: 'police_traffic',
-      departmentEn: '[Check] Police & Traffic Office',
+      departmentEn: '[Sample] Police & Traffic Office',
       departmentTe: '[ప్రాథమికం] పోలీస్ & ట్రాఫిక్ శాఖ',
       purposeEn: 'Check if crowd, traffic, parking, or loudspeaker rules apply to your event place and time.',
       purposeTe: 'జనసమూహం, ట్రాఫిక్, పార్కింగ్ లేదా సౌండ్ సిస్టమ్ నియమాలు వర్తిస్తాయో లేదో నేరుగా నిర్ధారించుకోండి.',
@@ -75,7 +75,7 @@ export function suggestPotentialDepartments(params: {
   if (chars.has('temporary_stage') || chars.has('fireworks_effects') || params.guestCount >= 300) {
     results.push({
       key: 'fire_safety',
-      departmentEn: '[Check] Fire Safety Office',
+      departmentEn: '[Sample] Fire Safety Office',
       departmentTe: '[ప్రాథమికం] అగ్నిమాపక & భద్రతా సంప్రదింపు',
       purposeEn: 'Check fire-safety rules for big stages, tents, large crowds, or fireworks.',
       purposeTe: 'తాత్కాలిక స్టేజ్, పందిరి లేదా ప్రత్యేక ఎఫెక్ట్‌లకు అగ్ని భద్రతా నియమాలను నిర్ధారించుకోండి.',
@@ -92,7 +92,7 @@ export function suggestPotentialDepartments(params: {
   if (chars.has('temporary_electrical')) {
     results.push({
       key: 'electrical',
-      departmentEn: '[Check] Electricity Office',
+      departmentEn: '[Sample] Electricity Office',
       departmentTe: '[ప్రాథమికం] విద్యుత్ శాఖ సంప్రదింపు',
       purposeEn: 'Ask if extra power or generator checks are needed.',
       purposeTe: 'తాత్కాలిక విద్యుత్ లేదా జనరేటర్ భద్రతా నియమాలను నిర్ధారించుకోండి.',
@@ -105,7 +105,7 @@ export function suggestPotentialDepartments(params: {
   if (chars.has('food_service')) {
     results.push({
       key: 'food_safety',
-      departmentEn: '[Check] Food Safety & Health Office',
+      departmentEn: '[Sample] Food Safety & Health Office',
       departmentTe: '[ప్రాథమికం] ఆహార భద్రత & ఆరోగ్య సంప్రదింపు',
       purposeEn: 'Check food hygiene rules with your caterer and the right local office.',
       purposeTe: 'క్యాటరింగ్ పరిశుభ్రత & ఆహార భద్రతా వివరాలను క్యాటరర్ మరియు సంబంధిత శాఖతో నిర్ధారించుకోండి.',
@@ -118,7 +118,7 @@ export function suggestPotentialDepartments(params: {
   if (results.length === 0) {
     results.push({
       key: 'general_check',
-      departmentEn: '[Check] Venue / Local Office',
+      departmentEn: '[Sample] Venue / Local Office',
       departmentTe: '[ప్రాథమికం] వేదిక / స్థానిక అధికారుల నిర్ధారణ',
       purposeEn: 'Ask your hall manager or local office if any permission or notice is needed.',
       purposeTe: 'ఏదైనా అనుమతి లేదా సమాచారం అవసరమా అని మీ వేదిక నిర్వాహకులు మరియు స్థానిక అధికారులతో నిర్ధారించుకోండి.',

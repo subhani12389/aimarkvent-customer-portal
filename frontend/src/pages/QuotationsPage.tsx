@@ -288,6 +288,17 @@ export const QuotationsPage: React.FC = () => {
             </div>
           )}
 
+          {allEventQuotes.length > 0 && (
+            <div className="hidden print:block mb-4 pb-3 border-b border-ink">
+              <h2 className="font-heading text-xl font-bold text-ink">{selectedEvent.title}</h2>
+              <p className="text-xs text-ink-muted">
+                {selectedEvent.referenceCode} · {formatDate(selectedEvent.eventDate, lang)} ·{' '}
+                {getMandalLabel(selectedEvent.mandal, lang)} · {selectedEvent.guestCount}{' '}
+                {lang === 'te' ? 'అతిథులు' : 'guests'}
+              </p>
+            </div>
+          )}
+
           {allEventQuotes.length === 0 ? (
             <EmptyState
               icon={<Store className="w-5 h-5" aria-hidden="true" />}
@@ -394,6 +405,13 @@ export const QuotationsPage: React.FC = () => {
                             }`}
                           >
                             <VerificationBadge status={vendor?.verificationStatus ?? 'pending'} />
+                        {vendor && (
+                          <span className="text-[11px] text-ink-muted">
+                            ({vendor.docsVerified ? '✓' : '○'} {lang === 'te' ? 'పత్రాలు' : 'Docs'} ·{' '}
+                            {vendor.fieldVerified ? '✓' : '○'} {lang === 'te' ? 'ఫీల్డ్' : 'Site visit'} ·{' '}
+                            {vendor.adminEvaluated ? '✓' : '○'} {lang === 'te' ? 'సమీక్ష' : 'Team review'})
+                          </span>
+                        )}
                             {vendor && (
                               <div className="mt-2 space-y-1 text-[11px] text-ink-muted">
                                 <div className="flex flex-wrap gap-x-2 gap-y-0.5">
@@ -507,7 +525,7 @@ export const QuotationsPage: React.FC = () => {
                                   <li key={svc} className="flex items-start justify-between gap-2">
                                     <span
                                       className={`inline-flex items-start gap-1.5 ${
-                                        inc ? 'text-ink' : 'text-ink-subtle line-through'
+                                        inc ? 'text-ink' : 'text-ink-subtle'
                                       }`}
                                     >
                                       {inc ? (
@@ -732,6 +750,13 @@ export const QuotationsPage: React.FC = () => {
 
                       <div className="mt-2.5 flex flex-wrap items-center gap-2">
                         <VerificationBadge status={vendor?.verificationStatus ?? 'pending'} />
+                        {vendor && (
+                          <span className="text-[11px] text-ink-muted">
+                            ({vendor.docsVerified ? '✓' : '○'} {lang === 'te' ? 'పత్రాలు' : 'Docs'} ·{' '}
+                            {vendor.fieldVerified ? '✓' : '○'} {lang === 'te' ? 'ఫీల్డ్' : 'Site visit'} ·{' '}
+                            {vendor.adminEvaluated ? '✓' : '○'} {lang === 'te' ? 'సమీక్ష' : 'Team review'})
+                          </span>
+                        )}
                         {isLowest && q.status !== 'accepted' && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-turmeric px-2 py-0.5 text-[11px] font-bold text-ink">
                             <ThumbsUp className="w-3 h-3" aria-hidden="true" />

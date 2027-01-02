@@ -217,6 +217,8 @@ export const BookEventPage: React.FC = () => {
         </div>
       </div>
 
+      {/* Mobile-only helpful swipe hint */}
+      <p className="sm:hidden text-[11px] text-ink-subtle mb-1.5">Swipe steps to view all 5 →</p>
       {/* Calm Horizontal Step Indicator */}
       <ol aria-label="Form steps" className="no-scrollbar mb-8 flex items-center gap-2 overflow-x-auto pb-2 border-b border-hairline">
         {t.book.steps.map((label, idx) => {

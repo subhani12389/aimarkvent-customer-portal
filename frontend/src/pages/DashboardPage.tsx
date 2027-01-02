@@ -14,7 +14,6 @@ import {
   Wallet,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { BrandLogo } from '../components/ui/BrandLogo';
 import { EmptyState, ErrorState, LoadingState } from '../components/ui/FeedbackStates';
 import { GarlandTimeline } from '../components/ui/GarlandTimeline';
 import { EventStatusBadge, PermissionStatusBadge } from '../components/ui/StatusBadge';
@@ -94,13 +93,12 @@ export const DashboardPage: React.FC = () => {
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
-              <BrandLogo variant="watermark" className="bg-white/95 py-0.5 px-2" />
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/12 border border-white/20 px-3 py-1 text-[11px] font-semibold tracking-wide text-turmeric">
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-3 py-1 text-[11px] font-semibold tracking-wide text-turmeric">
                 <span className="w-2 h-2 rounded-full bg-[#4ADE80] live-dot" aria-hidden="true" />
                 <span>
                   {isTe
                     ? 'ఎన్టీఆర్ జిల్లా పైలట్ · ఏక గవాక్ష కమాండ్ సెంటర్'
-                    : 'NTR District Pilot · All Your Events in One Place'}
+                    : 'NTR District Pilot · Event Portal'}
                 </span>
               </div>
             </div>
@@ -136,6 +134,8 @@ export const DashboardPage: React.FC = () => {
               <img
                 src="/brand/ap-government-logo.webp"
                 alt="Government of Andhra Pradesh emblem"
+                loading="eager"
+                decoding="sync"
                 className="w-full h-full object-contain"
               />
             </div>
@@ -276,13 +276,13 @@ export const DashboardPage: React.FC = () => {
         </Link>
 
         <Link
-          to="/support"
-          className="exec-kpi rounded-2xl p-4 sm:p-5 group block"
+          to={newQuotes.length > 0 ? '/quotations' : drafts.length > 0 ? '/events' : permissionAlerts.length > 0 ? '/permissions' : '/support'}
+          className="exec-kpi rounded-xl p-4 sm:p-5 group block"
           style={{ '--kpi-accent': 'linear-gradient(90deg, #1F6B45, #4ADE80)' } as React.CSSProperties}
         >
           <div className="flex items-center justify-between gap-2">
             <p className="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">
-              {isTe ? 'పెండింగ్ పనులు' : 'Action needed'}
+              {isTe ? 'పెండింగ్ పనులు' : 'Pending actions'}
             </p>
             <span className="w-8 h-8 rounded-lg bg-mango-soft text-mango flex items-center justify-center shrink-0">
               <Sparkles className="w-4 h-4" aria-hidden="true" />
@@ -445,7 +445,7 @@ export const DashboardPage: React.FC = () => {
 
           <div className="exec-card rounded-2xl p-5">
             <h2 className="font-heading text-lg font-semibold text-ink mb-3">
-              {isTe ? 'పెండింగ్ పనులు' : 'Action needed'}
+              {isTe ? 'పెండింగ్ పనులు' : 'Pending items'}
             </h2>
             <ul className="divide-y divide-hairline border-y border-hairline text-sm">
               {newQuotes.length > 0 && (

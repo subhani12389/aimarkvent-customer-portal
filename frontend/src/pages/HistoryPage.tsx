@@ -64,7 +64,7 @@ export const HistoryPage: React.FC = () => {
           <button
             type="button"
             onClick={() => window.print()}
-            className="no-print inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 hover:bg-white/18 px-4 py-2 text-xs font-semibold text-white cursor-pointer"
+            className="no-print inline-flex items-center justify-center gap-2 rounded-lg bg-white/15 border border-white/30 hover:bg-white/25 px-4 py-2 text-xs font-semibold text-white cursor-pointer"
           >
             <Printer className="w-4 h-4 text-turmeric" aria-hidden="true" />
             <span>{isTe ? 'స్టేట్‌మెంట్ ప్రింట్' : 'Print statement'}</span>
@@ -129,45 +129,66 @@ export const HistoryPage: React.FC = () => {
             {isTe ? 'ఇంకా ఇన్‌వాయిస్‌లు లేవు.' : 'No bills yet.'}
           </p>
         ) : (
-          <div className="overflow-x-auto border-y border-hairline">
-            <table className="min-w-full text-left text-sm border-collapse">
-              <thead>
-                <tr className="border-b border-ink/40 text-xs uppercase tracking-wider text-ink-subtle">
-                  <th className="py-3 pr-4 font-semibold">{isTe ? 'ఇన్‌వాయిస్' : 'Bill No.'}</th>
-                  <th className="py-3 pr-4 font-semibold">{isTe ? 'వివరణ' : 'For'}</th>
-                  <th className="py-3 pr-4 font-semibold">{isTe ? 'తేదీ' : 'Date'}</th>
-                  <th className="py-3 pr-4 font-semibold text-right">{isTe ? 'మొత్తం' : 'Total'}</th>
-                  <th className="py-3 pr-4 font-semibold text-right">{isTe ? 'చెల్లించినది' : 'Paid'}</th>
-                  <th className="py-3 font-semibold">{isTe ? 'స్థితి' : 'Status'}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-hairline">
-                {payments.map((pay) => (
-                  <tr key={pay.id}>
-                    <td className="py-3.5 pr-4 font-mono text-xs font-semibold text-ink whitespace-nowrap">
-                      {pay.invoiceNumber}
-                    </td>
-                    <td className="py-3.5 pr-4">
-                      <p className="text-ink font-medium">{pay.description}</p>
-                      <p className="text-[11px] text-ink-subtle">{pay.paymentMethodNote}</p>
-                    </td>
-                    <td className="py-3.5 pr-4 text-xs text-ink-muted whitespace-nowrap">
-                      {formatDate(pay.issuedDate, lang)}
-                    </td>
-                    <td className="py-3.5 pr-4 text-right font-semibold tabular-nums whitespace-nowrap">
-                      {formatINR(pay.totalAmount)}
-                    </td>
-                    <td className="py-3.5 pr-4 text-right tabular-nums text-mango font-semibold whitespace-nowrap">
-                      {formatINR(pay.paidAmount)}
-                    </td>
-                    <td className="py-3.5 whitespace-nowrap">
-                      <PaymentStatusBadge status={pay.paymentStatus} />
-                    </td>
+          <>
+            <div className="hidden md:block overflow-x-auto border-y border-hairline">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th className="py-3 pr-4 font-semibold">{isTe ? 'ఇన్‌వాయిస్' : 'Invoice'}</th>
+                    <th className="py-3 pr-4 font-semibold">{isTe ? 'వివరణ' : 'For'}</th>
+                    <th className="py-3 pr-4 font-semibold">{isTe ? 'తేదీ' : 'Date'}</th>
+                    <th className="py-3 pr-4 font-semibold text-right">{isTe ? 'మొత్తం' : 'Total'}</th>
+                    <th className="py-3 pr-4 font-semibold text-right">{isTe ? 'చెల్లించినది' : 'Paid'}</th>
+                    <th className="py-3 font-semibold">{isTe ? 'స్థితి' : 'Status'}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-hairline">
+                  {payments.map((pay) => (
+                    <tr key={pay.id}>
+                      <td className="py-3.5 pr-4 font-mono text-xs font-semibold text-ink whitespace-nowrap">
+                        {pay.invoiceNumber}
+                      </td>
+                      <td className="py-3.5 pr-4">
+                        <p className="text-ink font-medium">{pay.description}</p>
+                        <p className="text-[11px] text-ink-subtle">{pay.paymentMethodNote}</p>
+                      </td>
+                      <td className="py-3.5 pr-4 text-xs text-ink-muted whitespace-nowrap">
+                        {formatDate(pay.issuedDate, lang)}
+                      </td>
+                      <td className="py-3.5 pr-4 text-right font-semibold tabular-nums whitespace-nowrap">
+                        {formatINR(pay.totalAmount)}
+                      </td>
+                      <td className="py-3.5 pr-4 text-right tabular-nums text-mango font-semibold whitespace-nowrap">
+                        {formatINR(pay.paidAmount)}
+                      </td>
+                      <td className="py-3.5 whitespace-nowrap">
+                        <PaymentStatusBadge status={pay.paymentStatus} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="md:hidden space-y-3">
+              {payments.map((pay) => (
+                <article key={pay.id} className="surface-card rounded-xl p-4 space-y-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="font-mono text-xs font-semibold text-ink">{pay.invoiceNumber}</span>
+                    <PaymentStatusBadge status={pay.paymentStatus} />
+                  </div>
+                  <p className="text-sm font-medium text-ink">{pay.description}</p>
+                  <p className="text-xs text-ink-subtle">{pay.paymentMethodNote}</p>
+                  <div className="pt-2 border-t border-hairline flex items-center justify-between text-xs tabular-nums">
+                    <span className="text-ink-muted">{formatDate(pay.issuedDate, lang)}</span>
+                    <span>
+                      <strong className="text-mango">{formatINR(pay.paidAmount)}</strong> / {formatINR(pay.totalAmount)}
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </>
         )}
       </section>
 

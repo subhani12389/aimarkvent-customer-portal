@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
+  Eye,
+  EyeOff,
   Globe,
   Lock,
   Mail,
@@ -13,6 +15,7 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { ToranAccent } from '../components/layout/ToranAccent';
 import { BrandLogo } from '../components/ui/BrandLogo';
+import { Modal } from '../components/ui/Modal';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../i18n/LangContext';
 import { interpolate } from '../i18n/translations';
@@ -43,6 +46,8 @@ export const AuthPage: React.FC = () => {
   const [otpSentTo, setOtpSentTo] = useState<string | null>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [legalModal, setLegalModal] = useState<'terms' | 'privacy' | null>(null);
   const [consentAccepted, setConsentAccepted] = useState(false);
 
   const [submitting, setSubmitting] = useState(false);
@@ -102,7 +107,7 @@ export const AuthPage: React.FC = () => {
       setError(res.error);
       return;
     }
-    navigate('/events');
+    navigate('/dashboard');
   };
 
   const handleEmailSubmit = async (e: React.FormEvent) => {
@@ -150,7 +155,7 @@ export const AuthPage: React.FC = () => {
         setError(res.error);
         return;
       }
-      navigate('/events');
+      navigate('/dashboard');
     } else {
       const res = await registerWithEmail(email.trim(), password, fullName.trim());
       setSubmitting(false);
@@ -161,7 +166,7 @@ export const AuthPage: React.FC = () => {
       if (res.message) {
         setSuccessMsg(res.message);
       } else {
-        navigate('/events');
+        navigate('/dashboard');
       }
     }
   };
@@ -179,7 +184,7 @@ export const AuthPage: React.FC = () => {
         <div>
           <div className="flex items-start justify-between gap-4">
             <div className="flex flex-col items-start gap-3">
-              <BrandLogo variant="card" />
+              <BrandLogo variant="card" tone="dark" />
               <div className="ap-crest-dark rounded-2xl px-3.5 py-2.5 flex items-center gap-3">
                 <span className="w-12 h-12 rounded-full bg-white p-1 shadow-md ring-1 ring-turmeric/50 shrink-0 flex items-center justify-center">
                   <img
@@ -410,9 +415,21 @@ export const AuthPage: React.FC = () => {
                   />
                   <span>
                     {t.auth.consentPrefix}
-                    <span className="underline text-ink font-medium">{t.auth.termsLink}</span>
+                    <button
+                      type="button"
+                      onClick={() => setLegalModal('terms')}
+                      className="underline text-ink font-medium cursor-pointer"
+                    >
+                      {t.auth.termsLink}
+                    </button>
                     {t.auth.consentMid}
-                    <span className="underline text-ink font-medium">{t.auth.privacyLink}</span>
+                    <button
+                      type="button"
+                      onClick={() => setLegalModal('privacy')}
+                      className="underline text-ink font-medium cursor-pointer"
+                    >
+                      {t.auth.privacyLink}
+                    </button>
                     {t.auth.consentSuffix}
                   </span>
                 </label>
@@ -477,14 +494,24 @@ export const AuthPage: React.FC = () => {
                   <label htmlFor="auth-password" className="block text-sm font-semibold text-ink mb-1">
                     {t.auth.passwordLabel}
                   </label>
-                  <input
-                    id="auth-password"
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder={t.auth.passwordPlaceholder}
-                    className="w-full rounded-md border border-hairline-strong bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-subtle/70"
-                  />
+                  <div className="relative">
+                    <input
+                      id="auth-password"
+                      type={showPassword ? 'text' : 'password'}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder={t.auth.passwordPlaceholder}
+                      className="form-field pr-10"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((v) => !v)}
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-ink-muted hover:text-ink cursor-pointer"
+                    >
+                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
                 </div>
               )}
 
@@ -498,9 +525,21 @@ export const AuthPage: React.FC = () => {
                   />
                   <span>
                     {t.auth.consentPrefix}
-                    <span className="underline text-ink font-medium">{t.auth.termsLink}</span>
+                    <button
+                      type="button"
+                      onClick={() => setLegalModal('terms')}
+                      className="underline text-ink font-medium cursor-pointer"
+                    >
+                      {t.auth.termsLink}
+                    </button>
                     {t.auth.consentMid}
-                    <span className="underline text-ink font-medium">{t.auth.privacyLink}</span>
+                    <button
+                      type="button"
+                      onClick={() => setLegalModal('privacy')}
+                      className="underline text-ink font-medium cursor-pointer"
+                    >
+                      {t.auth.privacyLink}
+                    </button>
                     {t.auth.consentSuffix}
                   </span>
                 </label>
@@ -520,6 +559,18 @@ export const AuthPage: React.FC = () => {
                       : t.auth.recoverBtn}
                 </span>
               </button>
+              {tab === 'recover' && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTab('login');
+                    resetFeedback();
+                  }}
+                  className="w-full text-center text-xs font-semibold text-mango hover:underline cursor-pointer"
+                >
+                  ← Back to sign in
+                </button>
+              )}
             </form>
           )}
 
@@ -550,6 +601,55 @@ export const AuthPage: React.FC = () => {
           </div>
         </div>
       </main>
+
+      <Modal
+        open={legalModal !== null}
+        onClose={() => setLegalModal(null)}
+        title={legalModal === 'privacy' ? t.auth.privacyLink : t.auth.termsLink}
+      >
+        <div className="space-y-3 text-sm text-ink-muted leading-relaxed">
+          {legalModal === 'privacy' ? (
+            <>
+              <p>
+                Your event details, quotations, and uploaded documents are stored privately so only
+                you and authorised portal staff can view them.
+              </p>
+              <p>
+                Vendors cannot see your personal phone number or email address until you accept one
+                of their quotations.
+              </p>
+              <p className="text-xs text-ink-subtle bg-warm-band rounded px-3 py-2">
+                Note: This is a pilot summary placeholder. Replace with the final approved Privacy
+                Policy before public launch.
+              </p>
+            </>
+          ) : (
+            <>
+              <p>
+                Submitting an event form sends an enquiry, not a confirmed booking. Your event is
+                confirmed only after you accept a vendor quotation.
+              </p>
+              <p>
+                This portal helps prepare and track applications. Approval is given only by the
+                competent authority. Online payments are not enabled yet.
+              </p>
+              <p className="text-xs text-ink-subtle bg-warm-band rounded px-3 py-2">
+                Note: This is a pilot summary placeholder. Replace with the final approved Terms of
+                Use before public launch.
+              </p>
+            </>
+          )}
+          <div className="pt-2 flex justify-end">
+            <button
+              type="button"
+              onClick={() => setLegalModal(null)}
+              className="rounded-lg btn-primary px-4 py-2 text-sm font-heading font-bold cursor-pointer"
+            >
+              {t.close}
+            </button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 };

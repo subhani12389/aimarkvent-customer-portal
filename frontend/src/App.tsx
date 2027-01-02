@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
+import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { LoadingState } from './components/ui/FeedbackStates';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { DataProvider } from './context/DataContext';
@@ -41,6 +42,9 @@ const VendorPortalPage = lazy(() =>
 );
 const StaffPortalPage = lazy(() =>
   import('./pages/StaffPortalPage').then((m) => ({ default: m.StaffPortalPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
 
 const PageFallback: React.FC = () => (
@@ -88,7 +92,8 @@ const RootRedirect: React.FC = () => {
 
 export const App: React.FC = () => {
   return (
-    <LangProvider>
+    <ErrorBoundary>
+      <LangProvider>
       <AuthProvider>
         <DataProvider>
           <BrowserRouter>
@@ -190,12 +195,20 @@ export const App: React.FC = () => {
                   </ProtectedLayout>
                 }
               />
-              <Route path="*" element={<RootRedirect />} />
+              <Route
+                path="*"
+                element={
+                  <ProtectedLayout>
+                    <NotFoundPage />
+                  </ProtectedLayout>
+                }
+              />
             </Routes>
           </BrowserRouter>
         </DataProvider>
       </AuthProvider>
     </LangProvider>
+    </ErrorBoundary>
   );
 };
 

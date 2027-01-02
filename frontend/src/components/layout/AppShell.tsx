@@ -16,7 +16,6 @@ import {
   LogOut,
   Menu,
   RotateCcw,
-  Scale,
   ShieldCheck,
   Store,
   UserCog,
@@ -64,6 +63,15 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
     };
   }, [profileMenuOpen]);
 
+  useEffect(() => {
+    if (!moreOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [moreOpen]);
+
   const role = user?.role ?? 'customer';
 
   const customerNav = [
@@ -110,26 +118,26 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
       {/* Desktop Sidebar — Exact Uploaded AiMarkVent Dark Navy-Teal-Plum Festive Template */}
       <aside className="sidebar-focus toran-sidebar-bg hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 text-white select-none">
         <div className="h-1.5 w-full toran-ribbon shrink-0" aria-hidden="true" />
-        <div className="px-3.5 pt-3 pb-2">
-          <div className="flex flex-col items-center">
-            <BrandLogo variant="card" className="w-full !py-1.5" />
-          </div>
-          <div className="mt-2 ap-crest-dark rounded-xl px-2.5 py-1.5 flex items-center gap-2.5">
+        <div className="px-4 pt-4 pb-3 border-b border-white/10">
+          <BrandLogo variant="card" tone="dark" className="w-full" />
+          <div className="mt-3 ap-crest-dark rounded-lg px-2.5 py-1.5 flex items-center gap-2.5">
             <img
               src="/brand/ap-government-logo.webp"
               alt="Government of Andhra Pradesh emblem"
-              className="w-7 h-7 rounded-full bg-white object-contain p-0.5 shrink-0 shadow-sm"
+              loading="eager"
+              decoding="sync"
+              className="w-6 h-6 rounded-full bg-white object-contain p-0.5 shrink-0"
             />
             <div className="min-w-0 leading-tight">
-              <p className="text-[9.5px] font-semibold uppercase tracking-wider text-turmeric/95 truncate">
+              <p className="text-[9.5px] font-semibold uppercase tracking-wider text-turmeric truncate">
                 {isTe ? 'ఆంధ్రప్రదేశ్ ప్రభుత్వం' : 'Govt. of Andhra Pradesh'}
               </p>
-              <p className="text-[11px] font-bold text-white truncate">
+              <p className="text-[11px] font-semibold text-white truncate">
                 {isTe ? 'ఎన్టీఆర్ జిల్లా పైలట్' : 'NTR District Pilot'}
               </p>
             </div>
           </div>
-          <ToranAccent variant="light" showBars className="mt-2" />
+          <ToranAccent variant="light" className="mt-2.5" />
         </div>
 
         <nav aria-label="Primary navigation" className="sidebar-scroll flex-1 overflow-y-auto px-3 py-1 space-y-0.5">
@@ -166,6 +174,8 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
             </p>
             <a
               href="https://ai-markvent.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center justify-between gap-2 rounded-xl px-3 py-1.5 text-xs font-semibold text-white/85 hover:bg-white/10 hover:text-white transition-colors"
             >
               <span className="flex items-center gap-2.5 min-w-0">
@@ -176,6 +186,8 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
             </a>
             <a
               href="https://ai-markvent.vercel.app/vendor-portal/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center justify-between gap-2 rounded-xl px-3 py-1.5 text-xs font-semibold text-white/85 hover:bg-white/10 hover:text-white transition-colors"
             >
               <span className="flex items-center gap-2.5 min-w-0">
@@ -186,6 +198,8 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
             </a>
             <a
               href="https://ai-markvent.vercel.app/internal-portal/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center justify-between gap-2 rounded-xl px-3 py-1.5 text-xs font-semibold text-white/85 hover:bg-white/10 hover:text-white transition-colors"
             >
               <span className="flex items-center gap-2.5 min-w-0">
@@ -335,21 +349,19 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                 <img
                   src="/brand/ap-government-logo.webp"
                   alt="Government of Andhra Pradesh emblem"
-                  className="w-8 h-8 rounded-full object-contain bg-white shrink-0"
+                  loading="eager"
+                  decoding="sync"
+                  className="w-7 h-7 rounded-full object-contain bg-white shrink-0"
                 />
                 <div className="leading-tight">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#102552]">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#142B59]">
                     {isTe ? 'ఆంధ్రప్రదేశ్ ప్రభుత్వం' : 'Government of Andhra Pradesh'}
                   </p>
                   <p className="text-[10.5px] font-semibold text-mango">
-                    {t.pilotBadge} · {isTe ? 'ఏక గవాక్ష సేవలు' : 'All-in-One Portal'}
+                    {t.pilotBadge}
                   </p>
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-mango-soft border border-mango/25 px-2.5 py-0.5 text-[11px] font-semibold text-mango">
-                <Scale className="w-3 h-3" aria-hidden="true" />
-                <span>{isTe ? 'ఫేజ్ 1' : 'Phase 1'}</span>
-              </span>
             </div>
 
             <div className="flex items-center gap-2 shrink-0">

@@ -8,6 +8,7 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
+import { Modal } from '../components/ui/Modal';
 import { ExecutivePageHeader } from '../components/layout/ExecutivePageHeader';
 import { EmptyState, ErrorState, LoadingState } from '../components/ui/FeedbackStates';
 import { useData } from '../context/DataContext';
@@ -69,6 +70,7 @@ export const DocumentsPage: React.FC = () => {
   const [targetEventId, setTargetEventId] = useState<string>('');
   const [file, setFile] = useState<File | undefined>(undefined);
   const [uploading, setUploading] = useState(false);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [formErr, setFormErr] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement | null>(null);
@@ -344,7 +346,7 @@ export const DocumentsPage: React.FC = () => {
                       <button
                         type="button"
                         aria-label={isTe ? 'తొలగించు' : 'Delete document'}
-                        onClick={() => deleteDocument(doc.id)}
+                        onClick={() => setConfirmDeleteId(doc.id)}
                         className="inline-flex items-center justify-center rounded-md border border-kumkum/30 bg-canvas hover:bg-kumkum-soft p-1.5 text-kumkum cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -357,6 +359,40 @@ export const DocumentsPage: React.FC = () => {
           )}
         </section>
       </div>
+
+      <Modal
+        open={confirmDeleteId !== null}
+        onClose={() => setConfirmDeleteId(null)}
+        title={isTe ? 'డాక్యుమెంట్ తొలగించాలా?' : 'Delete this document?'}
+      >
+        <div className="space-y-4">
+          <p className="text-sm text-ink-muted">
+            {isTe
+              ? 'ఈ చర్యను వెనక్కి తీసుకోలేము. మీరు ఖచ్చితంగా ఈ డాక్యుమెంట్‌ను తొలగించాలనుకుంటున్నారా?'
+              : 'This removes the document permanently from your event records.'}
+          </p>
+          <div className="flex justify-end gap-2.5">
+            <button
+              type="button"
+              onClick={() => setConfirmDeleteId(null)}
+              className="rounded-lg btn-secondary px-4 py-2 text-sm font-semibold cursor-pointer"
+            >
+              {isTe ? 'రద్దు' : 'Cancel'}
+            </button>
+            <button
+              type="button"
+              onClick={async () => {
+                if (!confirmDeleteId) return;
+                await deleteDocument(confirmDeleteId);
+                setConfirmDeleteId(null);
+              }}
+              className="rounded-lg btn-danger px-4 py-2 text-sm font-heading font-bold cursor-pointer"
+            >
+              {isTe ? 'తొలగించు' : 'Delete'}
+            </button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 };

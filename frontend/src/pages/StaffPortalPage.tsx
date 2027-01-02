@@ -157,6 +157,7 @@ export const StaffPortalPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={async () => {
+                    if (!window.confirm(isTe ? `${v.businessNameTe} ను తిరస్కరించాలా?` : `Mark "${v.businessName}" as Not verified?`)) return;
                     await staffVerifyVendor(v.id, 'rejected');
                     setToast(
                       isTe
@@ -220,13 +221,13 @@ export const StaffPortalPage: React.FC = () => {
                     }
                     className="rounded-md border border-hairline-strong bg-canvas px-3 py-2 text-sm text-ink"
                   >
-                    <option value="not_started">Not started</option>
-                    <option value="preparing">Preparing</option>
-                    <option value="submitted">Submitted</option>
-                    <option value="clarification_needed">More details needed</option>
-                    <option value="resubmitted">Sent again</option>
-                    <option value="approved">Approved</option>
-                    <option value="rejected">Rejected</option>
+                    <option value="not_started">{isTe ? 'ప్రారంభం కాలేదు' : 'Not started'}</option>
+                    <option value="preparing">{isTe ? 'సిద్ధం చేస్తున్నాం' : 'Preparing'}</option>
+                    <option value="submitted">{isTe ? 'సమర్పించబడింది' : 'Submitted'}</option>
+                    <option value="clarification_needed">{isTe ? 'వివరణ అవసరం' : 'Details needed'}</option>
+                    <option value="resubmitted">{isTe ? 'మళ్లీ సమర్పించబడింది' : 'Resubmitted'}</option>
+                    <option value="approved">{isTe ? 'ఆమోదించబడింది' : 'Approved'}</option>
+                    <option value="rejected">{isTe ? 'తిరస్కరించబడింది' : 'Rejected'}</option>
                   </select>
                   <input
                     type="text"
@@ -300,9 +301,9 @@ export const StaffPortalPage: React.FC = () => {
                     }
                     className="rounded-md border border-hairline-strong bg-canvas px-3 py-2 text-xs font-semibold text-ink"
                   >
-                    <option value="open">Open</option>
-                    <option value="in_review">Checking</option>
-                    <option value="resolved">Fixed</option>
+                    <option value="open">{isTe ? 'తెరిచి ఉంది' : 'Open'}</option>
+                    <option value="in_review">{isTe ? 'పరిశీలనలో ఉంది' : 'In review'}</option>
+                    <option value="resolved">{isTe ? 'పరిష్కరించబడింది' : 'Resolved'}</option>
                   </select>
                   <input
                     type="text"

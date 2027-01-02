@@ -30,8 +30,8 @@ const FAQ_ITEMS = [
     aTe: 'లేదు. Supabase Row-Level Security (RLS) ద్వారా ప్రతి కస్టమర్ తమ సొంత రికార్డులను మాత్రమే చూడగలరు.',
   },
   {
-    qEn: 'Does AiMarkVent approve government permissions?',
-    qTe: 'AiMarkVent ప్రభుత్వ అనుమతులను ఆమోదిస్తుందా?',
+    qEn: 'Does AI MARKVENT approve government permissions?',
+    qTe: 'AI MARKVENT ప్రభుత్వ అనుమతులను ఆమోదిస్తుందా?',
     aEn: 'No. The portal helps prepare and track applications. Approval is given only by the competent authority. Always confirm exact requirements with each department.',
     aTe: 'లేదు. ఈ పోర్టల్ దరఖాస్తులను సిద్ధం చేయడానికి మరియు ట్రాక్ చేయడానికి మాత్రమే సహాయపడుతుంది. ఆమోదం సమర్థ అధికారులదే.',
   },

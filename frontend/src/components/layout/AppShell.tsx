@@ -472,8 +472,8 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                 </p>
                 <p className="text-[11px] text-ink-subtle">
                   {isTe
-                    ? 'AI MARKVENT Pvt. Ltd. ద్వారా అభివృద్ధి చేయబడింది · తుది NOCలు సంబంధిత అధికారులదే.'
-                    : 'Powered by AI MARKVENT Pvt. Ltd. · Final NOCs are issued only by competent authorities.'}
+                    ? 'తుది NOCలు సంబంధిత అధికారుల ద్వారా మాత్రమే జారీ చేయబడతాయి.'
+                    : 'Final NOCs are issued only by competent authorities.'}
                 </p>
               </div>
             </div>

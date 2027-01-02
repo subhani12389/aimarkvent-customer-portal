@@ -69,7 +69,7 @@ export const VendorPortalPage: React.FC = () => {
   );
   const [validUntil, setValidUntil] = useState<string>(defaultValidUntil);
   const [terms, setTerms] = useState<string>(
-    'Indicative terms: 30% advance after agreement, 50% one week prior, 20% after completion.'
+    'Sample terms: 30% advance after agreement, 50% one week before, 20% after the event.'
   );
   const [notes, setNotes] = useState<string>('');
   const [formError, setFormError] = useState<string | null>(null);
@@ -94,7 +94,7 @@ export const VendorPortalPage: React.FC = () => {
     setValidUntil(eq?.validUntil || defaultValidUntil);
     setTerms(
       eq?.terms ||
-        'Indicative terms: 30% advance after agreement, 50% one week prior, 20% after completion.'
+        'Sample terms: 30% advance after agreement, 50% one week before, 20% after the event.'
     );
     setNotes(eq?.notes || '');
   };

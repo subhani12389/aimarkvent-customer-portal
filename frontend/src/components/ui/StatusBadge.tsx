@@ -216,13 +216,13 @@ export const PermissionStatusBadge: React.FC<{ status: PermissionStatus } & Badg
       Icon: Send,
     },
     clarification_needed: {
-      en: 'Clarification needed',
+      en: 'More details needed',
       te: 'వివరణ అవసరం',
       cls: 'bg-kumkum-soft text-kumkum border-kumkum/50',
       Icon: AlertCircle,
     },
     resubmitted: {
-      en: 'Resubmitted',
+      en: 'Sent again',
       te: 'మళ్లీ సమర్పించబడింది',
       cls: 'bg-turmeric-soft text-ink border-marigold',
       Icon: Send,
@@ -316,13 +316,13 @@ export const TicketStatusBadge: React.FC<{ status: TicketStatus } & BadgeProps> 
       Icon: Clock,
     },
     in_review: {
-      en: 'In review',
+      en: 'Checking',
       te: 'పరిశీలనలో ఉంది',
       cls: 'bg-marigold-soft text-ink border-marigold',
       Icon: MessageSquareMore,
     },
     resolved: {
-      en: 'Resolved',
+      en: 'Fixed',
       te: 'పరిష్కరించబడింది',
       cls: 'bg-mango-soft text-mango border-mango/45',
       Icon: CheckCircle2,

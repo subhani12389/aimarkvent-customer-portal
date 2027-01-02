@@ -45,9 +45,9 @@ export function suggestPotentialDepartments(params: {
   if (params.venueSetting !== 'indoor' || chars.has('large_gathering') || chars.has('temporary_stage')) {
     results.push({
       key: 'local_civic',
-      departmentEn: '[Preliminary] Municipal Corporation / Local Authority',
+      departmentEn: '[Check] Municipal / Local Town Office',
       departmentTe: '[ప్రాథమికం] మునిసిపల్ కార్పొరేషన్ / స్థానిక సంస్థ',
-      purposeEn: 'Confirm applicable public-area, sanitation, waste, or temporary-structure rules directly with the local office.',
+      purposeEn: 'Check with the local office about public space, cleaning, waste, or temporary tent rules.',
       purposeTe: 'పబ్లిక్ ప్రాంతం, పారిశుద్ధ్యం లేదా తాత్కాలిక నిర్మాణ నియమాలను స్థానిక కార్యాలయంతో నిర్ధారించుకోండి.',
       requiredDocs: ['ID proof (placeholder)', 'Venue / site note (placeholder)', 'Event schedule summary'],
       triggeredBy: params.venueSetting !== 'indoor' ? 'Outdoor/mixed venue' : 'Event scale',
@@ -58,9 +58,9 @@ export function suggestPotentialDepartments(params: {
   if (chars.has('large_gathering') || chars.has('public_road_use') || chars.has('amplified_sound')) {
     results.push({
       key: 'police_traffic',
-      departmentEn: '[Preliminary] Police & Traffic Authority',
+      departmentEn: '[Check] Police & Traffic Office',
       departmentTe: '[ప్రాథమికం] పోలీస్ & ట్రాఫిక్ శాఖ',
-      purposeEn: 'Confirm whether crowd, traffic, parking, or amplified-sound intimation applies for your event location and hours.',
+      purposeEn: 'Check if crowd, traffic, parking, or loudspeaker rules apply to your event place and time.',
       purposeTe: 'జనసమూహం, ట్రాఫిక్, పార్కింగ్ లేదా సౌండ్ సిస్టమ్ నియమాలు వర్తిస్తాయో లేదో నేరుగా నిర్ధారించుకోండి.',
       requiredDocs: ['Organiser ID proof (placeholder)', 'Expected guest count & timing', 'Road / parking sketch (if applicable)'],
       triggeredBy: chars.has('public_road_use')
@@ -75,9 +75,9 @@ export function suggestPotentialDepartments(params: {
   if (chars.has('temporary_stage') || chars.has('fireworks_effects') || params.guestCount >= 300) {
     results.push({
       key: 'fire_safety',
-      departmentEn: '[Preliminary] Fire Services Consultation',
+      departmentEn: '[Check] Fire Safety Office',
       departmentTe: '[ప్రాథమికం] అగ్నిమాపక & భద్రతా సంప్రదింపు',
-      purposeEn: 'Confirm applicable fire-safety checks for temporary stages, pandals, large gatherings, or special effects.',
+      purposeEn: 'Check fire-safety rules for big stages, tents, large crowds, or fireworks.',
       purposeTe: 'తాత్కాలిక స్టేజ్, పందిరి లేదా ప్రత్యేక ఎఫెక్ట్‌లకు అగ్ని భద్రతా నియమాలను నిర్ధారించుకోండి.',
       requiredDocs: ['Venue layout / exits sketch (placeholder)', 'Stage / tent specs (if applicable)'],
       triggeredBy: chars.has('fireworks_effects')
@@ -92,9 +92,9 @@ export function suggestPotentialDepartments(params: {
   if (chars.has('temporary_electrical')) {
     results.push({
       key: 'electrical',
-      departmentEn: '[Preliminary] Electrical Authority',
+      departmentEn: '[Check] Electricity Office',
       departmentTe: '[ప్రాథమికం] విద్యుత్ శాఖ సంప్రదింపు',
-      purposeEn: 'Confirm whether temporary power, LED wall load, or generator safety consultation applies.',
+      purposeEn: 'Check if extra power lines, LED screens, or generator safety checks are needed.',
       purposeTe: 'తాత్కాలిక విద్యుత్ లేదా జనరేటర్ భద్రతా నియమాలను నిర్ధారించుకోండి.',
       requiredDocs: ['Power / generator load note (placeholder)', 'Vendor technician details (placeholder)'],
       triggeredBy: 'Temporary electrical / generator',
@@ -105,9 +105,9 @@ export function suggestPotentialDepartments(params: {
   if (chars.has('food_service')) {
     results.push({
       key: 'food_safety',
-      departmentEn: '[Preliminary] Food Safety & Health Consultation',
+      departmentEn: '[Check] Food Safety & Health Office',
       departmentTe: '[ప్రాథమికం] ఆహార భద్రత & ఆరోగ్య సంప్రదింపు',
-      purposeEn: 'Confirm catering hygiene / food-safety applicability with the caterer and relevant authority.',
+      purposeEn: 'Check food hygiene rules with your caterer and the right local office.',
       purposeTe: 'క్యాటరింగ్ పరిశుభ్రత & ఆహార భద్రతా వివరాలను క్యాటరర్ మరియు సంబంధిత శాఖతో నిర్ధారించుకోండి.',
       requiredDocs: ['Caterer details (placeholder)', 'Menu & serving headcount note'],
       triggeredBy: 'Food service / catering',
@@ -118,9 +118,9 @@ export function suggestPotentialDepartments(params: {
   if (results.length === 0) {
     results.push({
       key: 'general_check',
-      departmentEn: '[Preliminary] Venue / Local Authority Check',
+      departmentEn: '[Check] Venue / Local Office',
       departmentTe: '[ప్రాథమికం] వేదిక / స్థానిక అధికారుల నిర్ధారణ',
-      purposeEn: 'Confirm directly with your venue manager and local authority whether any event intimation applies.',
+      purposeEn: 'Ask your hall manager or local office if any permission or notice is needed.',
       purposeTe: 'ఏదైనా అనుమతి లేదా సమాచారం అవసరమా అని మీ వేదిక నిర్వాహకులు మరియు స్థానిక అధికారులతో నిర్ధారించుకోండి.',
       requiredDocs: ['Event schedule summary', 'ID proof (placeholder)'],
       triggeredBy: 'General indoor event',
@@ -158,7 +158,7 @@ export function buildPermissionItemsForEvent(params: {
         id: `aud-${Date.now()}-${idx}`,
         at: now,
         actor: 'system',
-        actionEn: `Preliminary consultation flagged (${r.triggeredBy}). Confirm requirement with the department.`,
+        actionEn: `Added to check list (${r.triggeredBy}). Confirm with the office directly.`,
         actionTe: `ప్రాథమిక సంప్రదింపుగా గుర్తించబడింది (${r.triggeredBy}). శాఖతో నేరుగా నిర్ధారించండి.`,
       },
     ],

@@ -100,7 +100,7 @@ export const DashboardPage: React.FC = () => {
                 <span>
                   {isTe
                     ? 'ఎన్టీఆర్ జిల్లా పైలట్ · ఏక గవాక్ష కమాండ్ సెంటర్'
-                    : 'NTR District Pilot · Single-Window Command Center'}
+                    : 'NTR District Pilot · All Your Events in One Place'}
                 </span>
               </div>
             </div>
@@ -111,7 +111,7 @@ export const DashboardPage: React.FC = () => {
             <p className="mt-2 text-sm sm:text-base text-white/80 leading-relaxed">
               {isTe
                 ? 'ఆంధ్రప్రదేశ్ ప్రభుత్వ ఎన్టీఆర్ జిల్లా పైలట్‌లో రాబోయే ఈవెంట్లు, వెండర్ కొటేషన్లు, బడ్జెట్ మరియు అనుమతుల స్థితి ఒకే చోట.'
-                : 'Coordinate upcoming events, compare verified vendor quotations, monitor budgets, and track NTR District NOC approvals from one executive workspace.'}
+                : 'See your upcoming events, compare checked vendor prices, watch your budget, and track permissions — all in one easy place.'}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link
@@ -126,7 +126,7 @@ export const DashboardPage: React.FC = () => {
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 hover:bg-white/18 px-4 py-2.5 text-sm font-heading font-semibold text-white transition-colors shrink-0"
               >
                 <ShieldCheck className="w-4 h-4 text-turmeric" aria-hidden="true" />
-                <span>{isTe ? 'అనుమతుల ట్రాకర్' : 'Open NOC Tracker'}</span>
+                <span>{isTe ? 'అనుమతుల ట్రాకర్' : 'Check Permissions'}</span>
               </Link>
             </div>
           </div>
@@ -156,7 +156,7 @@ export const DashboardPage: React.FC = () => {
 
       {/* Elevated KPI Bento Grid */}
       <section
-        aria-label={isTe ? 'సారాంశం' : 'Summary overview'}
+        aria-label={isTe ? 'సారాంశం' : 'Quick summary'}
         className="grid grid-cols-2 lg:grid-cols-4 gap-4"
       >
         <Link
@@ -176,7 +176,7 @@ export const DashboardPage: React.FC = () => {
             {upcomingEvents.length}
           </p>
           <p className="text-[11px] font-semibold text-[#1D4ED8] mt-1.5 inline-flex items-center gap-1">
-            <span>{isTe ? 'వివరాలు' : 'Manage'}</span>
+            <span>{isTe ? 'వివరాలు' : 'See events'}</span>
             <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </p>
         </Link>
@@ -188,7 +188,7 @@ export const DashboardPage: React.FC = () => {
         >
           <div className="flex items-center justify-between gap-2">
             <p className="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">
-              {isTe ? 'కొత్త కొటేషన్లు' : 'New quotations'}
+              {isTe ? 'కొత్త కొటేషన్లు' : 'New quotes'}
             </p>
             <span className="w-8 h-8 rounded-lg bg-marigold-soft text-marigold-deep flex items-center justify-center shrink-0">
               <FileSpreadsheet className="w-4 h-4" aria-hidden="true" />
@@ -245,7 +245,7 @@ export const DashboardPage: React.FC = () => {
               permissionAlerts.length > 0 ? 'text-kumkum' : 'text-mango'
             }`}
           >
-            <span>{isTe ? 'ట్రాక్ చేయండి' : 'Track status'}</span>
+            <span>{isTe ? 'ట్రాక్ చేయండి' : 'Check status'}</span>
             <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </p>
         </Link>
@@ -257,7 +257,7 @@ export const DashboardPage: React.FC = () => {
         >
           <div className="flex items-center justify-between gap-2">
             <p className="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">
-              {isTe ? 'పెండింగ్ పనులు' : 'Pending actions'}
+              {isTe ? 'పెండింగ్ పనులు' : 'Things to do'}
             </p>
             <span className="w-8 h-8 rounded-lg bg-mango-soft text-mango flex items-center justify-center shrink-0">
               <Sparkles className="w-4 h-4" aria-hidden="true" />
@@ -267,7 +267,7 @@ export const DashboardPage: React.FC = () => {
             {pendingActionsCount}
           </p>
           <p className="text-[11px] font-semibold text-mango mt-1.5 inline-flex items-center gap-1">
-            <span>{isTe ? 'చూడండి' : 'Review'}</span>
+            <span>{isTe ? 'చూడండి' : 'See list'}</span>
             <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </p>
         </Link>
@@ -282,12 +282,12 @@ export const DashboardPage: React.FC = () => {
             </span>
             <div>
               <p className="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">
-                {isTe ? 'మొత్తం ఈవెంట్ బడ్జెట్ అవలోకనం' : 'Active portfolio budget snapshot'}
+                {isTe ? 'మొత్తం ఈవెంట్ బడ్జెట్ అవలోకనం' : 'Your event budget so far'}
               </p>
               <p className="font-heading text-lg sm:text-xl font-bold text-ink tabular-nums mt-0.5">
                 {formatINR(totalPlannedBudget)}{' '}
                 <span className="text-xs font-medium text-ink-muted">
-                  · {formatINR(totalCommittedQuotes)} {isTe ? 'ఆమోదించిన కొటేషన్లు' : 'accepted quotes'} ({budgetPct}%)
+                  · {formatINR(totalCommittedQuotes)} {isTe ? 'ఆమోదించిన కొటేషన్లు' : 'accepted'} ({budgetPct}%)
                 </span>
               </p>
             </div>
@@ -303,9 +303,9 @@ export const DashboardPage: React.FC = () => {
               />
             </div>
             <div className="flex items-center justify-between text-[11px] font-semibold">
-              <span className="text-ink-muted">{budgetPct}% {isTe ? 'నిబద్ధమైంది' : 'committed'}</span>
+              <span className="text-ink-muted">{budgetPct}% {isTe ? 'నిబద్ధమైంది' : 'used'}</span>
               <Link to="/budget" className="text-mango hover:underline">
-                {isTe ? 'బడ్జెట్ వివరాలు' : 'Open budget'} →
+                {isTe ? 'బడ్జెట్ వివరాలు' : 'See budget'} →
               </Link>
             </div>
           </div>
@@ -318,7 +318,7 @@ export const DashboardPage: React.FC = () => {
           body={
             isTe
               ? 'మీ మొదటి ఈవెంట్ అవసరాలను నమోదు చేసి ఎన్టీఆర్ జిల్లా వెండర్ల నుండి కొటేషన్లు పొందండి.'
-              : 'Enter your event requirements once to receive comparable quotations from NTR District vendors.'
+              : 'Enter your event details once to get easy-to-compare prices from NTR District vendors.'
           }
           action={
             <Link
@@ -337,7 +337,7 @@ export const DashboardPage: React.FC = () => {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1 rounded-full bg-canvas/85 px-2 py-0.5 text-[11px] font-bold text-ink">
                   <Sparkles className="w-3 h-3 text-marigold" aria-hidden="true" />
-                  {isTe ? 'ప్రధాన ఈవెంట్' : 'Featured upcoming event'}
+                  {isTe ? 'ప్రధాన ఈవెంట్' : 'Next event'}
                 </span>
                 <EventStatusBadge status={featuredEvent.status} />
               </div>
@@ -388,7 +388,7 @@ export const DashboardPage: React.FC = () => {
               <p className="text-sm text-ink-muted border-y border-hairline py-4">
                 {isTe
                   ? 'ప్రస్తుతం పెండింగ్ అనుమతి వివరణలు లేవు.'
-                  : 'No permission clarifications needed right now.'}
+                  : 'No permission updates need your answer right now.'}
               </p>
             ) : (
               <ul className="divide-y divide-hairline border-y border-hairline">
@@ -409,7 +409,7 @@ export const DashboardPage: React.FC = () => {
                       to="/permissions"
                       className="inline-flex items-center gap-1 text-xs font-semibold text-kumkum hover:underline"
                     >
-                      <span>{isTe ? 'స్పందించి మళ్లీ సమర్పించండి' : 'Respond & resubmit'}</span>
+                      <span>{isTe ? 'స్పందించి మళ్లీ సమర్పించండి' : 'Reply & send again'}</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </Link>
                   </li>
@@ -420,7 +420,7 @@ export const DashboardPage: React.FC = () => {
 
           <div className="exec-card rounded-2xl p-5">
             <h2 className="font-heading text-lg font-semibold text-ink mb-3">
-              {isTe ? 'పెండింగ్ పనులు' : 'Pending actions'}
+              {isTe ? 'పెండింగ్ పనులు' : 'Things to do'}
             </h2>
             <ul className="divide-y divide-hairline border-y border-hairline text-sm">
               {newQuotes.length > 0 && (
@@ -430,7 +430,7 @@ export const DashboardPage: React.FC = () => {
                     <span className="text-ink">
                       {isTe
                         ? `${newQuotes.length} వెండర్ కొటేషన్లను పోల్చి నిర్ణయం తీసుకోండి.`
-                        : `Compare ${newQuotes.length} pending vendor quotation(s).`}
+                        : `Compare ${newQuotes.length} waiting vendor quote(s).`}
                     </span>
                   </div>
                   <Link
@@ -448,7 +448,7 @@ export const DashboardPage: React.FC = () => {
                     <span className="text-ink">
                       {isTe
                         ? `డ్రాఫ్ట్ పూర్తి చేయండి: "${d.title}"`
-                        : `Finish & submit draft: "${d.title}"`}
+                        : `Finish & send draft: "${d.title}"`}
                     </span>
                   </div>
                   <Link
@@ -464,7 +464,7 @@ export const DashboardPage: React.FC = () => {
                   <span className="text-ink-muted">
                     {isTe
                       ? `${openTickets.length} సహాయ అభ్యర్థన పరిశీలనలో ఉంది.`
-                      : `${openTickets.length} support request(s) currently open.`}
+                      : `${openTickets.length} help request(s) open.`}
                   </span>
                   <Link to="/support" className="text-xs font-bold text-mango hover:underline shrink-0">
                     {isTe ? 'చూడండి' : 'View'} →
@@ -533,7 +533,7 @@ export const DashboardPage: React.FC = () => {
           <p className="mt-4 text-xs text-ink-subtle leading-relaxed">
             {isTe
               ? 'గమనిక: అనుమతుల విభాగంలోని వివరాలు సూచనాత్మక నమూనా (placeholder) మాత్రమే. తుది ఆమోదం సంబంధిత అధికారులదే.'
-              : 'Note: Permission items shown in the portal are placeholders. Approval is given only by the competent authority.'}
+              : 'Note: Permission items shown here are only a guide. Approval is given only by the competent authority.'}
           </p>
         </section>
       </div>

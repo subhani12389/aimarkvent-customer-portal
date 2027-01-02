@@ -312,12 +312,12 @@ export const MyEventDetailsPage: React.FC = () => {
             const checks = [
               {
                 done: true,
-                label: lang === 'te' ? 'అవసరాలు సమర్పించబడ్డాయి' : 'Requirements submitted',
+                label: lang === 'te' ? 'అవసరాలు సమర్పించబడ్డాయి' : 'Event details sent',
                 to: '/events',
               },
               {
                 done: Boolean(acceptedQuote),
-                label: lang === 'te' ? 'కొటేషన్ ఆమోదించబడింది' : 'Quotation confirmed',
+                label: lang === 'te' ? 'కొటేషన్ ఆమోదించబడింది' : 'Quote accepted',
                 to: `/quotations?event=${encodeURIComponent(selectedEvent.id)}`,
               },
               {
@@ -325,7 +325,7 @@ export const MyEventDetailsPage: React.FC = () => {
                 label:
                   lang === 'te'
                     ? `డాక్యుమెంట్లు (${evDocs})`
-                    : `Documents uploaded (${evDocs})`,
+                    : `Saved papers (${evDocs})`,
                 to: '/documents',
               },
               {
@@ -334,7 +334,7 @@ export const MyEventDetailsPage: React.FC = () => {
                 label:
                   lang === 'te'
                     ? `అనుమతులు (${evPerms.length} ప్రాథమికం)`
-                    : `Permissions (${evPerms.length} preliminary)`,
+                    : `Permissions (${evPerms.length} to check)`,
                 to: '/permissions',
               },
             ];

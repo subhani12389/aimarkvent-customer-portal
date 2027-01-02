@@ -55,7 +55,7 @@ export const StaffPortalPage: React.FC = () => {
     setToast(
       isTe
         ? 'అనుమతి స్థితి అప్‌డేట్ అయింది. కస్టమర్‌కు నోటిఫికేషన్ పంపబడింది.'
-        : 'Permission status updated and customer notified.'
+        : 'Permission status saved and customer told.'
     );
   };
 
@@ -70,7 +70,7 @@ export const StaffPortalPage: React.FC = () => {
     setToast(
       isTe
         ? 'సహాయ అభ్యర్థన అప్‌డేట్ అయింది. కస్టమర్‌కు నోటిఫికేషన్ పంపబడింది.'
-        : 'Support ticket updated and customer notified.'
+        : 'Help request updated and customer told.'
     );
   };
 
@@ -79,12 +79,12 @@ export const StaffPortalPage: React.FC = () => {
       <header>
         <BrandLogo variant="watermark" className="mb-2" />
         <h1 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
-          {isTe ? 'సిబ్బంది నియంత్రణ స్క్రీన్' : 'Staff Console (Supporting Screen)'}
+          {isTe ? 'సిబ్బంది నియంత్రణ స్క్రీన్' : 'Team Desk (For Staff)'}
         </h1>
         <p className="mt-1 text-sm sm:text-base text-ink-muted">
           {isTe
             ? 'అనుమతుల స్థితిని అప్‌డేట్ చేయండి, వెండర్లను ధృవీకరించండి మరియు ఫిర్యాదులకు స్పందించండి.'
-            : 'Update permission statuses, verify or review vendors, and respond to customer support tickets.'}
+            : 'Update permission statuses, check vendors, and reply to customer help requests.'}
         </p>
       </header>
       <div className="toran-divider -mt-7 w-28" aria-hidden="true" />
@@ -108,7 +108,7 @@ export const StaffPortalPage: React.FC = () => {
       <section className="space-y-3">
         <h2 className="font-heading text-lg font-semibold text-ink flex items-center gap-2">
           <UserCheck className="w-5 h-5 text-kumkum" aria-hidden="true" />
-          <span>{isTe ? 'వెండర్ ధృవీకరణ' : 'Vendor verification'}</span>
+          <span>{isTe ? 'వెండర్ ధృవీకరణ' : 'Check vendors'}</span>
         </h2>
         <ul className="divide-y divide-hairline border-y border-hairline">
           {vendors.map((v) => (
@@ -183,7 +183,7 @@ export const StaffPortalPage: React.FC = () => {
       <section className="space-y-3">
         <h2 className="font-heading text-lg font-semibold text-ink flex items-center gap-2">
           <ClipboardCheck className="w-5 h-5 text-kumkum" aria-hidden="true" />
-          <span>{isTe ? 'అనుమతుల స్థితి అప్‌డేట్ (నమూనా)' : 'Permission status updates (placeholders)'}</span>
+          <span>{isTe ? 'అనుమతుల స్థితి అప్‌డేట్ (నమూనా)' : 'Permission status updates (sample)'}</span>
         </h2>
         <ul className="divide-y divide-hairline border-y border-hairline">
           {permissions.map((perm) => {
@@ -227,8 +227,8 @@ export const StaffPortalPage: React.FC = () => {
                     <option value="not_started">Not started</option>
                     <option value="preparing">Preparing</option>
                     <option value="submitted">Submitted</option>
-                    <option value="clarification_needed">Clarification needed</option>
-                    <option value="resubmitted">Resubmitted</option>
+                    <option value="clarification_needed">More details needed</option>
+                    <option value="resubmitted">Sent again</option>
                     <option value="approved">Approved</option>
                     <option value="rejected">Rejected</option>
                   </select>
@@ -275,7 +275,7 @@ export const StaffPortalPage: React.FC = () => {
       {/* 3. Customer Support Tickets */}
       <section className="space-y-3">
         <h2 className="font-heading text-lg font-semibold text-ink">
-          {isTe ? 'కస్టమర్ ఫిర్యాదులు' : 'Customer support tickets'} ({tickets.length})
+          {isTe ? 'కస్టమర్ ఫిర్యాదులు' : 'Customer help requests'} ({tickets.length})
         </h2>
         <ul className="divide-y divide-hairline border-y border-hairline">
           {tickets.map((tk) => {
@@ -305,8 +305,8 @@ export const StaffPortalPage: React.FC = () => {
                     className="rounded-md border border-hairline-strong bg-canvas px-3 py-2 text-xs font-semibold text-ink"
                   >
                     <option value="open">Open</option>
-                    <option value="in_review">In review</option>
-                    <option value="resolved">Resolved</option>
+                    <option value="in_review">Checking</option>
+                    <option value="resolved">Fixed</option>
                   </select>
                   <input
                     type="text"

@@ -57,12 +57,12 @@ export const HistoryPage: React.FC = () => {
         <div>
           <BrandLogo variant="watermark" className="mb-2" />
           <h1 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
-            {isTe ? 'బుకింగ్ చరిత్ర & చెల్లింపులు' : 'Booking History & Payments'}
+            {isTe ? 'బుకింగ్ చరిత్ర & చెల్లింపులు' : 'Past Events & Bills'}
           </h1>
           <p className="mt-1 text-sm sm:text-base text-ink-muted">
             {isTe
               ? 'ప్రస్తుత & గత బుకింగ్‌లు, ఇన్‌వాయిస్‌లు, రీఫండ్ స్థితి మరియు మళ్లీ బుకింగ్.'
-              : 'Track current and past bookings, invoices, payment & refund statuses, and repeat previous events.'}
+              : 'See your current and past events, bills, payments, refunds, or book the same event again.'}
           </p>
         </div>
         <button
@@ -71,7 +71,7 @@ export const HistoryPage: React.FC = () => {
           className="no-print inline-flex items-center justify-center gap-2 rounded-md border border-hairline-strong bg-canvas hover:bg-warm-band px-4 py-2 text-xs font-semibold text-ink cursor-pointer"
         >
           <Printer className="w-4 h-4 text-kumkum" aria-hidden="true" />
-          <span>{isTe ? 'స్టేట్‌మెంట్ ప్రింట్' : 'Print statement'}</span>
+          <span>{isTe ? 'స్టేట్‌మెంట్ ప్రింట్' : 'Print list'}</span>
         </button>
       </header>
       <div className="toran-divider -mt-5 w-28" aria-hidden="true" />
@@ -83,7 +83,7 @@ export const HistoryPage: React.FC = () => {
           <strong>{isTe ? 'ఆన్‌లైన్ చెల్లింపులు ఇంకా ప్రారంభించబడలేదు:' : 'No online payment yet:'}</strong>{' '}
           {isTe
             ? 'చెల్లింపు మరియు రీఫండ్ నిబంధనలు ఖరారైన తర్వాత ఆన్‌లైన్ చెల్లింపులు చేర్చబడతాయి. ప్రస్తుతం ఆఫ్‌లైన్ రసీదుల రికార్డులు మాత్రమే కనిపిస్తాయి.'
-            : 'Online payments will be added later after payment and refund rules are finalised. Invoices below track offline settlements only.'}
+            : 'Online payments will come later once payment and refund rules are ready. The bills below show direct cash, UPI, or bank payments only.'}
         </p>
       </div>
 
@@ -126,19 +126,19 @@ export const HistoryPage: React.FC = () => {
       {/* Invoices & Payments ledger */}
       <section className="space-y-3">
         <h2 className="font-heading text-lg font-semibold text-ink">
-          {isTe ? 'ఇన్‌వాయిస్‌లు & చెల్లింపు స్థితి' : 'Invoices & payment status'}
+          {isTe ? 'ఇన్‌వాయిస్‌లు & చెల్లింపు స్థితి' : 'Bills & payment status'}
         </h2>
         {payments.length === 0 ? (
           <p className="text-sm text-ink-muted border-y border-hairline py-4">
-            {isTe ? 'ఇంకా ఇన్‌వాయిస్‌లు లేవు.' : 'No invoices recorded yet.'}
+            {isTe ? 'ఇంకా ఇన్‌వాయిస్‌లు లేవు.' : 'No bills yet.'}
           </p>
         ) : (
           <div className="overflow-x-auto border-y border-hairline">
             <table className="min-w-full text-left text-sm border-collapse">
               <thead>
                 <tr className="border-b border-ink/40 text-xs uppercase tracking-wider text-ink-subtle">
-                  <th className="py-3 pr-4 font-semibold">{isTe ? 'ఇన్‌వాయిస్' : 'Invoice'}</th>
-                  <th className="py-3 pr-4 font-semibold">{isTe ? 'వివరణ' : 'Description'}</th>
+                  <th className="py-3 pr-4 font-semibold">{isTe ? 'ఇన్‌వాయిస్' : 'Bill No.'}</th>
+                  <th className="py-3 pr-4 font-semibold">{isTe ? 'వివరణ' : 'For'}</th>
                   <th className="py-3 pr-4 font-semibold">{isTe ? 'తేదీ' : 'Date'}</th>
                   <th className="py-3 pr-4 font-semibold text-right">{isTe ? 'మొత్తం' : 'Total'}</th>
                   <th className="py-3 pr-4 font-semibold text-right">{isTe ? 'చెల్లించినది' : 'Paid'}</th>
@@ -178,12 +178,12 @@ export const HistoryPage: React.FC = () => {
       {/* Bookings with Repeat Booking */}
       <section className="space-y-3">
         <h2 className="font-heading text-lg font-semibold text-ink">
-          {isTe ? 'అన్ని బుకింగ్‌లు (మళ్లీ బుక్ చేయండి)' : 'All bookings & repeat booking'}
+          {isTe ? 'అన్ని బుకింగ్‌లు (మళ్లీ బుక్ చేయండి)' : 'All events & book again'}
         </h2>
         {sortedEvents.length === 0 ? (
           <EmptyState
-            title={isTe ? 'బుకింగ్ చరిత్ర లేదు' : 'No bookings yet'}
-            body={isTe ? 'మీ మొదటి ఈవెంట్‌ను బుక్ చేయండి.' : 'Start your first enquiry to build your booking history.'}
+            title={isTe ? 'బుకింగ్ చరిత్ర లేదు' : 'No events yet'}
+            body={isTe ? 'మీ మొదటి ఈవెంట్‌ను బుక్ చేయండి.' : 'Book your first event to see it saved here.'}
           />
         ) : (
           <ul className="divide-y divide-hairline border-y border-hairline">
@@ -223,7 +223,7 @@ export const HistoryPage: React.FC = () => {
                       className="inline-flex items-center gap-1.5 rounded-md border border-hairline-strong bg-canvas hover:bg-warm-band px-3.5 py-2 text-xs font-semibold text-ink cursor-pointer"
                     >
                       <Repeat className="w-3.5 h-3.5 text-kumkum" aria-hidden="true" />
-                      <span>{isTe ? 'మళ్లీ బుక్ చేయండి' : 'Repeat booking'}</span>
+                      <span>{isTe ? 'మళ్లీ బుక్ చేయండి' : 'Book again'}</span>
                     </button>
                   </div>
                 </li>

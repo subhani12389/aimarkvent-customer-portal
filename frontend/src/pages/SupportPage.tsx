@@ -18,27 +18,27 @@ import type { CustomerSegment, Language, TicketCategory } from '../types';
 
 const FAQ_ITEMS = [
   {
-    qEn: 'Is submitting an event requirement a confirmed booking?',
+    qEn: 'Does sending this form confirm my booking?',
     qTe: 'ఈవెంట్ వివరాలను సమర్పించడం నిర్ధారించిన బుకింగ్ అవుతుందా?',
-    aEn: 'No. Submitting sends an enquiry so NTR District vendors can prepare itemized quotations. Your event moves to Confirmed only after you accept a quotation.',
+    aEn: 'No. Sending the form sends an enquiry so NTR District vendors can share prices. Your event is confirmed only after you accept a quote.',
     aTe: 'కాదు. మీరు సమర్పించే వివరాలు విచారణ మాత్రమే. మీరు ఒక వెండర్ కొటేషన్‌ను ఆమోదించిన తర్వాతే బుకింగ్ నిర్ధారించబడుతుంది.',
   },
   {
-    qEn: 'Can other customers see my enquiries, quotations, or documents?',
+    qEn: 'Can other customers see my events, quotes, or papers?',
     qTe: 'నా విచారణలు, కొటేషన్లు లేదా డాక్యుమెంట్లను ఇతర కస్టమర్లు చూడగలరా?',
-    aEn: 'No. Supabase Row-Level Security (RLS) ensures every customer sees only their own records. Private documents are accessible only to you and authorised portal staff.',
+    aEn: 'No. Every customer can see only their own records. Saved papers are only for you and our approved team.',
     aTe: 'లేదు. Supabase Row-Level Security (RLS) ద్వారా ప్రతి కస్టమర్ తమ సొంత రికార్డులను మాత్రమే చూడగలరు.',
   },
   {
-    qEn: 'Does AI MARKVENT approve government permissions?',
+    qEn: 'Does AI MARKVENT give government permissions?',
     qTe: 'AI MARKVENT ప్రభుత్వ అనుమతులను ఆమోదిస్తుందా?',
-    aEn: 'No. The portal helps prepare and track applications. Approval is given only by the competent authority. Always confirm exact requirements with each department.',
+    aEn: 'No. The portal helps prepare and track applications. Approval is given only by the competent authority. Always check exact rules with each office.',
     aTe: 'లేదు. ఈ పోర్టల్ దరఖాస్తులను సిద్ధం చేయడానికి మరియు ట్రాక్ చేయడానికి మాత్రమే సహాయపడుతుంది. ఆమోదం సమర్థ అధికారులదే.',
   },
   {
-    qEn: 'Can I pay online through the portal?',
+    qEn: 'Can I pay online here?',
     qTe: 'పోర్టల్ ద్వారా ఆన్‌లైన్‌లో చెల్లించవచ్చా?',
-    aEn: 'Not yet. Online payments will be added in a future phase after payment and refund rules are finalised.',
+    aEn: 'No online payment yet. It will be added later once payment and refund rules are ready.',
     aTe: 'ఇంకా లేదు. చెల్లింపు మరియు రీఫండ్ నిబంధనలు ఖరారైన తర్వాత ఆన్‌లైన్ చెల్లింపులు చేర్చబడతాయి.',
   },
 ];
@@ -137,7 +137,7 @@ export const SupportPage: React.FC = () => {
     setTicketMsg(
       isTe
         ? 'మీ ఫిర్యాదు / అభ్యర్థన నమోదైంది. ట్రాకింగ్ జాబితాలో స్థితిని చూడవచ్చు.'
-        : 'Complaint / support ticket submitted. Track status below.'
+        : 'Your request is saved. Check the status below.'
     );
   };
 
@@ -152,12 +152,12 @@ export const SupportPage: React.FC = () => {
       <header>
         <BrandLogo variant="watermark" className="mb-2" />
         <h1 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
-          {isTe ? 'ప్రొఫైల్ & సహాయం' : 'Profile & Support'}
+          {isTe ? 'ప్రొఫైల్ & సహాయం' : 'Profile & Help'}
         </h1>
         <p className="mt-1 text-sm sm:text-base text-ink-muted">
           {isTe
             ? 'మీ ప్రొఫైల్ సవరించండి, ఫిర్యాదులు నమోదు చేయండి, వెండర్లకు రేటింగ్ ఇవ్వండి మరియు సహాయం పొందండి.'
-            : 'Manage your profile, raise and track complaints, rate vendors after your event, and browse FAQs.'}
+            : 'Update your details, report a problem, rate vendors after your event, and read common questions.'}
         </p>
       </header>
       <div className="toran-divider -mt-7 w-28" aria-hidden="true" />
@@ -193,7 +193,7 @@ export const SupportPage: React.FC = () => {
             </div>
             <div>
               <label htmlFor="prof-segment" className="block text-xs font-semibold text-ink mb-1">
-                {isTe ? 'కస్టమర్ రకం' : 'Customer type'}
+                {isTe ? 'కస్టమర్ రకం' : 'Who is booking?'}
               </label>
               <select
                 id="prof-segment"
@@ -281,7 +281,7 @@ export const SupportPage: React.FC = () => {
           <form onSubmit={handleCreateTicket} className="border-y border-hairline py-5 space-y-3.5">
             <h2 className="font-heading text-lg font-semibold text-ink flex items-center gap-2">
               <MessageSquarePlus className="w-5 h-5 text-kumkum" aria-hidden="true" />
-              <span>{isTe ? 'ఫిర్యాదు / సహాయ అభ్యర్థన' : 'Raise a complaint or request'}</span>
+              <span>{isTe ? 'ఫిర్యాదు / సహాయ అభ్యర్థన' : 'Report a problem or ask for help'}</span>
             </h2>
 
             {ticketMsg && (
@@ -340,7 +340,7 @@ export const SupportPage: React.FC = () => {
                 required
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                placeholder={isTe ? 'సమస్యను సంక్షిప్తంగా రాయండి' : 'Brief summary of your issue'}
+                placeholder={isTe ? 'సమస్యను సంక్షిప్తంగా రాయండి' : 'Short title for your problem'}
                 className="w-full rounded-md border border-hairline-strong bg-canvas px-3 py-2 text-sm text-ink"
               />
             </div>
@@ -365,17 +365,17 @@ export const SupportPage: React.FC = () => {
               className="inline-flex items-center gap-2 rounded-md toran-btn-primary px-5 py-2 text-sm font-heading font-bold cursor-pointer"
             >
               <Send className="w-4 h-4" aria-hidden="true" />
-              <span>{isTe ? 'ఫిర్యాదు పంపండి' : 'Submit ticket'}</span>
+              <span>{isTe ? 'ఫిర్యాదు పంపండి' : 'Send request'}</span>
             </button>
           </form>
 
           <div>
             <h3 className="font-heading text-base font-semibold text-ink mb-2">
-              {isTe ? 'మీ అభ్యర్థనల స్థితి' : 'Your tracked complaints'} ({tickets.length})
+              {isTe ? 'మీ అభ్యర్థనల స్థితి' : 'Your help requests'} ({tickets.length})
             </h3>
             {tickets.length === 0 ? (
               <p className="text-xs text-ink-subtle py-2">
-                {isTe ? 'ఇంకా ఫిర్యాదులు లేవు.' : 'No complaints raised.'}
+                {isTe ? 'ఇంకా ఫిర్యాదులు లేవు.' : 'No requests yet.'}
               </p>
             ) : (
               <ul className="divide-y divide-hairline border-y border-hairline">
@@ -423,7 +423,7 @@ export const SupportPage: React.FC = () => {
           <p className="text-sm text-ink-muted border-y border-hairline py-4">
             {isTe
               ? 'ఈవెంట్ పూర్తయిన తర్వాత ఇక్కడ వెండర్లకు రేటింగ్ ఇవ్వవచ్చు.'
-              : 'Vendor ratings become available once an event is marked Completed.'}
+              : 'You can rate your vendor after your event is marked Done.'}
           </p>
         ) : (
           <ul className="divide-y divide-hairline border-y border-hairline">
@@ -505,7 +505,7 @@ export const SupportPage: React.FC = () => {
       <section className="space-y-3">
         <h2 className="font-heading text-lg font-semibold text-ink flex items-center gap-2">
           <HelpCircle className="w-5 h-5 text-mango" aria-hidden="true" />
-          <span>{isTe ? 'సహాయం & తరచుగా అడిగే ప్రశ్నలు (FAQ)' : 'Help & FAQ'}</span>
+          <span>{isTe ? 'సహాయం & తరచుగా అడిగే ప్రశ్నలు (FAQ)' : 'Common Questions (FAQ)'}</span>
         </h2>
         <div className="divide-y divide-hairline border-y border-hairline">
           {FAQ_ITEMS.map((item, idx) => {

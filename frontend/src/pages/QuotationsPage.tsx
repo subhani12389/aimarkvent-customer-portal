@@ -265,8 +265,8 @@ export const QuotationsPage: React.FC = () => {
               {(
                 [
                   { id: 'all', label: lang === 'te' ? `అన్నీ (${allEventQuotes.length})` : `All quotes (${allEventQuotes.length})` },
-                  { id: 'verified', label: lang === 'te' ? 'ధృవీకరించినవి మాత్రమే' : 'Verified only' },
-                  { id: 'full_scope', label: lang === 'te' ? 'అన్ని సేవలు ఉన్నవి' : 'All services included' },
+                  { id: 'verified', label: lang === 'te' ? 'ధృవీకరించినవి మాత్రమే' : 'Checked vendors' },
+                  { id: 'full_scope', label: lang === 'te' ? 'అన్ని సేవలు ఉన్నవి' : 'All services' },
                 ] as const
               ).map((chip) => {
                 const active = quoteFilter === chip.id;
@@ -306,11 +306,11 @@ export const QuotationsPage: React.FC = () => {
             />
           ) : eventQuotes.length === 0 ? (
             <EmptyState
-              title={lang === 'te' ? 'ఈ ఫిల్టర్‌కు కొటేషన్లు లేవు' : 'No quotations match this filter'}
+              title={lang === 'te' ? 'ఈ ఫిల్టర్‌కు కొటేషన్లు లేవు' : 'No quotes match this filter'}
               body={
                 lang === 'te'
                   ? 'అన్ని కొటేషన్లను చూసేందుకు ఫిల్టర్ మార్చండి.'
-                  : 'Clear the filter to compare all quotations received for this event.'
+                  : 'Tap "Show all quotes" to see every quote for this event.'
               }
               action={
                 <button
@@ -398,18 +398,18 @@ export const QuotationsPage: React.FC = () => {
                               <div className="mt-2 space-y-1 text-[11px] text-ink-muted">
                                 <div className="flex flex-wrap gap-x-2 gap-y-0.5">
                                   <span className={vendor.docsVerified ? 'text-mango font-medium' : 'text-ink-subtle'}>
-                                    {vendor.docsVerified ? '✓' : '○'} {lang === 'te' ? 'పత్రాలు' : 'Docs'}
+                                    {vendor.docsVerified ? '✓' : '○'} {lang === 'te' ? 'పత్రాలు' : 'Papers'}
                                   </span>
                                   <span className={vendor.fieldVerified ? 'text-mango font-medium' : 'text-ink-subtle'}>
-                                    {vendor.fieldVerified ? '✓' : '○'} {lang === 'te' ? 'ఫీల్డ్' : 'Field'}
+                                    {vendor.fieldVerified ? '✓' : '○'} {lang === 'te' ? 'ఫీల్డ్' : 'Visit'}
                                   </span>
                                   <span className={vendor.adminEvaluated ? 'text-mango font-medium' : 'text-ink-subtle'}>
-                                    {vendor.adminEvaluated ? '✓' : '○'} {lang === 'te' ? 'సమీక్ష' : 'Admin'}
+                                    {vendor.adminEvaluated ? '✓' : '○'} {lang === 'te' ? 'సమీక్ష' : 'Team'}
                                   </span>
                                 </div>
                                 {(vendor.serviceRadiusKm || vendor.maxGuestCapacity) && (
                                   <p className="text-ink-subtle">
-                                    {vendor.serviceRadiusKm ? `${vendor.serviceRadiusKm} km radius` : ''}
+                                    {vendor.serviceRadiusKm ? `Up to ${vendor.serviceRadiusKm} km` : ''}
                                     {vendor.serviceRadiusKm && vendor.maxGuestCapacity ? ' · ' : ''}
                                     {vendor.maxGuestCapacity
                                       ? `${lang === 'te' ? 'గరిష్టం' : 'Max'} ${vendor.maxGuestCapacity}`
@@ -418,7 +418,7 @@ export const QuotationsPage: React.FC = () => {
                                 )}
                                 {vendor.availabilityStatus && (
                                   <p className="text-ink-subtle capitalize">
-                                    {lang === 'te' ? 'లభ్యత:' : 'Availability:'} {vendor.availabilityStatus}
+                                    {lang === 'te' ? 'లభ్యత:' : 'Free?'} {vendor.availabilityStatus}
                                   </p>
                                 )}
                               </div>

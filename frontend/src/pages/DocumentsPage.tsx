@@ -28,25 +28,25 @@ const CHECKLIST_PLACEHOLDERS = [
   {
     key: 'event_brief',
     category: 'checklist' as DocumentCategory,
-    en: 'Final guest count & schedule summary',
+    en: 'Final guest count & event plan',
     te: 'తుది అతిథుల సంఖ్య & కార్యక్రమ షెడ్యూల్',
   },
   {
     key: 'receipt',
     category: 'receipt' as DocumentCategory,
-    en: 'Offline advance / vendor payment receipts',
+    en: 'Advance / vendor payment receipts',
     te: 'ఆఫ్‌లైన్ అడ్వాన్స్ / వెండర్ రసీదులు',
   },
   {
     key: 'layout',
     category: 'venue_layout' as DocumentCategory,
-    en: 'Venue or seating layout sketch (placeholder)',
+    en: 'Hall or seating plan (if you have one)',
     te: 'వేదిక లేదా సీటింగ్ లేఅవుట్ (నమూనా)',
   },
   {
     key: 'noc',
     category: 'noc' as DocumentCategory,
-    en: 'Applicable department letters / NOCs (confirm directly with department)',
+    en: 'Office letters / NOCs (check with each office)',
     te: 'వర్తించే శాఖల లేఖలు / NOCలు (సంబంధిత శాఖతో నిర్ధారించండి)',
   },
 ];
@@ -106,7 +106,7 @@ export const DocumentsPage: React.FC = () => {
       setToast(
         isTe
           ? 'డాక్యుమెంట్ సురక్షితంగా జోడించబడింది (అధికృత వ్యక్తులకు మాత్రమే).'
-          : 'Document saved securely (accessible only to authorised people).'
+          : 'Document saved safely. Only you and our approved team can see it.'
       );
     } catch (err) {
       setFormErr(err instanceof Error ? err.message : 'Upload failed.');
@@ -123,12 +123,12 @@ export const DocumentsPage: React.FC = () => {
       <header>
         <BrandLogo variant="watermark" className="mb-2" />
         <h1 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
-          {isTe ? 'డాక్యుమెంట్లు & రసీదులు' : 'Documents & Vault'}
+          {isTe ? 'డాక్యుమెంట్లు & రసీదులు' : 'Documents & Papers'}
         </h1>
         <p className="mt-1 text-sm sm:text-base text-ink-muted">
           {isTe
             ? 'ఈవెంట్ చెక్‌లిస్ట్, రసీదులు మరియు NOCలను ఒకే చోట సురక్షితంగా ఉంచండి.'
-            : 'Keep your checklists, payment receipts, venue layouts, and NOCs in one private place.'}
+            : 'Keep your lists, payment receipts, hall plans, and permission letters safe in one place.'}
         </p>
       </header>
       <div className="toran-divider -mt-2 w-28" aria-hidden="true" />
@@ -138,7 +138,7 @@ export const DocumentsPage: React.FC = () => {
         <p>
           {isTe
             ? 'ప్రైవేట్ యాక్సెస్: మీరు అప్‌లోడ్ చేసే డాక్యుమెంట్లు మీకు మరియు అధికృత పోర్టల్ సిబ్బందికి మాత్రమే కనిపిస్తాయి (Supabase Storage RLS ద్వారా రక్షించబడినవి).'
-            : 'Access restricted to authorised people only: Documents are stored in a private bucket protected by Row-Level Security so only you and authorised portal staff can view them.'}
+            : 'Private & safe: access is only for authorised people. Only you and our approved team can view these papers.'}
         </p>
       </div>
 
@@ -162,7 +162,7 @@ export const DocumentsPage: React.FC = () => {
           <form onSubmit={handleUpload} className="border-y border-hairline py-5 space-y-4">
             <h2 className="font-heading text-lg font-semibold text-ink flex items-center gap-2">
               <Upload className="w-4 h-4 text-kumkum" aria-hidden="true" />
-              <span>{isTe ? 'కొత్త డాక్యుమెంట్ అప్‌లోడ్' : 'Upload a document'}</span>
+              <span>{isTe ? 'కొత్త డాక్యుమెంట్ అప్‌లోడ్' : 'Add a paper'}</span>
             </h2>
 
             {formErr && (
@@ -191,7 +191,7 @@ export const DocumentsPage: React.FC = () => {
 
             <div>
               <label htmlFor="doc-title" className="block text-xs font-semibold text-ink mb-1">
-                {isTe ? 'డాక్యుమెంట్ పేరు' : 'Document title'} *
+                {isTe ? 'డాక్యుమెంట్ పేరు' : 'Paper name'} *
               </label>
               <input
                 id="doc-title"
@@ -205,7 +205,7 @@ export const DocumentsPage: React.FC = () => {
 
             <div>
               <label htmlFor="doc-cat" className="block text-xs font-semibold text-ink mb-1">
-                {isTe ? 'వర్గం' : 'Category'}
+                {isTe ? 'వర్గం' : 'Type'}
               </label>
               <select
                 id="doc-cat"
@@ -223,7 +223,7 @@ export const DocumentsPage: React.FC = () => {
 
             <div>
               <label htmlFor="doc-file" className="block text-xs font-semibold text-ink mb-1">
-                {isTe ? 'ఫైల్ ఎంచుకోండి (PDF, JPG, PNG, TXT)' : 'Select file (PDF, JPG, PNG, TXT)'}
+                {isTe ? 'ఫైల్ ఎంచుకోండి (PDF, JPG, PNG, TXT)' : 'Pick a file (PDF, JPG, PNG, TXT)'}
               </label>
               <input
                 ref={fileRef}
@@ -255,7 +255,7 @@ export const DocumentsPage: React.FC = () => {
 
           <div>
             <h2 className="font-heading text-base font-semibold text-ink mb-2">
-              {isTe ? 'డాక్యుమెంట్ చెక్‌లిస్ట్ (సూచనాత్మకం)' : 'Document checklist (placeholder)'}
+              {isTe ? 'డాక్యుమెంట్ చెక్‌లిస్ట్ (సూచనాత్మకం)' : 'Helpful checklist (sample)'}
             </h2>
             <ul className="divide-y divide-hairline border-y border-hairline text-xs sm:text-sm">
               {CHECKLIST_PLACEHOLDERS.map((item) => {
@@ -281,7 +281,7 @@ export const DocumentsPage: React.FC = () => {
         <section className="lg:col-span-7 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-heading text-lg font-semibold text-ink">
-              {isTe ? 'మీ డాక్యుమెంట్లు' : 'Stored documents'} ({filteredDocs.length})
+              {isTe ? 'మీ డాక్యుమెంట్లు' : 'Your saved papers'} ({filteredDocs.length})
             </h2>
             <select
               aria-label={isTe ? 'ఈవెంట్ ద్వారా ఫిల్టర్' : 'Filter by event'}
@@ -301,11 +301,11 @@ export const DocumentsPage: React.FC = () => {
           {filteredDocs.length === 0 ? (
             <EmptyState
               icon={<FolderLock className="w-5 h-5" aria-hidden="true" />}
-              title={isTe ? 'ఇంకా డాక్యుమెంట్లు లేవు' : 'No documents uploaded yet'}
+              title={isTe ? 'ఇంకా డాక్యుమెంట్లు లేవు' : 'No saved papers yet'}
               body={
                 isTe
                   ? 'రసీదులు, చెక్‌లిస్ట్ లేదా NOCలను ఇక్కడ అప్‌లోడ్ చేసి సురక్షితంగా ఉంచండి.'
-                  : 'Upload checklists, offline receipts, or NOC files on the left to keep everything together.'
+                  : 'Add receipts, lists, or letters on the left to keep them all together.'
               }
             />
           ) : (

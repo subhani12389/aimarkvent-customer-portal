@@ -211,7 +211,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                       className={`w-[18px] h-[18px] shrink-0 ${isActive ? 'text-[#1A120A]' : 'text-[#4ADE80]'}`}
                       aria-hidden="true"
                     />
-                    <span className="truncate">{isTe ? 'అంతర్గత బృందం (Staff)' : 'Internal Team'}</span>
+                    <span className="truncate">{isTe ? 'అంతర్గత బృందం (Staff)' : 'Staff Desk'}</span>
                   </>
                 )}
               </NavLink>
@@ -281,7 +281,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                   className="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-left text-xs font-semibold text-ink hover:bg-warm-band cursor-pointer"
                 >
                   <UserCog className="w-4 h-4 text-mango shrink-0" aria-hidden="true" />
-                  <span>{isTe ? 'ప్రొఫైల్ సవరించు & సహాయం' : 'Edit profile & support'}</span>
+                  <span>{isTe ? 'ప్రొఫైల్ సవరించు & సహాయం' : 'Edit profile & help'}</span>
                 </button>
                 <div className="pt-3 border-t border-hairline flex flex-wrap gap-2">
               <a
@@ -365,7 +365,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                     {isTe ? 'ఆంధ్రప్రదేశ్ ప్రభుత్వం' : 'Government of Andhra Pradesh'}
                   </p>
                   <p className="text-[10.5px] font-semibold text-mango">
-                    {t.pilotBadge} · {isTe ? 'ఏక గవాక్ష సేవలు' : 'Single-Window Pilot'}
+                    {t.pilotBadge} · {isTe ? 'ఏక గవాక్ష సేవలు' : 'All-in-One Portal'}
                   </p>
                 </div>
               </div>
@@ -438,7 +438,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                 <p className="flex items-center gap-2 truncate sm:whitespace-normal">
                   <span className="inline-flex items-center gap-1 rounded-full bg-mango-soft border border-mango/25 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-mango shrink-0">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" aria-hidden="true" />
-                    {isTe ? 'డెమో మోడ్' : 'Live Demo'}
+                    {isTe ? 'డెమో మోడ్' : 'Demo'}
                   </span>
                   <span className="truncate sm:whitespace-normal">{t.demoModeBanner}</span>
                 </p>
@@ -473,7 +473,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                 <p className="text-[11px] text-ink-subtle">
                   {isTe
                     ? 'తుది NOCలు సంబంధిత అధికారుల ద్వారా మాత్రమే జారీ చేయబడతాయి.'
-                    : 'Final NOCs are issued only by competent authorities.'}
+                    : 'Final approvals are given only by the right government office.'}
                 </p>
               </div>
             </div>
@@ -550,7 +550,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                 { to: '/support', label: t.nav.support, icon: HelpCircle },
                 { to: '/vendor', label: t.nav.vendorPortal, icon: Store },
                 ...(role === 'staff'
-                  ? [{ to: '/staff', label: isTe ? 'అంతర్గత బృందం' : 'Internal Team', icon: ClipboardCheck }]
+                  ? [{ to: '/staff', label: isTe ? 'అంతర్గత బృందం' : 'Staff Desk', icon: ClipboardCheck }]
                   : []),
               ].map((item) => {
                 const Icon = item.icon;

@@ -46,7 +46,7 @@ export const PermissionsPage: React.FC = () => {
       setToast(
         isTe
           ? 'మీ వివరణ నమోదైంది. స్థితి "మళ్లీ సమర్పించబడింది" గా అప్‌డేట్ అయింది.'
-          : 'Your response was saved and status updated to Resubmitted for staff review.'
+          : 'Your reply is saved and sent to our team to check again.'
       );
     } finally {
       setSaving(false);
@@ -59,11 +59,11 @@ export const PermissionsPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <ExecutivePageHeader
-        title={isTe ? 'అనుమతుల ట్రాకింగ్' : 'Permission Tracking'}
+        title={isTe ? 'అనుమతుల ట్రాకింగ్' : 'Permissions'}
         subtitle={
           isTe
             ? 'సంప్రదించాల్సిన శాఖలు (నమూనా), అవసరమైన పత్రాలు మరియు దరఖాస్తు స్థితి.'
-            : 'Department clearance checklist, required documents, clarification requests, and real-time status tracking.'
+            : 'Offices you may need to check with, papers to keep ready, and status updates.'
         }
         actions={
           <select
@@ -90,7 +90,7 @@ export const PermissionsPage: React.FC = () => {
         <Info className="w-5 h-5 text-kumkum shrink-0 mt-0.5" aria-hidden="true" />
         <div className="text-sm leading-relaxed text-ink">
           <p className="font-heading font-bold text-kumkum">
-            {isTe ? 'ముఖ్యమైన గమనిక' : 'Important disclaimer'}
+            {isTe ? 'ముఖ్యమైన గమనిక' : 'Important note'}
           </p>
           <p className="mt-0.5 font-medium">
             {isTe
@@ -105,7 +105,7 @@ export const PermissionsPage: React.FC = () => {
             >
               {isTe
                 ? 'సిబ్బంది స్క్రీన్‌లో స్థితిని అప్‌డేట్ చేసి పరీక్షించండి →'
-                : 'Switch to Staff view to test updating statuses →'}
+                : 'Try updating statuses on the Staff Desk →'}
             </button>
           )}
         </div>
@@ -129,11 +129,11 @@ export const PermissionsPage: React.FC = () => {
       {filtered.length === 0 ? (
         <EmptyState
           icon={<ShieldCheck className="w-5 h-5" aria-hidden="true" />}
-          title={isTe ? 'అనుమతుల జాబితా ఖాళీగా ఉంది' : 'No permission checklist items yet'}
+          title={isTe ? 'అనుమతుల జాబితా ఖాళీగా ఉంది' : 'No permissions to track yet'}
           body={
             isTe
               ? 'మీరు ఈవెంట్ విచారణ సమర్పించిన తర్వాత సూచనాత్మక నమూనా జాబితా ఇక్కడ కనిపిస్తుంది.'
-              : 'Submit an event enquiry to start preparing placeholder department checklists.'
+              : 'Send an event request first to see a helpful list of offices to check with.'
           }
         />
       ) : (
@@ -150,7 +150,7 @@ export const PermissionsPage: React.FC = () => {
                       </h2>
                       <PermissionStatusBadge status={item.status} />
                       <span className="rounded bg-warm-band px-2 py-0.5 text-[11px] font-medium text-ink-muted">
-                        {isTe ? 'నమూనా / Placeholder' : 'Placeholder'}
+                        {isTe ? 'నమూనా / Placeholder' : 'Sample guide'}
                       </span>
                     </div>
                     {ev && (
@@ -174,7 +174,7 @@ export const PermissionsPage: React.FC = () => {
                       className="inline-flex items-center justify-center gap-2 rounded-md toran-btn-primary px-4 py-2 text-xs font-heading font-bold shrink-0 cursor-pointer"
                     >
                       <MessageSquarePlus className="w-4 h-4" aria-hidden="true" />
-                      <span>{isTe ? 'స్పందించి మళ్లీ సమర్పించండి' : 'Respond & resubmit'}</span>
+                      <span>{isTe ? 'స్పందించి మళ్లీ సమర్పించండి' : 'Reply & send again'}</span>
                     </button>
                   )}
                 </div>
@@ -182,7 +182,7 @@ export const PermissionsPage: React.FC = () => {
                 {/* Required documents list (placeholder) */}
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-1.5">
-                    {isTe ? 'సూచనాత్మక అవసరమైన పత్రాలు' : 'Required documents (placeholder)'}
+                    {isTe ? 'సూచనాత్మక అవసరమైన పత్రాలు' : 'Papers you may need (sample)'}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {item.requiredDocs.map((doc) => (
@@ -201,7 +201,7 @@ export const PermissionsPage: React.FC = () => {
                   <div className="border-l-4 border-kumkum bg-kumkum-soft/60 px-3.5 py-2.5 text-sm">
                     <p className="text-xs font-bold text-kumkum flex items-center gap-1.5">
                       <AlertCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                      {isTe ? 'వివరణ అభ్యర్థన' : 'Clarification request'}
+                      {isTe ? 'వివరణ అభ్యర్థన' : 'More details needed'}
                     </p>
                     <p className="mt-0.5 text-ink">{item.clarificationRequest}</p>
                   </div>
@@ -210,7 +210,7 @@ export const PermissionsPage: React.FC = () => {
                 {item.customerResponse && (
                   <div className="border-l-4 border-mango bg-mango-soft/50 px-3.5 py-2.5 text-sm">
                     <p className="text-xs font-bold text-mango">
-                      {isTe ? 'మీ వివరణ / మళ్లీ సమర్పణ' : 'Your response / resubmission'}
+                      {isTe ? 'మీ వివరణ / మళ్లీ సమర్పణ' : 'Your reply'}
                     </p>
                     <p className="mt-0.5 text-ink">{item.customerResponse}</p>
                     {item.resubmittedAt && (
@@ -232,11 +232,11 @@ export const PermissionsPage: React.FC = () => {
                   <span className="rounded bg-warm-band border border-hairline px-2 py-0.5 font-medium text-ink-muted">
                     {isTe
                       ? 'బాహ్య / మాన్యువల్ దరఖాస్తు ట్రాకింగ్ — అధికారిక ప్రభుత్వ సమర్పణ కాదు'
-                      : 'External application tracked here — not an official government submission'}
+                      : 'Tracked here only — please apply directly at the government office'}
                   </span>
                   {item.triggeredBy && (
                     <span className="rounded bg-turmeric-soft px-2 py-0.5 font-medium text-ink">
-                      {isTe ? 'ఆధారం:' : 'Flagged by:'} {item.triggeredBy}
+                      {isTe ? 'ఆధారం:' : 'Added because:'} {item.triggeredBy}
                     </span>
                   )}
                 </div>
@@ -246,7 +246,7 @@ export const PermissionsPage: React.FC = () => {
                     <summary className="cursor-pointer font-semibold text-mango hover:underline">
                       {isTe
                         ? `కార్యాచరణ / ఆడిట్ చరిత్ర (${item.auditTrail.length})`
-                        : `Activity / audit trail (${item.auditTrail.length})`}
+                        : `Update history (${item.auditTrail.length})`}
                     </summary>
                     <ol className="mt-2 ml-2 border-l-2 border-hairline pl-3 space-y-1.5 text-ink-muted">
                       {item.auditTrail.map((entry) => (
@@ -271,7 +271,7 @@ export const PermissionsPage: React.FC = () => {
       <Modal
         open={activePerm !== null}
         onClose={() => setActivePerm(null)}
-        title={isTe ? 'వివరణ సమర్పించండి' : 'Submit clarification & resubmit'}
+        title={isTe ? 'వివరణ సమర్పించండి' : 'Send your reply'}
       >
         {activePerm && (
           <form onSubmit={handleResubmit} className="space-y-4">
@@ -296,7 +296,7 @@ export const PermissionsPage: React.FC = () => {
                 placeholder={
                   isTe
                     ? 'అడిగిన వివరాలను లేదా మీరు డాక్యుమెంట్స్‌లో అప్‌లోడ్ చేసిన పత్రం పేరును రాయండి…'
-                    : 'Provide the requested clarification or mention the file uploaded in Documents…'
+                    : 'Write the details asked for, or mention the file you saved under Documents…'
                 }
                 className="w-full rounded-md border border-hairline-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
               />
@@ -315,7 +315,7 @@ export const PermissionsPage: React.FC = () => {
                 className="inline-flex items-center gap-2 rounded-md toran-btn-primary px-4 py-2 text-sm font-heading font-bold cursor-pointer"
               >
                 <Send className="w-4 h-4" aria-hidden="true" />
-                <span>{isTe ? 'మళ్లీ సమర్పించండి' : 'Resubmit'}</span>
+                <span>{isTe ? 'మళ్లీ సమర్పించండి' : 'Send again'}</span>
               </button>
             </div>
           </form>

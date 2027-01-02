@@ -70,11 +70,11 @@ export const BudgetPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <ExecutivePageHeader
-        title={isTe ? 'సర్వీస్ బడ్జెట్' : 'Service Budget'}
+        title={isTe ? 'సర్వీస్ బడ్జెట్' : 'My Budget'}
         subtitle={
           isTe
             ? 'ప్రతి సేవకు మీరు వేసుకున్న అంచనా బడ్జెట్‌ను వెండర్ కొటేషన్లతో పోల్చి చూడండి.'
-            : 'Compare your planned budget per service against vendor quotations and spot over-budget items early.'
+            : 'Compare your budget for each service with vendor quotes and see if anything costs more.'
         }
         actions={
           events.length > 0 ? (
@@ -136,11 +136,11 @@ export const BudgetPage: React.FC = () => {
 
       {!selectedEvent ? (
         <EmptyState
-          title={isTe ? 'బడ్జెట్ చూడటానికి ఈవెంట్లు లేవు' : 'No events to budget yet'}
+          title={isTe ? 'బడ్జెట్ చూడటానికి ఈవెంట్లు లేవు' : 'No events yet'}
           body={
             isTe
               ? 'మీ మొదటి ఈవెంట్ వివరాలను నమోదు చేస్తే సేవల వారీ బడ్జెట్ ఇక్కడ కనిపిస్తుంది.'
-              : 'Create an event enquiry first to track planned against quoted budgets per service.'
+              : 'Book an event first to compare your budget with vendor quotes.'
           }
           action={
             <Link
@@ -175,12 +175,12 @@ export const BudgetPage: React.FC = () => {
                       : `Over budget by ${formatINR(totalDelta)}`
                     : isTe
                       ? `బడ్జెట్ లోపే ఉంది (${formatINR(Math.abs(totalDelta))} తక్కువ)`
-                      : `Within budget (${formatINR(Math.abs(totalDelta))} below planned)`}
+                      : `Under budget by ${formatINR(Math.abs(totalDelta))}`}
                 </p>
                 <p className="text-xs text-ink-muted mt-0.5">
                   {isTe
                     ? 'ఈ పోలిక మీరు ఎంచుకున్న వెండర్ కొటేషన్ ఆధారంగా చూపిస్తోంది.'
-                    : 'Comparison uses the selected vendor quotation. Review unquoted services carefully.'}
+                    : 'Using the vendor quote picked above. Check any service marked "Not quoted".'}
                 </p>
               </div>
             </div>
@@ -190,7 +190,7 @@ export const BudgetPage: React.FC = () => {
               <span>
                 {isTe
                   ? 'ఈ ఈవెంట్‌కు ఇంకా వెండర్ కొటేషన్లు రాలేదు. కింద మీ అంచనా బడ్జెట్ మాత్రమే కనిపిస్తోంది.'
-                  : 'No vendor quotations received for this event yet. Showing your planned budget only.'}
+                  : 'No vendor quotes for this event yet. Showing your budget only.'}
               </span>
             </div>
           )}
@@ -198,7 +198,7 @@ export const BudgetPage: React.FC = () => {
           <div className="grid sm:grid-cols-3 gap-6 border-y border-hairline py-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
-                {isTe ? 'మొత్తం అంచనా బడ్జెట్' : 'Total planned'}
+                {isTe ? 'మొత్తం అంచనా బడ్జెట్' : 'Your budget'}
               </p>
               <p className="font-heading text-2xl font-bold text-ink tabular-nums mt-0.5">
                 {formatINR(totalPlanned)}
@@ -206,7 +206,7 @@ export const BudgetPage: React.FC = () => {
             </div>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
-                {isTe ? 'మొత్తం కొటేషన్' : 'Total quoted'}
+                {isTe ? 'మొత్తం కొటేషన్' : 'Quote total'}
               </p>
               <p className="font-heading text-2xl font-bold text-ink tabular-nums mt-0.5">
                 {activeQuote ? formatINR(totalQuoted) : '—'}
@@ -214,7 +214,7 @@ export const BudgetPage: React.FC = () => {
             </div>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
-                {isTe ? 'తేడా' : 'Variance'}
+                {isTe ? 'తేడా' : 'Difference'}
               </p>
               <p
                 className={`font-heading text-2xl font-bold tabular-nums mt-0.5 ${
@@ -236,15 +236,15 @@ export const BudgetPage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-4 text-xs text-ink-muted">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-sm bg-turmeric border border-marigold-deep/40" aria-hidden="true" />
-                {isTe ? 'అంచనా బడ్జెట్' : 'Planned'}
+                {isTe ? 'అంచనా బడ్జెట్' : 'Budget'}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-sm bg-marigold" aria-hidden="true" />
-                {isTe ? 'కొటేషన్ (బడ్జెట్ లోపల)' : 'Quoted (within)'}
+                {isTe ? 'కొటేషన్ (బడ్జెట్ లోపల)' : 'Quote (within budget)'}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-sm bg-kumkum" aria-hidden="true" />
-                {isTe ? 'కొటేషన్ (ఎక్కువ)' : 'Quoted (over budget)'}
+                {isTe ? 'కొటేషన్ (ఎక్కువ)' : 'Quote (over budget)'}
               </span>
             </div>
 

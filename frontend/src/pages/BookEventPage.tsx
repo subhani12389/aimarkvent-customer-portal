@@ -418,12 +418,12 @@ export const BookEventPage: React.FC = () => {
               <legend className="text-sm font-semibold text-ink mb-1">
                 {lang === 'te'
                   ? 'ఈవెంట్ లక్షణాలు (ప్రాథమిక అనుమతుల జాబితా కోసం — ఐచ్ఛికం)'
-                  : 'Event characteristics (for preliminary permission checklist — optional)'}
+                  : 'Extra event details (to list offices you may need to check — optional)'}
               </legend>
               <p className="text-xs text-ink-muted mb-2.5">
                 {lang === 'te'
                   ? 'మీ ఎంపికల ఆధారంగా సంప్రదించాల్సిన ప్రాథమిక శాఖలను మాత్రమే సూచిస్తాము.'
-                  : 'Helps flag preliminary departments to consult. Actual requirements must be confirmed with each authority.'}
+                  : 'Helps show which offices you may need to check with. Always confirm rules with each office.'}
               </p>
               <div className="grid sm:grid-cols-2 gap-2">
                 {EVENT_CHARACTERISTICS.map((ch) => {
@@ -642,7 +642,7 @@ export const BookEventPage: React.FC = () => {
               <p className="font-heading text-sm font-bold text-ink">
                 {lang === 'te'
                   ? `సంప్రదించాల్సిన ప్రాథమిక శాఖల సూచన (${previewDepartments.length})`
-                  : `Preliminary departments to consult (${previewDepartments.length})`}
+                  : `Offices you may need to check with (${previewDepartments.length})`}
               </p>
               <ul className="space-y-1 text-xs text-ink">
                 {previewDepartments.map((d) => (

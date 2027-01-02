@@ -92,13 +92,13 @@ export interface EventCharacteristicOption {
 
 /** Characteristics used by the preliminary department-routing engine (PDF §7.3–§7.4) */
 export const EVENT_CHARACTERISTICS: EventCharacteristicOption[] = [
-  { id: 'large_gathering', en: 'Large public gathering (250+ attendees)', te: 'పెద్ద ప్రజా సమూహం (250+ అతిథులు)' },
-  { id: 'temporary_stage', en: 'Temporary stage / pandal structure', te: 'తాత్కాలిక స్టేజ్ / పందిరి నిర్మాణం' },
-  { id: 'public_road_use', en: 'Public-road use / procession / street parking', te: 'పబ్లిక్ రోడ్డు వినియోగం / ఊరేగింపు' },
-  { id: 'temporary_electrical', en: 'Temporary electrical installation / generator', te: 'తాత్కాలిక విద్యుత్ / జనరేటర్ ఏర్పాటు' },
-  { id: 'food_service', en: 'On-site food service / catering', te: 'ఆన్-సైట్ క్యాటరింగ్ / ఆహార సేవలు' },
-  { id: 'amplified_sound', en: 'Amplified sound / PA / DJ system', te: 'మైక్ / సౌండ్ సిస్టమ్ / DJ' },
-  { id: 'fireworks_effects', en: 'Fireworks or special effects', te: 'బాణసంచా లేదా ప్రత్యేక ఎఫెక్ట్‌లు' },
+  { id: 'large_gathering', en: 'Big crowd (250+ people)', te: 'పెద్ద ప్రజా సమూహం (250+ అతిథులు)' },
+  { id: 'temporary_stage', en: 'Stage or tent / pandal setup', te: 'తాత్కాలిక స్టేజ్ / పందిరి నిర్మాణం' },
+  { id: 'public_road_use', en: 'Using a public road, procession, or street parking', te: 'పబ్లిక్ రోడ్డు వినియోగం / ఊరేగింపు' },
+  { id: 'temporary_electrical', en: 'Extra power lines or generator', te: 'తాత్కాలిక విద్యుత్ / జనరేటర్ ఏర్పాటు' },
+  { id: 'food_service', en: 'Food / catering at the event', te: 'ఆన్-సైట్ క్యాటరింగ్ / ఆహార సేవలు' },
+  { id: 'amplified_sound', en: 'Loudspeaker, mike, or DJ sound', te: 'మైక్ / సౌండ్ సిస్టమ్ / DJ' },
+  { id: 'fireworks_effects', en: 'Fireworks or smoke / spark effects', te: 'బాణసంచా లేదా ప్రత్యేక ఎఫెక్ట్‌లు' },
 ];
 
 export function getServiceLabel(id: ServiceId, lang: 'en' | 'te'): string {

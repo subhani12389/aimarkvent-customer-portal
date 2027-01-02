@@ -196,7 +196,7 @@ export const AuthPage: React.FC = () => {
                     {t.pilotBadge}
                   </p>
                   <p className="text-[11px] text-white/75">
-                    Single-Window Event Coordination Pilot
+                    Easy Event Planning Portal
                   </p>
                 </div>
               </div>
@@ -225,15 +225,15 @@ export const AuthPage: React.FC = () => {
           <div className="mt-7 grid grid-cols-3 gap-2.5 max-w-md">
             <div className="ap-crest-dark rounded-xl px-3 py-2.5 text-center">
               <p className="font-heading text-lg font-bold text-turmeric">1</p>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-white/80">Single Window</p>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-white/80">One Place</p>
             </div>
             <div className="ap-crest-dark rounded-xl px-3 py-2.5 text-center">
               <p className="font-heading text-lg font-bold text-[#4ADE80]">5+</p>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-white/80">NOC Bodies</p>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-white/80">Offices Listed</p>
             </div>
             <div className="ap-crest-dark rounded-xl px-3 py-2.5 text-center">
               <p className="font-heading text-lg font-bold text-white">EN/తె</p>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-white/80">Bilingual</p>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-white/80">2 Languages</p>
             </div>
           </div>
         </div>
@@ -247,7 +247,7 @@ export const AuthPage: React.FC = () => {
             </div>
           </div>
           <p className="text-xs text-canvas/65">
-            {isSupabaseReady ? 'Connected to Supabase Auth & RLS.' : t.sampleDataBadge + ' · ' + t.stage1Label}
+            {isSupabaseReady ? 'Your data is saved safely.' : t.sampleDataBadge}
           </p>
         </div>
       </section>

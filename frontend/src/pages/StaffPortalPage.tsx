@@ -417,7 +417,7 @@ export const StaffPortalPage: React.FC = () => {
                     <TicketStatusBadge status={tk.status} />
                   </div>
                   <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">{tk.description}</p>
-                  <div className="flex flex-col sm:flex-row gap-2">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2">
                     <select
                       aria-label="Ticket status"
                       value={draft.status}
@@ -427,7 +427,7 @@ export const StaffPortalPage: React.FC = () => {
                           [tk.id]: { ...draft, status: e.target.value as TicketStatus },
                         }))
                       }
-                      className="form-field !py-2 sm:w-40"
+                      className="form-field py-2 sm:w-44 shrink-0"
                     >
                       <option value="open">{isTe ? 'తెరిచి ఉంది' : 'Open'}</option>
                       <option value="in_review">{isTe ? 'పరిశీలనలో ఉంది' : 'In review'}</option>
@@ -443,7 +443,7 @@ export const StaffPortalPage: React.FC = () => {
                         }))
                       }
                       placeholder={isTe ? 'కస్టమర్‌కు సమాధానం' : 'Reply to customer'}
-                      className="flex-1 form-field !py-2"
+                      className="form-field py-2 sm:flex-1 min-w-0"
                     />
                     <button
                       type="button"

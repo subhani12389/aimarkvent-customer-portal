@@ -285,20 +285,22 @@
   background-color: var(--color-canvas);
 }
 
-/* Shared form input styling */
-.form-field {
-  width: 100%;
-  border-radius: 0.5rem;
-  border: 1px solid var(--color-hairline-strong);
-  background-color: #FFFFFF;
-  padding: 0.625rem 0.875rem;
-  font-size: 0.875rem;
-  color: var(--color-ink);
-  transition: border-color 150ms ease, box-shadow 150ms ease;
-}
+@layer components {
+  /* Shared form input styling (inside @layer components so Tailwind utilities override cleanly) */
+  .form-field {
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-hairline-strong);
+    background-color: #FFFFFF;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    color: var(--color-ink);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
 
-.form-field:focus {
-  border-color: #1F6B45;
+  .form-field:focus {
+    border-color: #1F6B45;
+  }
 }
 
 /* Shared sleek table styling */

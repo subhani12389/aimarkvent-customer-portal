@@ -112,40 +112,53 @@
    Shared Design System Primitives (one calm, consistent visual language)
    ============================================================================ */
 
-/* Restrained single top hairline accent derived from brand palette */
+/* Top 5-colour woven ribbon matching previous template */
 .toran-ribbon {
   background: linear-gradient(
     90deg,
-    #142B59 0%,
-    #1F6B45 36%,
-    #F6C21C 68%,
-    #F28C0F 86%,
-    #B3261E 100%
+    #2563EB 0%,
+    #16A34A 26%,
+    #F6C21C 52%,
+    #F28C0F 78%,
+    #DC2626 100%
   );
 }
 
 .toran-divider {
-  height: 2px;
+  height: 3px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #F28C0F 0%, #F6C21C 55%, #1F6B45 100%);
+  background: linear-gradient(
+    90deg,
+    #2563EB 0%,
+    #16A34A 25%,
+    #F6C21C 50%,
+    #F28C0F 75%,
+    #DC2626 100%
+  );
 }
 
-/* Calm solid navy sidebar (no busy multi-colour fog) */
+/* Previous rich navy → teal-green → deep plum/burgundy sidebar */
 .toran-sidebar-bg {
-  background: linear-gradient(180deg, #142B59 0%, #10234A 65%, #0D1C3A 100%);
+  background:
+    radial-gradient(circle at 82% 28%, rgba(16, 128, 96, 0.28) 0%, transparent 48%),
+    radial-gradient(circle at 18% 8%, rgba(37, 99, 235, 0.30) 0%, transparent 44%),
+    radial-gradient(circle at 60% 96%, rgba(140, 28, 42, 0.36) 0%, transparent 50%),
+    linear-gradient(180deg, #102552 0%, #0D1E36 38%, #101A2B 70%, #241421 100%);
 }
 
-/* Auth hero panel using the same cohesive navy surface */
+/* Auth hero panel matching the previous navy-teal-plum palette */
 .toran-hero-bg {
   background:
-    radial-gradient(circle at 88% 14%, rgba(242, 140, 15, 0.14) 0%, transparent 45%),
-    linear-gradient(160deg, #142B59 0%, #0E1F42 100%);
+    radial-gradient(circle at 88% 24%, rgba(16, 148, 108, 0.30) 0%, transparent 44%),
+    radial-gradient(circle at 16% 10%, rgba(37, 99, 235, 0.34) 0%, transparent 46%),
+    radial-gradient(circle at 75% 92%, rgba(179, 38, 30, 0.42) 0%, transparent 50%),
+    linear-gradient(158deg, #102552 0%, #0F233C 48%, #1B182E 78%, #2B1320 100%);
 }
 
-/* Mobile bottom bar */
+/* Mobile bottom bar matching the previous navy-plum sidebar */
 .toran-mobile-bar {
-  background: #10234A;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(90deg, #102552 0%, #0F1F36 55%, #231420 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 /* Primary action button: solid Marigold with crisp dark ink (high contrast) */
@@ -190,24 +203,29 @@
   opacity: 0.92;
 }
 
-/* Active navigation item: crisp Marigold pill + dark text */
+/* Active navigation pill: orange→yellow fill + red left rim + dark ink */
 .toran-nav-active {
-  background-color: #F28C0F;
+  background: linear-gradient(92deg, #F58F0F 0%, #F7C927 100%);
   color: #1A120A;
-  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.28);
+  box-shadow:
+    -3px 0 0 0 #DC2626,
+    0 4px 14px -3px rgba(242, 140, 15, 0.45);
 }
 
+/* Monogram avatar gradient matching previous template (blue/violet → orange) */
 .toran-avatar {
-  background-color: #F28C0F;
-  color: #1A120A;
+  background: linear-gradient(135deg, #6382E6 0%, #D97736 52%, #F28C0F 100%);
+  color: #FFFFFF;
 }
 
-/* Subtle warm wash behind the signature Garland Timeline */
+/* Warm multi-colour tint behind the signature Garland Timeline */
 .toran-garland-wash {
   background: linear-gradient(
-    180deg,
-    #FEF9EC 0%,
-    #FFFDF8 100%
+    115deg,
+    rgba(37, 99, 235, 0.05) 0%,
+    rgba(31, 107, 69, 0.07) 32%,
+    rgba(246, 194, 28, 0.14) 68%,
+    rgba(242, 140, 15, 0.12) 100%
   );
 }
 

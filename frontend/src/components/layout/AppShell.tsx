@@ -118,26 +118,9 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
       {/* Desktop Sidebar — Exact Uploaded AiMarkVent Dark Navy-Teal-Plum Festive Template */}
       <aside className="sidebar-focus toran-sidebar-bg hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 text-white select-none">
         <div className="h-1.5 w-full toran-ribbon shrink-0" aria-hidden="true" />
-        <div className="px-4 pt-4 pb-3 border-b border-white/10">
+        <div className="px-4 pt-5 pb-3 border-b border-white/10">
           <BrandLogo variant="card" tone="dark" className="w-full" />
-          <div className="mt-3 ap-crest-dark rounded-lg px-2.5 py-1.5 flex items-center gap-2.5">
-            <img
-              src="/brand/ap-government-logo.webp"
-              alt="Government of Andhra Pradesh emblem"
-              loading="eager"
-              decoding="sync"
-              className="w-6 h-6 rounded-full bg-white object-contain p-0.5 shrink-0"
-            />
-            <div className="min-w-0 leading-tight">
-              <p className="text-[9.5px] font-semibold uppercase tracking-wider text-turmeric truncate">
-                {isTe ? 'ఆంధ్రప్రదేశ్ ప్రభుత్వం' : 'Govt. of Andhra Pradesh'}
-              </p>
-              <p className="text-[11px] font-semibold text-white truncate">
-                {isTe ? 'ఎన్టీఆర్ జిల్లా పైలట్' : 'NTR District Pilot'}
-              </p>
-            </div>
-          </div>
-          <ToranAccent variant="light" className="mt-2.5" />
+          <ToranAccent variant="light" showBars className="mt-3.5" />
         </div>
 
         <nav aria-label="Primary navigation" className="sidebar-scroll flex-1 overflow-y-auto px-3 py-1 space-y-0.5">
